@@ -7,11 +7,55 @@
 In order to start programming in ROS, you should know how to install ROS on a new machine as well and check that the installation worked properly. This module will walk you through a few simple checks of your installed ROS system. Assuming you are working from the VM, you can skip any installation instructions as ROS is already installed.
 
 ## 2. Reference Example
+[Configuring ROS](http://www.ros.org/wiki/ROS/Tutorials/InstallingandConfiguringROSEnvironment)
+
 ## 3. Further Information and Resources
+[Installation Instructions](http://www.ros.org/wiki/indigo/Installation/Ubuntu)
+
+[Navigating ROS](http://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem)
+
 ## 4. Scan-N-Plan Application: Problem Statement
+We believe we have a good installation of ROS but lets test it to make sure.
+
 ## 5. Scan-N-Plan Application: Guidance
 ### 5.1. ~/.bashrc Setup
+1. If you are ever having problems finding or using your ROS packages make sure that you have your environment properly setup. A good way to check is to ensure that environment variables like ROS_ROOT and ROS_PACKAGE_PATH are set:
+
+ `printenv | grep ROS`
+
+2. If they are not then you might need to 'source' some setup.*sh files.
+
+ `source /opt/ros/indigo/setup.bash`
+
+3. You will need to run this command on every new shell you open to have access to the ROS commands, unless you add this line to your .bashrc:
+
+ `echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc`
+
+4. Restart your terminal for this change to take effect. 
+
+ **Instructor Note: navigate to .bashrc and view the new line**
+
+ This process allows you to install several ROS distributions (e.g. indigo and kinetic) on the same computer and switch between them.
+
 ### 5.2 Starting roscore
+1. _roscore_ is a collection of nodes and programs that are pre-requisites of a ROS-based system. You must have a roscore running in order for ROS nodes to communicate. It is launched using the _roscore_ command.
 
+ `roscore`
 
+ _roscore_ will start up:
 
+ * a ROS Master
+ * a ROS Parameter Server
+ * a rosout loggign node
+
+ You will see ending with `started core service [/rosout]. If you see 'roscore: command not found' then you have not sourced your environment, please refer to section 5.1. .bashrc Setup.
+
+2. To view the logging node, open a new terminal and enter:
+
+ `rosnode list`
+ 
+ The logging node is named _/rosout_
+ 
+ **Instructor Note: This command lists all ROS nodes currently running on the system.**
+
+3. Press _Ctrl+C_ in the terminal to stop roscore
