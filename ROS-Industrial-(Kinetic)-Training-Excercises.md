@@ -1,8 +1,17 @@
 # ROS-Industrial (Indigo-Devel) Training Excercises
 ## Setup Your PC
+* [PC Setup]()
+
 ## Prerequisites
 ### Linux Fundamentals
+* [Exercise 0.1]() - Intro to the Ubuntu GUI
+* [Exercise 0.2]() - The Linux File System
+* [Exercise 0.3]() - Using the Terminal
+
 ### C++
+* [MIT Open Courseware: Introduction to C++]()
+* [Bruce Eckel: Thinking in C++]()
+
 ## Introduction
 ## Session 1 - ROS Concepts and Fundamentals
 ## Session 2 - Basic ROS Applications
