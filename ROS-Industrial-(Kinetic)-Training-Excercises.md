@@ -4,6 +4,7 @@
 
 ## Prerequisites
 ### Linux Fundamentals
+* [Presentation Slides - Linux Basics](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.1?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+0.pdf)
 * [Exercise 0.1]() - Intro to the Ubuntu GUI
 * [Exercise 0.2]() - The Linux File System
 * [Exercise 0.3]() - Using the Terminal
