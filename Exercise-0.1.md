@@ -1,6 +1,8 @@
 # Navigating the Ubuntu GUI
 > In this exercise, we will familiarize ourselves with the graphical user interface (GUI) of the Ubuntu operating system.
 
+***
+
 ## 1. Task 0: Presentation Slides
 Don't forget about the [presentation slides](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.1?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+0.pdf) that accompany this Lesson!
 
