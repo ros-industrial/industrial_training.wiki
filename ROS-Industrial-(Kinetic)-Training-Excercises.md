@@ -9,8 +9,8 @@
 * [Exercise 0.3]() - Using the Terminal
 
 ### C++
-* [MIT Open Courseware: Introduction to C++]()
-* [Bruce Eckel: Thinking in C++]()
+* [MIT Open Courseware: Introduction to C++](http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-096-introduction-to-c-january-iap-2011/assignments/)
+* [Bruce Eckel: Thinking in C++](http://mindview.net/Books/TICPP/ThinkingInCPP2e.html)
 
 ## Introduction
 ## Session 1 - ROS Concepts and Fundamentals
