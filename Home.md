@@ -1,4 +1,4 @@
-Welcome to the industrial_training wiki!
+# ROS Industrial Training
 
 Click the appropriate link below for the desired version of ROS:
 * [Groovy](http://aeswiki.datasys.swri.edu/rositraining/Exercises/)
