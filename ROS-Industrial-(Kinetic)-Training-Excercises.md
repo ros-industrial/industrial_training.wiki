@@ -39,7 +39,7 @@
 
 ## Session 4 - Descartes & Perception
 * [Presentation Slides - Session 4](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+4%28Indigo-Devel%29.pdf)
-* [Exercise 4.0](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-using-C++) - Motion Planning using C++
+* [Exercise 4.0](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning) - Motion Planning using C++
 * [Exercise 4.1](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Path-Planning) - Descartes Path Planning
 * [Exercise 4.2](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-Perception) - Introduction to Perception
 * [Exercise 4.3](https://github.com/ros-industrial/industrial_training/wiki/Building-a-Perception-Pipeline) - Building a Perception Pipeline
