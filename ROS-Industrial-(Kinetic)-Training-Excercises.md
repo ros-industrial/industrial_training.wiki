@@ -33,8 +33,8 @@
 ## Session 3 - Motion Control of Manipulators
 * [Presentation Slides - Session 3](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+3+%28Indigo-Devel%29.pdf)
 * [Exercise 3.0](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) - Intro to URDF
-* [Exercise 3.1]() - Workcell XACRO
-* [Exercise 3.2]() - Coordinate Transforms using TF
+* [Exercise 3.1](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) - Workcell XACRO
+* [Exercise 3.2](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) - Coordinate Transforms using TF
 * [Exercise 3.3]() - Build a Moveit! Package
 
 ## Session 4 - Descartes & Perception
