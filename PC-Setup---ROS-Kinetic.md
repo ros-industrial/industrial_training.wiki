@@ -37,6 +37,7 @@ NOTE: This addition assumes that the industrial training repo was cloned in the 
 
 # Configuration Check 
 The following is a quick check to ensure that the appropriate packages have been installed and the training unit bash add-ons correctly sourced.  Enter the following into the terminal:
+
 `./.check_training_config.bash`
 
 # Switch to Session
