@@ -75,5 +75,3 @@ To support the training exercises, the following filesystem layout has been crea
            resources/    (supplemental package directory, contains common files for training exercises)
            
            }}}
-
-||<tablestyle="width:100%; font-size:80%" rowstyle="border:none" style="border:none;text-align:right"> [[indigo/Exercises/0.1|Next >]] ||
