@@ -28,7 +28,7 @@ Your goal is to describe a workcell that features:
 
 # Scan-N-Plan Application: Guidance
 
- 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDF’s typically go into their own subfolder ''urdf/''. See [[https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support|this]] example of an ABB 2400 support package. Add a {{{urdf}}} sub-folder to your application support package.
+ 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDF’s typically go into their own subfolder ''urdf/''. See the <https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support> example of an ABB 2400 support package. Add a {{{urdf}}} sub-folder to your application support package.
  3.	Create a new file that ends in .urdf inside the {{{urdf/}}} folder and insert the following XML skeleton:
  {{{
  <?xml version="1.0" ?>
@@ -44,7 +44,7 @@ Your goal is to describe a workcell that features:
 If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.
  }}}
 
- 4.	Add the required links. See [[https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71|this]] example from an ABB2400.
+ 4.	Add the required links. See the <https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71> example from an ABB2400.
    a. Add the {{{world}}} frame.
 
    a. Add the {{{table}}} frame, and be sure to specify both collision & visual geometry tags. See the {{{box}}} type in the XML specification.
