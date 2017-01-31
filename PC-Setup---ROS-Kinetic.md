@@ -1,6 +1,6 @@
-There are two options for utilizing the ROS-Industrial training materials.  The first ('''highly recommended''') option is to utilize a pre-configured virtual machine.  The second option is to install a native ubuntu machine with the required software.  The virtual machine approach is by far the easiest option and ensures the fewest build errors during training but is limited in it's ability to connect to certain hardware, particularly over USB (i.e. kinect-like devices).  For the perception training a .bag file is provided so that USB connection is not required for this training course. 
+There are two options for utilizing the ROS-Industrial training materials.  The first **highly recommended** option is to utilize a pre-configured virtual machine.  The second option is to install a native ubuntu machine with the required software.  The virtual machine approach is by far the easiest option and ensures the fewest build errors during training but is limited in it's ability to connect to certain hardware, particularly over USB (i.e. kinect-like devices).  For the perception training a .bag file is provided so that USB connection is not required for this training course. 
 
-=== Virtual Machine Configuration (Recommended) ===
+=== Virtual Machine Configuration (**Recommended**) ===
 
 The VM method is the most convenient method of utilizing the training materials.  If you run into any issues, see the following [[#Common_VM_Issues|section]] for hints on how to overcome common issues.
  1. Download virtual box [[https://www.virtualbox.org/wiki/Downloads|here]]
@@ -25,7 +25,7 @@ On most new systems, Virtual Box and VMs work out of the box.  The following is 
   * Virtualization must be enabled - Older systems do not have virtualization enabled (be default).  Virtualization must be enabled in the BIOS.  See [[http://www.sysprobs.com/disable-enable-virtualization-technology-bios|here]] for more information.
 === PC Configuration (NOT Recommended) ===
 
-Ubuntu Linux 14.04 (Trusty Tahr) LTS
+Ubuntu Linux 16.04 (Xenial Xerus) LTS
 
 ==== IDE ====
 
