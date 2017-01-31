@@ -1,20 +1,3 @@
-#pragma section-numbers on
-
-## Funky table formatting is used just so we can explicitly set text properties without modifying the style's CSS sheet
-##   - Default H1 heading includes too much whitespace between lines to do a clean title/subtitle
-##   - Default style specifies border in both rowstyle and cellstyle, so we have to negate both.
-||<tablestyle="width:100%;" rowstyle="border:none" style="font-size:250%; padding:0; border:none">'''Indigo-Devel PC Setup'''||
-||<rowstyle="border:none"style="border:none"> ||
-
-
------
-
-== Contact ==
-
-Please email Christina Gomez with questions, changes, or suggestions for this page: cgomez@swri.org
-
-== System Options ==
-
 There are two options for utilizing the ROS-Industrial training materials.  The first ('''highly recommended''') option is to utilize a pre-configured virtual machine.  The second option is to install a native ubuntu machine with the required software.  The virtual machine approach is by far the easiest option and ensures the fewest build errors during training but is limited in it's ability to connect to certain hardware, particularly over USB (i.e. kinect-like devices).  For the perception training a .bag file is provided so that USB connection is not required for this training course. 
 
 === Virtual Machine Configuration (Recommended) ===
