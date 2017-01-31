@@ -40,8 +40,11 @@ The following is a quick check to ensure that the appropriate packages have been
 
 
 # Switch to Session
+To switch to a training session, enter the following into the terminal:
+
 `training_unit 1.1`
-The terminal should show the following (or something very similar):
+
+The terminal should show the following:
 
 >   Switching to UNIT 1.1 (work copy)
 
