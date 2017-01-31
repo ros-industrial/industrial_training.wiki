@@ -4,7 +4,7 @@ The Unified Robot Description Format (URDF) is the most popular of these formats
 
 # Reference Example
 
-URDF from Scratch Tutorial: <http://wiki.ros.org/urdf/Tutorials/Building a Visual Robot Model with URDF from Scratch>
+[Building a Visual Robot Model with URDF from Scratch](http://wiki.ros.org/urdf/Tutorials/Building%20a%20Visual%20Robot%20Model%20with%20URDF%20from%20Scratch)
 
 # Further Information and Resources
 
