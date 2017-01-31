@@ -21,12 +21,16 @@ An installation [shell script](https://github.com/AustinDeric/ros-industrial-env
 
 # Check Out the Code from GitHub 
 Clone the industrial training repository into your home directory and build it:
+
 `git clone -b kinetic-devel https://github.com/ros-industrial/industrial_training.git`
+
 `cd industrial_training`
 
 # Modify the ~/.bashrc
 A training units bash file must be added to the  ~.bashrc file using the following:
+
 `echo "source $HOME/industrial_training/training/.training_units.bash" >> ~/.bashrc`
+
 `source ~/.bashrc`
 
 NOTE: This addition assumes that the industrial training repo was cloned in the $HOME directory.  If you clones the repo in another directory, you will have to change the addition to the .bashrc file to reflect this different repository location
