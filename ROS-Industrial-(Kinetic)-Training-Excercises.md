@@ -40,19 +40,17 @@
 
 ## Session 4 - Descartes & Perception
 * [Presentation Slides - Session 4](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+4%28Indigo-Devel%29.pdf)
-* [Exercise 2.5]() - Motion Planning using C++
-* [Exercise 2.6]() - Descartes Path Planning
-* [Exercise 4.4]() - Introduction to Perception
-* [Exercise 4.5]() - Building a Perception Pipeline
+* [Exercise 4.0]() - Motion Planning using C++
+* [Exercise 4.1]() - Descartes Path Planning
+* [Exercise 4.2]() - Introduction to Perception
+* [Exercise 4.3]() - Building a Perception Pipeline
 * [Recap Slides](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel-ACD/Exercises?action=AttachFile&do=upload_form&ticket=00589057f6.d07675d9b076e1e30d94669d0da65a11f8cebd13&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 
 ## Session 5 - Advanced Topics
 * [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
-* [Exercise 5.2]() - Documentation Generation from Annotated Sources Using rosdoc_lite
-* [Exercise 5.0]() - Unit Testing with rostest
-* [Exercise 5.1]() - Using rqt tools for analysis of ROS systems
-* [Exercise 5.3]() - Style Guide and ros_lint
-* [Exercise 5.4]() - Introduction to STOMP
+* [Exercise 5.0]() - Documentation Generation from Annotated Sources Using rosdoc_lite
+* [Exercise 5.1]() - Style Guide and ros_lint
+* [Exercise 5.2]() - Introduction to STOMP
 
 ## Application Demo - Perception-Driven Manipulation
 * [Introduction]() - Perception-Driven Manipulation
