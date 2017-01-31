@@ -1,4 +1,4 @@
-# ROS-Industrial (Indigo-Devel) Training Excercises
+# ROS-Industrial (Kinetic-Devel) Training Exercises
 ## Setup Your PC
 * [PC Setup]()
 
