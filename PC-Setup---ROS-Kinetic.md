@@ -25,42 +25,15 @@ On most new systems, Virtual Box and VMs work out of the box.  The following is 
   * Virtualization must be enabled - Older systems do not have virtualization enabled (be default).  Virtualization must be enabled in the BIOS.  See [[http://www.sysprobs.com/disable-enable-virtualization-technology-bios|here]] for more information.
 === PC Configuration (NOT Recommended) ===
 
-Ubuntu Linux 16.04 (Xenial Xerus) LTS
-
-==== IDE ====
-
-The following packages utilities or software packages will be utilized as part of the training course material, but are not explicitly ROS packages.
- 1. Meld - Diff viewer: {{{sudo apt-get install meld}}}
- 1. Gedit - Text editor(typically already installed): {{{sudo apt-get install gedit}}}
- 1. Eclipse - Software IDE (optional): Follow installation instructions [[http://wiki.ros.org/IDEs#Installing_Eclipse|here]]
-Once installed these software packages can be found by clicking on the ''Dash Home'' (icon at the top-left corner of the screen) and entering their name.  Once launched, it is helpful to ''lock'' the application to your launcher.  This is simply done by ''right-clicking'' the application icon on the left hand side of the screen and selecting ''lock to launcher''.  For more info, see [[https://help.ubuntu.com/community/UnityLaunchersAndDesktopFiles|here]]
-==== ROS Software Installation ====
-
-ROS-Indigo must be installed.  Follow the directions [[http://wiki.ros.org/indigo/Installation/Ubuntu|here]].  Be sure to install the {{{ros-indigo-desktop-full}}} version.
-
-Once ROS-Indigo has been installed using the directions above, additional ROS packages must also be installed.  Run the following command:
-{{{
-sudo apt-get install ros-indigo-industrial-* ros-indigo-moveit-full ros-indigo-openni-* ros-indigo-rtt-ros-integration python-wstool
-}}}
-
-You can install in the order listed. If you are uncertain about whether a package is already installed, you can always ''sudo apt-get install'' it again. If it is already installed, you should see something like this:
-
-{{{
-Reading package lists... Done
-Building dependency tree       
-Reading state information... Done
-<your package name here e.g., ros-indigo-desktop-full> is already the newest version.
-}}}
-
+An installation [shell script](https://github.com/AustinDeric/ros-industrial-env) is provided to run in Ubuntu Linux 16.04 (Xenial Xerus) LTS.  This script loads all the programs needed and configures the environment.
 
 ==== Check Out the Code from GitHub ====
 
 Clone the industrial training repository into your home directory and build it:
 {{{
 cd
-git clone https://github.com/ros-industrial/industrial_training.git
+git clone -b kinetic-devel https://github.com/ros-industrial/industrial_training.git
 cd industrial_training
-git checkout indigo-devel
 }}}
 
 
