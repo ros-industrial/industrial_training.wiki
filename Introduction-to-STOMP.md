@@ -43,119 +43,119 @@ Plugins for !MoveIt!: http://moveit.ros.org/documentation/plugins/
   This file contains the parameters required by STOMP.  The parameters are specific to each ''planning group'' defined in the SRDF file.  So if there are three planning groups "manipulator", 
   "manipulator_tool", and "manipulator_rail" then the configuration file will define a specific set of parameters for each planning group:
 
-`stomp/manipulator:`
-  `group_name: manipulator`
-  `optimization:`
-    `num_timesteps: 20`
-    `num_iterations: 50`
-    `num_iterations_after_valid: 0    `
-    `num_rollouts: 10`
-    `max_rollouts: 100`
-    `initialization_method: 1 #[1 : LINEAR_INTERPOLATION, 2 : CUBIC_POLYNOMIAL, 3 : MININUM_CONTROL_COST`
-    `control_cost_weight: 0.0`
-  `task:`
-    `noise_generator:`
-      `- class: stomp_moveit/NormalDistributionSampling`
-        `stddev: [0.3, 1.0, 0.5, 0.4, 0.3, 0.3]`
-    `cost_functions:`
-      `- class: stomp_moveit/ObstacleDistanceGradient`
-        `max_distance: 0.2`
-        `cost_weight: 1.0`
-        `longest_valid_joint_move: 0.05 `
-    `noisy_filters:`
-      `- class: stomp_moveit/JointLimits`
-        `lock_start: True`
-        `lock_goal: True`
-      `- class: stomp_moveit/MultiTrajectoryVisualization`
-        `line_width: 0.02`
-        `rgb: [0, 255, 0]`
-        `marker_array_topic: stomp_trajectories_manipulator`
-        `marker_namespace: noisy`
-    `update_filters:`
-      `- class: stomp_moveit/ControlCostProjectionMatrix`
-      `- class: stomp_moveit/TrajectoryVisualization`
-        `line_width: 0.02`
-        `rgb: [191, 0, 255]`
-        `error_rgb: [255, 0, 0]`
-        `publish_intermediate: True`
-        `marker_topic: stomp_trajectory_manipulator`
-        `marker_namespace: optimized`
-`stomp/manipulator_rail:`
-  `group_name: manipulator_rail`
-  `optimization:`
-    `num_timesteps: 40`
-    `num_iterations: 40`
-    `num_iterations_after_valid: 0    `
-    `num_rollouts: 10`
-    `max_rollouts: 10 `
-    `initialization_method: 3 #[1 : LINEAR_INTERPOLATION, 2 : CUBIC_POLYNOMIAL, 3 : MININUM_CONTROL_COST`
-    `control_cost_weight: 0.0`
-  `task:`
-    `noise_generator:`
-      `- class: stomp_moveit/NormalDistributionSampling`
-        `stddev: [0.05, 0.4, 1.2, 0.4, 0.4, 0.1, 0.1]`
-    `cost_functions:`
-      `- class: stomp_moveit/CollisionCheck`
-        `collision_penalty: 1.0`
-        `cost_weight: 1.0`
-        `kernel_window_percentage: 0.2`
-        `longest_valid_joint_move: 0.05 `
-    `noisy_filters:`
-      `- class: stomp_moveit/JointLimits`
-        `lock_start: True`
-        `lock_goal: True`
-      `- class: stomp_moveit/MultiTrajectoryVisualization`
-        `line_width: 0.02`
-        `rgb: [255, 255, 0]`
-        `marker_array_topic: stomp_trajectories_manipulator_rail`
-        `marker_namespace: noisy`
-    `update_filters:`
-      `- class: stomp_moveit/TrajectoryVisualization`
-        `line_width: 0.05`
-        `rgb: [0, 191, 255]`
-        `error_rgb: [255, 0, 0]`
-        `publish_intermediate: True`
-        `marker_topic: stomp_trajectory_manipulator_rail`
-        `marker_namespace: optimized`
-`stomp/manipulator_tool:`
-  `group_name: manipulator_tool`
-  `optimization:`
-    `num_timesteps: 40`
-    `num_iterations: 40`
-    `num_iterations_after_valid: 0    `
-    `num_rollouts: 10`
-    `max_rollouts: 10 `
-    `initialization_method: 3 #[1 : LINEAR_INTERPOLATION, 2 : CUBIC_POLYNOMIAL, 3 : MININUM_CONTROL_COST`
-    `control_cost_weight: 0.0`
-  `task:`
-    `noise_generator:`
-      `- class: stomp_moveit/NormalDistributionSampling`
-        `stddev: [0.05, 0.4, 1.2, 0.4, 0.4, 0.1, 0.1]`
-    `cost_functions:`
-      `- class: stomp_moveit/CollisionCheck `
-        `kernel_window_percentage: 0.2`
-        `collision_penalty: 1.0`
-        `cost_weight: 1.0`
-        `longest_valid_joint_move: 0.05 `
-    `noisy_filters:`
-      `- class: stomp_moveit/JointLimits`
-        `lock_start: True`
-        `lock_goal: True`
-      `- class: stomp_moveit/MultiTrajectoryVisualization`
-        `line_width: 0.04`
-        `rgb: [255, 255, 0]`
-        `marker_array_topic: stomp_trajectories_manipulator_tool`
-        `marker_namespace: noisy`
-    `update_filters:`
-      `- class: stomp_moveit/PolynomialSmoother`
-        `poly_order: 5`
-      `- class: stomp_moveit/TrajectoryVisualization`
-        `line_width: 0.02`
-        `rgb: [0, 191, 255]`
-        `error_rgb: [255, 0, 0]`
-        `publish_intermediate: True`
-        `marker_topic: stomp_trajectory_manipulator_tool`
-        `marker_namespace: optimized `
+stomp/manipulator:
+  group_name: manipulator
+  optimization:
+    num_timesteps: 20
+    num_iterations: 50
+    num_iterations_after_valid: 0    
+    num_rollouts: 10
+    max_rollouts: 100
+    initialization_method: 1 #[1 : LINEAR_INTERPOLATION, 2 : CUBIC_POLYNOMIAL, 3 : MININUM_CONTROL_COST
+    control_cost_weight: 0.0
+  task:
+    noise_generator:
+      - class: stomp_moveit/NormalDistributionSampling
+        stddev: [0.3, 1.0, 0.5, 0.4, 0.3, 0.3]
+    cost_functions:
+      - class: stomp_moveit/ObstacleDistanceGradient
+        max_distance: 0.2
+        cost_weight: 1.0
+        longest_valid_joint_move: 0.05 
+    noisy_filters:
+      - class: stomp_moveit/JointLimits
+        lock_start: True
+        lock_goal: True
+      - class: stomp_moveit/MultiTrajectoryVisualization
+        line_width: 0.02
+        rgb: [0, 255, 0]
+        marker_array_topic: stomp_trajectories_manipulator
+        marker_namespace: noisy
+    update_filters:
+      - class: stomp_moveit/ControlCostProjectionMatrix
+      - class: stomp_moveit/TrajectoryVisualization
+        line_width: 0.02
+        rgb: [191, 0, 255]
+        error_rgb: [255, 0, 0]
+        publish_intermediate: True
+        marker_topic: stomp_trajectory_manipulator
+        marker_namespace: optimized
+stomp/manipulator_rail:
+  group_name: manipulator_rail
+  optimization:
+    num_timesteps: 40
+    num_iterations: 40
+    num_iterations_after_valid: 0    
+    num_rollouts: 10
+    max_rollouts: 10 
+    initialization_method: 3 #[1 : LINEAR_INTERPOLATION, 2 : CUBIC_POLYNOMIAL, 3 : MININUM_CONTROL_COST
+    control_cost_weight: 0.0
+  task:
+    noise_generator:
+      - class: stomp_moveit/NormalDistributionSampling
+        stddev: [0.05, 0.4, 1.2, 0.4, 0.4, 0.1, 0.1]
+    cost_functions:
+      - class: stomp_moveit/CollisionCheck
+        collision_penalty: 1.0
+        cost_weight: 1.0
+        kernel_window_percentage: 0.2
+        longest_valid_joint_move: 0.05 
+    noisy_filters:
+      - class: stomp_moveit/JointLimits
+        lock_start: True
+        lock_goal: True
+      - class: stomp_moveit/MultiTrajectoryVisualization
+        line_width: 0.02
+        rgb: [255, 255, 0]
+        marker_array_topic: stomp_trajectories_manipulator_rail
+        marker_namespace: noisy
+    update_filters:
+      - class: stomp_moveit/TrajectoryVisualization
+        line_width: 0.05
+        rgb: [0, 191, 255]
+        error_rgb: [255, 0, 0]
+        publish_intermediate: True
+        marker_topic: stomp_trajectory_manipulator_rail
+        marker_namespace: optimized
+stomp/manipulator_tool:
+  group_name: manipulator_tool
+  optimization:
+    num_timesteps: 40
+    num_iterations: 40
+    num_iterations_after_valid: 0    
+    num_rollouts: 10
+    max_rollouts: 10 
+    initialization_method: 3 #[1 : LINEAR_INTERPOLATION, 2 : CUBIC_POLYNOMIAL, 3 : MININUM_CONTROL_COST
+    control_cost_weight: 0.0
+  task:
+    noise_generator:
+      - class: stomp_moveit/NormalDistributionSampling
+        stddev: [0.05, 0.4, 1.2, 0.4, 0.4, 0.1, 0.1]
+    cost_functions:
+      - class: stomp_moveit/CollisionCheck 
+        kernel_window_percentage: 0.2
+        collision_penalty: 1.0
+        cost_weight: 1.0
+        longest_valid_joint_move: 0.05 
+    noisy_filters:
+      - class: stomp_moveit/JointLimits
+        lock_start: True
+        lock_goal: True
+      - class: stomp_moveit/MultiTrajectoryVisualization
+        line_width: 0.04
+        rgb: [255, 255, 0]
+        marker_array_topic: stomp_trajectories_manipulator_tool
+        marker_namespace: noisy
+    update_filters:
+      - class: stomp_moveit/PolynomialSmoother
+        poly_order: 5
+      - class: stomp_moveit/TrajectoryVisualization
+        line_width: 0.02
+        rgb: [0, 191, 255]
+        error_rgb: [255, 0, 0]
+        publish_intermediate: True
+        marker_topic: stomp_trajectory_manipulator_tool
+        marker_namespace: optimized 
  
 === Run STOMP ===
 === Configure STOMP ===
