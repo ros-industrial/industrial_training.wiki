@@ -51,6 +51,136 @@ gedit package.xml
  > If you forget to add a dependency when creating a package, you can add additional dependencies in the _package.xml_ file.
 
 ### Create a Node
+1. In the package folder, edit the _CMakeLists.txt_ file using _gedit_. Browse through the example rules, and add an executable(_add_executable_), node named vision_node, source file named vision_node.cpp. Also within the _CMakeLists.txt_, make sure your new vision_node gets linked ('target_link_libraries') to the catkin libraries.
+
+ ```
+add_executable(vision_node src/vision_node.cpp)
+target_link_libraries(vision_node ${catkin_LIBRARIES})
+ ```
+
+ * _The line adds a new executable vision_node, which will be built with a single source code file, src/vision_node.cpp._
+
+2. In the package folder, create the file _src/vision_node.cpp_ (again, using _gedit_).
+
+3. Add the ros header (include ros.h)
+
+ ``` c++
+/**
+**  Simple ROS Node
+**/
+#include <ros/ros.h>
+ ```
+
+4. Add a main function (typical in c++ programs)
+
+ ``` c++
+/**
+**  Simple ROS Node
+**/
+#include <ros/ros.h>
+
+int main(int argc, char* argv[])
+{
+
+}
+ ```
+
+5. Initialize your ROS node (within the main)
+
+ ``` c++
+/**
+**  Simple ROS Node
+**/
+#include <ros/ros.h>
+
+int main(int argc, char* argv[])
+{
+  // This must be called before anything else ROS-related
+  ros::init(argc, argv, "lesson_simple_node");
+}
+ ```
+
+
+6. Create a ROS node handle
+
+ ``` c++
+/**
+**  Simple ROS Node
+**/
+#include <ros/ros.h>
+
+int main(int argc, char* argv[])
+{
+  // This must be called before anything else ROS-related
+  ros::init(argc, argv, "lesson_simple_node");
+
+  // Create a ROS node handle
+  ros::NodeHandle nh;
+}
+ ```
+
+7. Print a "Hello World" message using ROS print tools
+
+ ``` c++
+/**
+**  Simple ROS Node
+**/
+#include <ros/ros.h>
+
+int main(int argc, char* argv[])
+{
+  // This must be called before anything else ROS-related
+  ros::init(argc, argv, "lesson_simple_node");
+
+  // Create a ROS node handle
+  ros::NodeHandle nh;
+
+  ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
+}
+ ```
+
+8. Do not exit the program automatically, keep the node alive.
+
+ ``` c++
+/**
+**  Simple ROS Node
+**/
+#include <ros/ros.h>
+
+int main(int argc, char* argv[])
+{
+  // This must be called before anything else ROS-related
+  ros::init(argc, argv, "lesson_simple_node");
+
+  // Create a ROS node handle
+  ros::NodeHandle nh;
+
+  ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
+
+  // Don't exit the program.
+  ros::spin();
+}
+ ```
+
+ _ROS_INFO_ is one of the many [logging methods](http://www.wiki.ros.org/roscpp/Overview/Logging).
+
+  * It will print the message to the terminal output, and send it to the _/rosout_ topic for other nodes to monitor.
+  * There are 5 levels of logging: _DEBUG, INFO, WARNING, ERROR, & FATAL._
+  * To use a different logging level, replace INFO in _ROS_INFO_ or _ROS_INFO_STREAM_ with the appropriate level.
+  * To use printf-style logging, use _ROS_INFO_.
+  
+ For a _full_ description of ROS logging, see [here](http://www.ros.org/wiki/roscpp/Overview/Logging).
+
+9. Change into the catkin workspace for _vision_node_.
+
+ `cd ~/catkin_ws`
+
+10. Build your program/node
+
+ * This will build all of the programs, libraries, etc. in _myworkcell_core_.
+ * In this case, it's just a single ROS node _vision_node_.
+
+ `catkin build`
 
 ### Run a Node
 
