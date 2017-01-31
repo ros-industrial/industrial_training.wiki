@@ -49,8 +49,10 @@
 ## Session 5 - Advanced Topics
 * [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 * [Exercise 5.0]() - Documentation Generation from Annotated Sources Using rosdoc_lite
-* [Exercise 5.1]() - Style Guide and ros_lint
-* [Exercise 5.2]() - Introduction to STOMP
+* [Exercise 5.1]() - Unit Testing
+* [Exercise 5.2]() - Using rqt tools for analysis of ROS systems 
+* [Exercise 5.3]() - Style Guide and ros_lint
+* [Exercise 5.4]() - Introduction to STOMP
 
 ## Application Demo - Perception-Driven Manipulation
 * [Introduction]() - Perception-Driven Manipulation
