@@ -26,18 +26,17 @@
 
 ## Session 2 - Basic ROS Applications
 * [Presentation Slides - Session 2](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+2+%28Indigo-Devel%29.pdf)
-* [Exercise 1.5](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.5) - Services
-* [Exercise 1.6](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.6) - _Actions_
-* [Exercise 1.7](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.7) - Basic Launch Files
-* [Exercise 1.8](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.8) - Parameters
+* [Exercise 2.0](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.5) - Services
+* [Exercise 2.1](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.6) - _Actions_
+* [Exercise 2.2](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.7) - Basic Launch Files
+* [Exercise 2.3](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.8) - Parameters
 
 ## Session 3 - Motion Control of Manipulators
 * [Presentation Slides - Session 3](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+3+%28Indigo-Devel%29.pdf)
-* [Exercise 2.0]() - Intro to URDF
-* [Exercise 2.1]() - Workcell XACRO
-* Exercise 2.2 - Skip
-* [Exercise 2.3]() - Coordinate Transforms using TF
-* [Exercise 2.4]() - Build a Moveit! Package
+* [Exercise 3.0]() - Intro to URDF
+* [Exercise 3.1]() - Workcell XACRO
+* [Exercise 3.2]() - Coordinate Transforms using TF
+* [Exercise 3.3]() - Build a Moveit! Package
 
 ## Session 4 - Descartes & Perception
 * [Presentation Slides - Session 4](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+4%28Indigo-Devel%29.pdf)
