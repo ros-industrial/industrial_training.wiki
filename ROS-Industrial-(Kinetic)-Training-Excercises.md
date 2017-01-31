@@ -4,9 +4,9 @@
 ## Prerequisites
 ### Linux Fundamentals
 * [Presentation Slides - Linux Basics](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.1?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+0.pdf)
-<!--- * [Exercise 0.1]() - Intro to the Ubuntu GUI // Removed these for now since they are not as critical. --->
-<!--- * [Exercise 0.2]() - The Linux File System --->
-<!--- * [Exercise 0.3]() - Using the Terminal --->
+* [Exercise 0.1](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-the-Ubuntu-GUI) - Intro to the Ubuntu GUI
+* [Exercise 0.2](https://github.com/ros-industrial/industrial_training/wiki/The-Linux-File-System) - The Linux File System
+* [Exercise 0.3](https://github.com/ros-industrial/industrial_training/wiki/Using-the-Terminal) - Using the Terminal
 
 ### C++
 * [MIT Open Courseware: Introduction to C++](http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-096-introduction-to-c-january-iap-2011/assignments/)
@@ -35,23 +35,23 @@
 * [Exercise 3.0](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) - Intro to URDF
 * [Exercise 3.1](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) - Workcell XACRO
 * [Exercise 3.2](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) - Coordinate Transforms using TF
-* [Exercise 3.3]() - Build a Moveit! Package
+* [Exercise 3.3](https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package) - Build a Moveit! Package
 
 ## Session 4 - Descartes & Perception
 * [Presentation Slides - Session 4](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+4%28Indigo-Devel%29.pdf)
-* [Exercise 4.0]() - Motion Planning using C++
-* [Exercise 4.1]() - Descartes Path Planning
-* [Exercise 4.2]() - Introduction to Perception
-* [Exercise 4.3]() - Building a Perception Pipeline
+* [Exercise 4.0](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-using-C++) - Motion Planning using C++
+* [Exercise 4.1](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Path-Planning) - Descartes Path Planning
+* [Exercise 4.2](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-Perception) - Introduction to Perception
+* [Exercise 4.3](https://github.com/ros-industrial/industrial_training/wiki/Building-a-Perception-Pipeline) - Building a Perception Pipeline
 * [Recap Slides](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel-ACD/Exercises?action=AttachFile&do=upload_form&ticket=00589057f6.d07675d9b076e1e30d94669d0da65a11f8cebd13&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 
 ## Session 5 - Advanced Topics
 * [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
-* [Exercise 5.0]() - Documentation Generation from Annotated Sources Using rosdoc_lite
-* [Exercise 5.1]() - Unit Testing
-* [Exercise 5.2]() - Using rqt tools for analysis of ROS systems 
-* [Exercise 5.3]() - Style Guide and ros_lint
-* [Exercise 5.4]() - Introduction to STOMP
+* [Exercise 5.0](https://github.com/ros-industrial/industrial_training/wiki/Documentation-Generation) - Documentation Generation from Annotated Sources Using rosdoc_lite
+* [Exercise 5.1](https://github.com/ros-industrial/industrial_training/wiki/Unit-Testing) - Unit Testing
+* [Exercise 5.2](https://github.com/ros-industrial/industrial_training/wiki/Using-rqt-tools-for-analysis of ROS systems ) - Using rqt tools for analysis of ROS systems 
+* [Exercise 5.3](https://github.com/ros-industrial/industrial_training/wiki/Style-Guide-and-ros_lint) - Style Guide and ros_lint
+* [Exercise 5.4](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-STOMP) - Introduction to STOMP
 
 ## Application Demo - Perception-Driven Manipulation
 * [Introduction]() - Perception-Driven Manipulation
