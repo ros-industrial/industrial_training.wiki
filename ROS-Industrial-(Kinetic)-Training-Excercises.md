@@ -54,28 +54,28 @@
 * [Exercise 5.4](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-STOMP) - Introduction to STOMP
 
 ## Application Demo - Perception-Driven Manipulation
-* [Introduction]() - Perception-Driven Manipulation
-* [Exercise 1]() - Inspect the "pick_and_place_exercise" package
-* [Exercise 2]() - Package Setup
-* [Exercise 3]() - Bring up ROS system in simulation mode
-* [Exercise 4.1: Node Implementation]() - Inspect initialization and global variables
-* [Exercise 4.2: Node Implementation]() - Move arm to wait position
-* [Exercise 4.3: Node Implementation]() - Open gripper
-* [Exercise 4.4: Node Implementation]() - Detect box pick point
-* [Exercise 4.5: Node Implementation]() - Create pick moves
-* [Exercise 4.6: Node Implementation]() - Pick up box
-* [Exercise 4.7: Node Implementation]() - Create place moves
-* [Exercise 4.8: Node Implementation]() - Place box
+* [Introduction](https://github.com/ros-industrial/industrial_training/wiki/Perception-Driven-Manipulation-Introduction) - Introduction
+* [Perception-Driven Manipulation 1](https://github.com/ros-industrial/industrial_training/wiki/Inspect the-"pick_and_place_exercise"-package) - Inspect the "pick_and_place_exercise" package
+* [Perception-Driven Manipulation 2](https://github.com/ros-industrial/industrial_training/wiki/Package-Setup) - Package Setup
+* [Perception-Driven Manipulation 3](https://github.com/ros-industrial/industrial_training/wiki/Bring-up-ROS-system-in-simulation-mode) - Bring up ROS system in simulation mode
+* [Perception-Driven Manipulation 4](https://github.com/ros-industrial/industrial_training/wiki/Inspect initialization-and-global-variables) - Inspect initialization and global variables
+* [Perception-Driven Manipulation 5](https://github.com/ros-industrial/industrial_training/wiki/Move-arm to-wait-position) - Move arm to wait position
+* [Perception-Driven Manipulation 6](https://github.com/ros-industrial/industrial_training/wiki/Open-gripper) - Open gripper
+* [Perception-Driven Manipulation 7](https://github.com/ros-industrial/industrial_training/wiki/Detect-box-pick-point) - Detect box pick point
+* [Perception-Driven Manipulation 8](https://github.com/ros-industrial/industrial_training/wiki/Create-pick-moves) - Create pick moves
+* [Perception-Driven Manipulation 9](https://github.com/ros-industrial/industrial_training/wiki/Pick-up-box) - Pick up box
+* [Perception-Driven Manipulation 10](https://github.com/ros-industrial/industrial_training/wiki/) - Create place moves
+* [Perception-Driven Manipulation 11](https://github.com/ros-industrial/industrial_training/wiki/Place-box) - Place box
 
 ## Application Demo - Descartes Planning and Execution
-* [Introduction]()
-* [Structure]()
-* [Setup]()
-* [General Instructions]()
-* [Exercise 1: Node Implementation]() - Load Parameters
-* [Exercise 2: Node Implementation]() - Initialize ROS
-* [Exercise 3: Node Implementation]() - Initialize Descartes
-* [Exercise 4: Node Implementation]() - Move Home
-* [Exercise 5: Node Implementation]() - Generate a Semi-Constrained trajectory
-* [Exercise 6: Node Implementation]() - Plan a robot path
-* [Exercise 7: Node Implementation]() - Run a robot path
+* [Introduction](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Introduction)
+* [Structure](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Structure)
+* [Setup](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Setup)
+* [General Instructions](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution-General-Instructions)
+* [Descartes Planning and Execution 1](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Load-Parameters) - Load Parameters
+* [Descartes Planning and Execution 2](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Initialize-ROS) - Initialize ROS
+* [Descartes Planning and Execution 3](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Initialize-Descartes) - Initialize Descartes
+* [Descartes Planning and Execution 4](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Move-Home) - Move Home
+* [Descartes Planning and Execution 5](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Generate-a-Semi---Constrained-trajectory) - Generate a Semi-Constrained trajectory
+* [Descartes Planning and Execution 6](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Plan-a-robot-path) - Plan a robot path
+* [Descartes Planning and Execution 7](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Run-a-robot-path) - Run a robot path
