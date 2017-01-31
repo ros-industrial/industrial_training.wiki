@@ -4,9 +4,9 @@
 ## Prerequisites
 ### Linux Fundamentals
 * [Presentation Slides - Linux Basics](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.1?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+0.pdf)
-* [Exercise 0.1](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-the-Ubuntu-GUI) - Intro to the Ubuntu GUI
-* [Exercise 0.2](https://github.com/ros-industrial/industrial_training/wiki/The-Linux-File-System) - The Linux File System
-* [Exercise 0.3](https://github.com/ros-industrial/industrial_training/wiki/Using-the-Terminal) - Using the Terminal
+* [Exercise 0.1](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.1) - Intro to the Ubuntu GUI
+* [Exercise 0.2](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.2) - The Linux File System
+* [Exercise 0.3](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.3) - Using the Terminal
 
 ### C++
 * [MIT Open Courseware: Introduction to C++](http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-096-introduction-to-c-january-iap-2011/assignments/)
