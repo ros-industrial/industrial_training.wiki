@@ -42,6 +42,9 @@ The following is a quick check to ensure that the appropriate packages have been
 # Switch to Session
 `training_unit 1.1`
 The terminal should show the following (or something very similar):
+
 >   Switching to UNIT 1.1 (work copy)
+
 > ros-industrial@ROS:~/industrial_training/training/work/1.1$ 
+
 The training_unit command sets the current training unit (to 1.1 in this case) and changes into the appropriate directory.
