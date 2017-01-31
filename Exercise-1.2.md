@@ -80,3 +80,33 @@ Your goal is to have access to both of these packages' resources within your pac
  `cd ~`
 
 ### 5.2 Download and Build a Package from Source
+
+1. Identify the source repository for the desired package
+ 1. Go to [github](http://github.com)
+ 2. Search for fake_ar_publisher (you should only find one package with that name).
+ 3. Click on this repository, and look to the right for the _Clone or Download_, then copy to clipboard.
+
+2. Clone the _fake_ar_publisher_ [repository](https://github.com/Jmeyer1292/fake_ar_publisher.git) into the _src_ directory.
+
+ ```
+cd src
+git clone https://github.com/Jmeyer1292/fake_ar_publisher.git
+ ```
+
+ * _Use Ctrl-Shift-V to paste within the terminal, or use your mouse to right-click and select paste_
+ * _Git commands are outside of the scope of this class, but there are good tutorials available [here](https://help.github.com/articles/git-and-github-learning-resources/)_
+
+3. From the workspace root directory (i.e. _catkin_ws_) build the workspace using _catkin build_
+
+ ```
+cd ~/catkin_ws
+catkin build
+ ```
+
+4. Once the build completes, explore the _build_ and _devel_ directories to see what files were created.
+
+5. Run _rospack find fake_ar_publisher_ to verify the new packages are visible to ROS.
+
+ `rospack find fake_ar_publisher`
+
+  * _It's sometimes necessary to re-source devel/setup.bash when adding or changing packages_
