@@ -20,16 +20,16 @@
 * [Presentation Slides - Session 1](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+1+%28Indigo-Devel%29.pdf)
 * [Exercise 1.0](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.0) - ROS Setup
 * [Exercise 1.1](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.1) - Create a Workspace
-* [Exercise 1.2]() - Installing Packages
-* [Exercise 1.3]() - Building Packages
-* [Exercise 1.4]() - Topics and Messages
+* [Exercise 1.2](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.2) - Installing Packages
+* [Exercise 1.3](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.3) - Building Packages
+* [Exercise 1.4](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.4) - Topics and Messages
 
 ## Session 2 - Basic ROS Applications
 * [Presentation Slides - Session 2](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+2+%28Indigo-Devel%29.pdf)
-* [Exercise 1.5]() - Services
-* [Exercise 1.6]() - _Actions_
-* [Exercise 1.7]() - Basic Launch Files
-* [Exercise 1.8]() - Parameters
+* [Exercise 1.5](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.5) - Services
+* [Exercise 1.6](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.6) - _Actions_
+* [Exercise 1.7](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.7) - Basic Launch Files
+* [Exercise 1.8](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.8) - Parameters
 
 ## Session 3 - Motion Control of Manipulators
 * [Presentation Slides - Session 3](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+3+%28Indigo-Devel%29.pdf)
