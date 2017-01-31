@@ -1,6 +1,6 @@
 # ROS-Industrial (Kinetic-Devel) Training Exercises
 ## Setup Your PC
-* [PC Setup]()
+* [PC Setup](https://github.com/ros-industrial/industrial_training/wiki/ROS-Industrial-(Kinetic)-Training-Excercises/PC_Setup)
 
 ## Prerequisites
 ### Linux Fundamentals
