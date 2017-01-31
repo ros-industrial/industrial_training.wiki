@@ -74,12 +74,13 @@
 * [Structure]()
 * [Setup]()
 * [General Instructions]()
-* [Exercise 1: Node Implementation]()
-* [Exercise 1: Node Implementation]()
-* [Exercise 1: Node Implementation]()
-* [Exercise 1: Node Implementation]()
-* [Exercise 1: Node Implementation]()
-* [Exercise 1: Node Implementation]()
+* [Exercise 1: Node Implementation]() - Load Parameters
+* [Exercise 2: Node Implementation]() - Initialize ROS
+* [Exercise 3: Node Implementation]() - Initialize Descartes
+* [Exercise 4: Node Implementation]() - Move Home
+* [Exercise 5: Node Implementation]() - Generate a Semi-Constrained trajectory
+* [Exercise 6: Node Implementation]() - Plan a robot path
+* [Exercise 7: Node Implementation]() - Run a robot path
 
 ## Resources 
 * [ROS Cheat Sheet](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel-ACD/Exercises?action=AttachFile&do=upload_form&ticket=00589057f6.d07675d9b076e1e30d94669d0da65a11f8cebd13&target=CheatSheet.pdf)
