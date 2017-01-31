@@ -95,8 +95,8 @@ int main(int argc, char* argv[])
 
 int main(int argc, char* argv[])
 {
-  // This must be called before anything else ROS-related
-  ros::init(argc, argv, "lesson_simple_node");
+        // This must be called before anything else ROS-related
+        ros::init(argc, argv, "lesson_simple_node");
 }
  ```
 
@@ -111,11 +111,11 @@ int main(int argc, char* argv[])
 
 int main(int argc, char* argv[])
 {
-  // This must be called before anything else ROS-related
-  ros::init(argc, argv, "lesson_simple_node");
+        // This must be called before anything else ROS-related
+        ros::init(argc, argv, "lesson_simple_node");
 
-  // Create a ROS node handle
-  ros::NodeHandle nh;
+        // Create a ROS node handle
+        ros::NodeHandle nh;
 }
  ```
 
@@ -129,13 +129,13 @@ int main(int argc, char* argv[])
 
 int main(int argc, char* argv[])
 {
-  // This must be called before anything else ROS-related
-  ros::init(argc, argv, "lesson_simple_node");
+        // This must be called before anything else ROS-related
+        ros::init(argc, argv, "lesson_simple_node");
 
-  // Create a ROS node handle
-  ros::NodeHandle nh;
+        // Create a ROS node handle
+        ros::NodeHandle nh;
 
-  ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
+        ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
 }
  ```
 
@@ -149,16 +149,16 @@ int main(int argc, char* argv[])
 
 int main(int argc, char* argv[])
 {
-  // This must be called before anything else ROS-related
-  ros::init(argc, argv, "lesson_simple_node");
+        // This must be called before anything else ROS-related
+        ros::init(argc, argv, "lesson_simple_node");
 
-  // Create a ROS node handle
-  ros::NodeHandle nh;
+        // Create a ROS node handle
+        ros::NodeHandle nh;
 
-  ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
+        ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
 
-  // Don't exit the program.
-  ros::spin();
+        // Don't exit the program.
+        ros::spin();
 }
  ```
 
