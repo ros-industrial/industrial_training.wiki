@@ -35,19 +35,24 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  4. Add a `<param>` tag to your launch file to initialize the new value.
 
 # Scan-N-Plan Application: Guidance
+
  1. Open up `myworkcell_node.cpp` for editing and,
+
  2. Add a new `ros::NodeHandle` object to the `main` function, and make it private through it's parameters. For more guidance, see <http://www.ros.org/wiki/roscpp_tutorials/Tutorials/AccessingPrivateNamesWithNodeHandle> on this subject.
-``` c++
+
+ ``` c++
  ros::NodeHandle private_node_handle ("~");
-```
+ ```
 
  3. Create a temporary string object, `std::string base_frame;`, and then use the private node handle's [[API|http://docs.ros.org/indigo/api/roscpp/html/classros_1_1NodeHandle.html]] to load the parameter `"base_frame"`.
-``` c++
+
+ ``` c++
  private_node_handle.param<std::string>("base_frame", base_frame, "world"); // parameter name, string object reference, default value
-```
+ ```
 
  4. Add a parameter to your `myworkcell_node` class function or free function that accepts the base_frame argument, and assign the value from the parameter into the service request. For example: 
-``` c++
+
+ ``` c++
   void start(const std::string& base_frame)
   {
     ROS_INFO("Attempting to localize part");
@@ -62,6 +67,6 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
     }
     ROS_INFO_STREAM("part localized: " << srv.response);
   }
-```
+ ```
 
  5. Try it out by running the system.
