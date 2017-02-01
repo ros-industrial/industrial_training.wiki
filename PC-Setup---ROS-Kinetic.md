@@ -39,16 +39,3 @@ NOTE: This addition assumes that the industrial training repo was cloned in the 
 The following is a quick check to ensure that the appropriate packages have been installed and the training unit bash add-ons correctly sourced.  Enter the following into the terminal:
 
 `./.check_training_config.bash`
-
-# Switch to Session
-To switch to a training session, enter the following into the terminal:
-
-`training_unit 1.1`
-
-The terminal should show the following:
-
->   Switching to UNIT 1.1 (work copy)
-
-> ros-industrial@ROS:~/industrial_training/training/work/1.1$ 
-
-The training_unit command sets the current training unit (to 1.1 in this case) and changes into the appropriate directory.
