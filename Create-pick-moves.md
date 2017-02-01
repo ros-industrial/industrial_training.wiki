@@ -59,5 +59,5 @@ z: 0.3
 
 == API References ==
 
- * lookupTransform http://mirror.umd.edu/roswiki/doc/hydro/api/tf/html/c++/classtf_1_1Transformer.html#ac01a9f8709a828c427f1a5faa0ced42b
- * TF Transforms and other useful data types: http://www.ros.org/wiki/tf/Overview/Data%20Types
+[lookupTransform](http://mirror.umd.edu/roswiki/doc/hydro/api/tf/html/c++/classtf_1_1Transformer.html#ac01a9f8709a828c427f1a5faa0ced42b)
+[TF Transforms and other useful data types](http://www.ros.org/wiki/tf/Overview/Data%20Types)
