@@ -1,4 +1,4 @@
-# Kinect Sensor Example ==
+# Kinect Sensor Example
 This task will step you through the process of connecting to and displaying kinect data.
 
 [Download the bag file.](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/4.4?action=AttachFile&do=get&target=PointCloud_Training_Data_compressed.zip) It is ~250 MB in a compressed zip folder. Extract the file "!PointCloud_Training_Data_compressed.bag" from the zipped folder. Place the bag file in your home directory (~). Then decompress the file via terminal command: 
@@ -7,7 +7,7 @@ $rosbag decompress ~/PointCloud_Training_Data_compressed.bag
 ```
 The new !PointCloud_Training_Data_compressed.bag should be ~1.3 GB large. 
 
-# Launch Point Cloud generating nodes ===
+# Launch Point Cloud generating nodes
 If using virtual machine, or otherwise don't have access to hardware, you will have to play the provided bag of data.
 ```
     $roscore
