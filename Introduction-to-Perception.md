@@ -39,5 +39,5 @@ Add a point cloud 2 display item and set the desired topic.
     Expand !PointCloud2, and select topic from topic drop down.
 ```
 If using bag file, desired topic is /kinect/depth_registered/points. Hardware usually defaults to /camera/depth_registered/points.
-# Experiment with the various display for a point cloud ===
+# Experiment with the various display for a point cloud
 Note: If you are going to move on to exercise 4.5, you should save over the default Rviz config, or save your new configuration. 
