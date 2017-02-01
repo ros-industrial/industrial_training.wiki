@@ -46,7 +46,7 @@ We believe we have a good installation of ROS but lets test it to make sure.
 
  * a ROS Master
  * a ROS Parameter Server
- * a rosout loggign node
+ * a rosout logging node
 
  You will see ending with `started core service [/rosout]. If you see 'roscore: command not found' then you have not sourced your environment, please refer to section 5.1. .bashrc Setup.
 
