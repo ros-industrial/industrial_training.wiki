@@ -13,11 +13,14 @@ Now that we’ve got a working MoveIt configuration for your workcell and we’v
 In this exercise, your goal is to modify the myworkcell_core node to:
 
  1. Move the robot’s tool frame to the center of the part location as reported by the service call to your vision node.
- 1. This Z direction of the part-pose frame faces upward and the Z-direction of the robot’s tool frame points outward. For the robot to point downward at the target, you’ll need to flip the Z axis of the part frame by 180 degrees.
+
+ 2. This Z direction of the part-pose frame faces upward and the Z-direction of the robot’s tool frame points outward. For the robot to point downward at the target, you’ll need to flip the Z axis of the part frame by 180 degrees.
 
 # Scan-N-Plan Application: Guidance
+
  1. The simple moveit planning interface is part of the moveit_ros_planning_interface package, so you’ll need to add this as a dependency to your myworkcell_core package. Modify your package.xml and CMakeLists.txt file accordingly.
-``` cmake
+
+ ``` cmake
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   message_generation
@@ -26,19 +29,22 @@ find_package(catkin REQUIRED COMPONENTS
   tf
   moveit_ros_planning_interface
 )
-```
+ ```
 
-``` xml
+ ``` xml
 <build_depend>moveit_ros_planning_interface</build_depend>
 <run_depend>moveit_ros_planning_interface</run_depend>
-```
+ ```
 
- 1. Add an instance of a {{{moveit::planning_interface::MoveGroup}}} object to your coordinate node. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
-``` c++
+ 2. Add an instance of a {{{moveit::planning_interface::MoveGroup}}} object to your coordinate node. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
+
+ ``` c++
 moveit::planning_interface::MoveGroup group_ (“manipulator”);
-```
+ ```
+
  3. Flip the Z-axis of the part frame 180 degrees with the help of the provided “transformPose()” helper function.
-``` c++
+
+ ``` c++
 geometry_msgs::Pose transformPose(const geometry_msgs::Pose& in) const
 {
   tf::Transform in_world; tf::poseMsgToTF(in, in_world);
@@ -49,13 +55,15 @@ geometry_msgs::Pose transformPose(const geometry_msgs::Pose& in) const
   tf::poseTFToMsg(in_world, msg);
   return msg;
  }
-```
+ ```
 
  4. Set the pose target of your robot using the MoveGroup object’s setPoseTarget() function. Execute motion using the group’s “move()” function.
-``` c++
+
+ ``` c++
 srv.response.pose = transformPose(srv.response.pose);
 // Plan for robot to move to part     
 group_.setPoseTarget(srv.response.pose); 
 group_.move();
-```
+ ```
+
  4. Test the system!
