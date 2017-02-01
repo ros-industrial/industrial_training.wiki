@@ -1,17 +1,17 @@
-== Motivation ==
+# Motivation
 The ROS Scan-N-Plan application is complete and tested.  It is important to thoroughly document the code so that other developers may easily understand this program. 
 
-== Information and Resources ==
+# Information and Resources
 
 doxygen generates documentation from annotated source code: http://www.doxygen.org/
 
 rosdoc_lite is a ROS wrapper for doxygen: http://wiki.ros.org/rosdoc_lite
 
-== Scan-N-Plan Application: Problem Statement ==
+# Scan-N-Plan Application: Problem Statement
 We have completed and tested our Scan-N-Plan program and we need to release the code to the public.  Your goal is to make documentation viewable in a browser.  You may accomplish this by annotated the myworkcell_core package with doxygen syntax and generating documentation with rosdoc_lite. 
 
-== Scan-N-Plan Application: Guidance ==
-=== Annotate the Source Code ===
+# Scan-N-Plan Application: Guidance
+## Annotate the Source Code
  1. Open the myworkcell_node.cpp file from the previous example. 
  1. Annotate above the ScanNPlan Class:
 {{{
@@ -51,7 +51,7 @@ void start()
 int main(int argc, char** argv)
 }}}
  1. Additional annotations may be  placed above private variables or other important code elements.
-=== Generate documentation ===
+## Generate documentation
  1. Build the package so we can source it later:
 {{{
 catkin_make
@@ -65,7 +65,7 @@ source ./devel/setup.bash
 roscd myworkcell_core
 rosdoc_lite .
 }}}
-=== View the Documentation ===
+## View the Documentation
  1.  Open the documentation in a browser:
 {{{
 firefox doc/html/index.html
