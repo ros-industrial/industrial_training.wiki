@@ -22,32 +22,30 @@ We have the software skeleton of our Scan-N-Plan application, so let’s take th
  2.	Understand robot kinematics
  3.	Perform transformation math
 Your goal is to describe a workcell that features:
- 1.	An origin frame called {{{world}}}
+ 1.	An origin frame called `world`
  2.	A separate frame with “table” geometry (a flat rectangular prism)
- 3.	A frame (geometry optional) called {{{camera_frame}}} that is oriented such that it's Z axis is aligned with the X axis of {{{world}}}.
+ 3.	A frame (geometry optional) called `camera_frame` that is oriented such that it's Z axis is aligned with the X axis of `world`
 
 # Scan-N-Plan Application: Guidance
 
- 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDF’s typically go into their own subfolder ''urdf/''. See the <https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support> example of an ABB 2400 support package. Add a {{{urdf}}} sub-folder to your application support package.
- 3.	Create a new file that ends in .urdf inside the {{{urdf/}}} folder and insert the following XML skeleton:
- {{{
- <?xml version="1.0" ?>
- <robot name="table">
+ 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDF’s typically go into their own subfolder ''urdf/''. See the <https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support> example of an ABB 2400 support package. Add a `urdf` sub-folder to your application support package.
+ 3.	Create a new file that ends in .urdf inside the `urdf/` folder and insert the following XML skeleton:
+ 
+` <?xml version="1.0" ?>`
+ `<robot name="table">`
 
- </robot>
- }}}
+ `</robot>`
+
  6.	To visualize your work-cell as it develops, run:
- {{{
- roslaunch urdf_tutorial xacro_display model:=<RELATIVE_PATH_TO_URDF>
- }}}
- {{{#!wiki note
+
+ `roslaunch urdf_tutorial xacro_display model:=<RELATIVE_PATH_TO_URDF>`
+
 If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.
- }}}
 
  4.	Add the required links. See the <https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71> example from an ABB2400.
-   a. Add the {{{world}}} frame.
+   a. Add the `world` frame.
 
-   a. Add the {{{table}}} frame, and be sure to specify both collision & visual geometry tags. See the {{{box}}} type in the XML specification.
+   a. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
 
-   a. Add the {{{camera_frame}}} frame. You'll need to specify an {{{rpy}}} tag inside the associated joint {{{origin}}} tag.
+   a. Add the `camera_frame` frame. You'll need to specify an `rpy` tag inside the associated joint `origin` tag.
  5.	Connect your links with a fixed joint.
