@@ -24,37 +24,43 @@ In this exercise, you will:
 You may also choose to launch `myworkcell_core` node with the others or keep it separate.
 
 # Scan-N-Plan Application: Guidance
+
  1. In your workspace, create the new package `myworkcell_support` with a dependency on `myworkcell_core`
-```
+
+ ```
   catkin_create_pkg myworkcell_support myworkcell_core
-```
+ ```
 
  2. Create a directory for launch files
-```
+
+ ```
   mkdir launch
-```
+ ```
 
  3. Create a new file, `workcell.launch` with the following XML skeleton:
-```
+
+ ``` xml
 <launch>
 
 </launch>
-```
+ ```
 
  4. Insert lines to bring up the nodes outlined in the problem statement. See the reference documentation for more information.
-```
 
+ ``` xml
   <node name="vision_node" pkg="myworkcell_core" type="vision_node" />
 
   <node name="fake_ar_publisher" pkg="fake_ar_publisher" type="fake_ar_publisher_node" />
-```
+ ```
  
  5. Test the launch file
-```
+
+ ```
  roslaunch myworkcell_support workcell.launch
-```
+ ```
 
  6. Launch files will suppress console output below the {{{ERROR}}} severity level by default. To undo this, add an extra tag to your launch files:
-```
+
+ ``` xml
  <node ... output="screen"/>
-```
+ ```
