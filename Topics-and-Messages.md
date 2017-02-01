@@ -1,0 +1,110 @@
+>In this exercise, we will explore the concept of ROS messages and topics.#
+
+# Motivation
+The first type ROS communication that we will explore is a one way communication called messages which are sent over channels called topics. Typically one node publishes messages on a topic and another node subscribes to messages on that same topic. In this module we will create a subscriber node which subscribes to an existing publisher (topic/message).
+
+# Reference Example
+
+[Create a Subscriber](http://www.ros.org/wiki/ROS/Tutorials/WritingPublisherSubscriber%28c%2B%2B%29)
+
+# Further Information and Resources
+
+<http://www.ros.org/wiki/ROS/Tutorials/UnderstandingTopics>
+
+<http://www.ros.org/wiki/ROS/Tutorials/ExaminingPublisherSubscriber>
+
+<http://www.ros.org/wiki/ROS/Tutorials/CreatingMsgAndSrv>
+
+# Scan-N-Plan Application: Problem Statement
+We now have a base ROS node and we want to build on this node. Now we want to create a subscriber within our node.
+
+Your goal is to create your first ROS subscriber:
+ 1.	First you will want to find out the message structure
+ 2.	You also want to determine the topic name
+ 3.     Lastly you can write the c++ code which serves as the subscriber
+
+
+# Scan-N-Plan Application: Guidance
+## Access the publisher package and Identify Message Type
+ 1. Locate the `fake_ar_publisher` package in resources
+```
+  rospack find fake_ar_publisher
+```
+ 1. Edit your package's `CMakeLists.txt` file (should live in catkin_ws/src/myworkcell_core/CMakeLists.txt or similar) to find the publisher package using find_package:
+```
+  ## Find catkin macros and libraries
+  ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
+  ## is used, also find other catkin packages
+  find_package(catkin REQUIRED COMPONENTS 
+    roscpp 
+    fake_ar_publisher
+  )
+```
+
+ 1. Add The catkin runtime dependency for publisher in `CMakeLists.txt`. 
+```
+  ## The catkin_package macro generates cmake config files for your package
+  ## Declare things to be passed to dependent projects
+  ## LIBRARIES: libraries you create in this project that dependent projects also need
+  ## CATKIN_DEPENDS: catkin_packages dependent projects also need
+  ## DEPENDS: system dependencies of this project that dependent projects also need
+  catkin_package(
+     INCLUDE_DIRS include
+   #  LIBRARIES lesson_simple_topic
+     CATKIN_DEPENDS 
+       roscpp 
+       fake_ar_puplisher
+  #  DEPENDS system_lib
+  )
+```
+
+ 1. `cd` into your catkin workspace
+```
+  cd ~/catkin_ws
+```
+ 1. Build your package.
+```
+  catkin_make
+```
+ 1. Run `source ./devel/setup.sh`
+ 1. In a terminal, enter `rosmsg list`.  You will notice that, included in the list, is `fake_ar_publisher/ARMarker`. (You may have to scroll backwards to find it).  If you want to see only the messages in a package, type `rosmsg package <package_name>`
+ 1. Type `rosmsg show fake_ar_publisher/ARMarker`.  The terminal will return the types and names of the fields in the message.
+  ~-''Note that three fields under the `header` field are indented, indicating that these are members of the `std_msgs/Header` message type''-~
+
+## Run a Publisher Node
+
+ 1. In a terminal, type `rosrun fake_ar_publisher fake_ar_publisher_node`. You should see the program start up and begin publishing messages.
+ 1. In another terminal, enter `rostopic list`.  You should see `/ARMarker` among the topics listed. Entering `rostopic type /ar_pose_marker` will return the type of the message.
+ 1. Enter `rostopic echo /ar_pose_marker`. The terminal will show the fields for each message as they come in, separated by a `---` line.  Press Ctrl+C to exit.
+ 1. Enter `rqt_plot`.
+  1. Once the window opens, type `/ar_pose_marker/pose/pose/position/x` in the "Topic:" field and click the "+" button. You should see the X value be plotted.
+  1. Type `/ar_pose_marker/pose/pose/position/y` in the topic field, and click on the add button.  You will now see both the x and y values being graphed.
+  1. Close the window
+ 1. Leave the publisher node running for the next task.
+
+## Creating a Subscriber Node
+ 1. Edit the `vision_node.cpp` file.
+ 1. Indclude the message type as a header
+```
+  #include <fake_ar_publisher/ARMarker.h>
+```
+ 1. Add the code that will be run when a message is received from the topic (the callback). 
+```
+  void visionCallback(const fake_ar_publisher::ARMarkerConstPtr& msg)
+  {
+    ROS_INFO("New position: %.1f,%.1f,%.1f", msg.x, msg.y,
+    msg.angle * 180.0 / 3.141592);
+  }
+```
+ 1. Add the code that will connect the callback to the topic (within main)
+```
+   ros::Subscriber subscriber = nh.subscribe("marker", 1000, visionCallback);
+```
+ 
+ 1. Run `catkin_make`, then `rosrun myworkcell_core vision_node`.
+ 1. You should see the positions display from the publisher.
+ 1. Press Ctrl+C on the publisher node.  The subscriber will stop displaying information.
+ 1. Start the publisher node again. The subscriber will continue to print messages as the new program runs.
+ 1. In a new terminal, type `rqt_graph`. You should see a window similar to the one below:<<BR>>
+ 1. The rectangles in the the window show the topics currently available on the system.
+ 1. The ovals are ROS nodes.  Arrows leaving the node indicate the topics the node publishes, and arrows entering the node indicate the topics the node subscribes to.
