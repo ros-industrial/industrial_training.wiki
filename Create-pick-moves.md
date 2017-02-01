@@ -23,7 +23,7 @@ The gripper moves through three poses in order to do a pick: Approach, target an
 
  * Since moveit plans the robot path for the arm's wrist, then it is necessary to convert all the pick poses to the wrist coordinate frame. 
  
- * The [[http://mirror.umd.edu/roswiki/doc/hydro/api/tf/html/c++/classtf_1_1Transformer.html#ac01a9f8709a828c427f1a5faa0ced42b|lookupTransform]] method can provide the pose of a target relative to another pose.
+ * The [[lookupTransform|http://mirror.umd.edu/roswiki/doc/hydro/api/tf/html/c++/classtf_1_1Transformer.html#ac01a9f8709a828c427f1a5faa0ced42b]] method can provide the pose of a target relative to another pose.
 
 # Build Code and Run
 
