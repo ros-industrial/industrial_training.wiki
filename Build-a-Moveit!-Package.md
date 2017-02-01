@@ -9,13 +9,18 @@ MoveIt! is a free-space motion planning framework for ROS. It’s an incredibly 
 
 # Scan-N-Plan Application: Problem Statement
 In this exercise, you will generate a MoveIt package for the UR5 work-cell you built in a previous step. This process will mostly involve running the MoveIt! setup assistant. At the end of the exercise you should have the following:
+
  1.	A new package called `myworkcell_moveit_config`
+
  2.	A moveit configuration with one group, manipulator, that consists of the kinematic chain between the UR5’s `base_link` and `tool0`.
+
  3.	Fun playing with the motion planning tools.
 
 # Scan-N-Plan Application: Guidance
+
  1. In a sourced terminal, you can start the MoveIt! Setup Assistant like so (don't forget auto-complete with tab):
-`roslaunch moveit_setup_assistant setup_assistant.launch`
+
+ `roslaunch moveit_setup_assistant setup_assistant.launch`
 
  2. `Create New MoveIt Configuration Package` and when prompted to load file, select the top level xacro file of the workspace you created previously.
 
@@ -23,51 +28,61 @@ In this exercise, you will generate a MoveIt package for the UR5 work-cell you b
 
  4. Generate a self collision matrix
  5. Add a fixed virtual base joint. E.g.
-```
+
+ ```
 name = 'FixedBase' (arbitrary)
 child = 'base_link' (should match the URDF root link)
 parent = 'world' (arbitrary, until robot is placed in an environment)
 type = 'fixed'
-```
+ ```
 
  6. Add a planning group called `manipulator` that names the kinematic chain between `base_link` and `tool0`.
+
   a. Set the kinematics solver to `KDLKinematicsPlugin`
 
  7. Don't worry about adding end effectors/grippers or passive joints for this exercise.
+
  8. If you'd like to add a named position, go ahead.
+
  9. Create a package and name it `myworkcell_moveit_config`.
 
-The outcome of these steps will be a new package that contains a large number of launch and configuration files. To try out your new configuration:
-```
+ The outcome of these steps will be a new package that contains a large number of launch and configuration files. To try out your new configuration:
+
+ ```
 roslaunch myworkcell_moveit_config demo.launch
 ```
 
 # Using MoveIt with Physical Hardware
+
 MoveIt!'s setup assistant generates a suite of files that, upon launch:
+
  * Loads your workspace description to the parameter server
  * Starts a node `move_group` that offers a suite of ROS services & actions for doing kinematics, motion planning, and more.
  * An internal simulator that publishes the last planned path on a loop for other tools (like RViz) to visualize.
 
-Essentially, MoveIt can publish a ROS message that defines a trajectory (joint positions over time), but it doesn't know how to pass that trajectory to your hardware.
+ Essentially, MoveIt can publish a ROS message that defines a trajectory (joint positions over time), but it doesn't know how to pass that trajectory to your hardware.
 
-To do this, we need to define a few extra files.
+ To do this, we need to define a few extra files.
 
- 5. Create a {{{controllers.yaml}}} file at {{{myworkcell_moveit_config/config/controllers.yaml}}} with the following contents:
-```
+ 1. Create a {{{controllers.yaml}}} file at {{{myworkcell_moveit_config/config/controllers.yaml}}} with the following contents:
+
+ ```
 controller_list:
   - name: ""
     action_ns: joint_trajectory_action
     type: FollowJointTrajectory
     joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
-```
+ ```
 
- 6. Create the `joint_names.yaml` file (`myworkcell_moveit_config/config/joint_names.yaml`):
-```
+ 2. Create the `joint_names.yaml` file (`myworkcell_moveit_config/config/joint_names.yaml`):
+
+ ```
 controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
-```
+ ```
 
- 7. Fill in the existing, but blank, controller_manager launch file (`myworkcell_moveit_config/launch/myworkcell_moveit_controller_manager.launch`):
-```
+ 3. Fill in the existing, but blank, controller_manager launch file (`myworkcell_moveit_config/launch/myworkcell_moveit_controller_manager.launch`):
+
+ ``` xml
 <launch>
   <arg name="moveit_controller_manager"
        default="moveit_simple_controller_manager/MoveItSimpleControllerManager"/>
@@ -76,10 +91,11 @@ controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, w
 
   <rosparam file="$(find myworkcell_moveit_config)/config/controllers.yaml"/>
 </launch>
-}}}
+ ```
 
- 8. Add the following launch file to the launch folder myworkcell_planning_execution.launch:
- {{{
+ 4. Add the following launch file to the launch folder myworkcell_planning_execution.launch:
+ 
+ ``` xml
 <launch>
   <!-- The planning and execution components of MoveIt! configured to run -->
   <!-- using the ROS-Industrial interface. -->
@@ -125,4 +141,4 @@ controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, w
   </include>
   
 </launch>
-```
+ ```
