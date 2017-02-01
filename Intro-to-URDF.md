@@ -37,7 +37,7 @@ Your goal is to describe a workcell that features:
     ```
  6.	To visualize your work-cell as it develops, run:
 
- `roslaunch urdf_tutorial xacro_display model:=<RELATIVE_PATH_TO_URDF>`
+ `roslaunch urdf_tutorial xacro_display.launch model:=<RELATIVE_PATH_TO_URDF>`
 
 If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.
 
