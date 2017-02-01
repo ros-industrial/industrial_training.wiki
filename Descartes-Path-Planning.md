@@ -12,6 +12,7 @@ This tutorial introduces you to Descartes, a ''Cartesian'' motion planner meant 
 [Descartes Wiki](http://wiki.ros.org/descartes)
 
 APIs:
+
 [descartes_core::!PathPlannerBase](http://docs.ros.org/indigo/api/descartes_core/html/classdescartes__core_1_1PathPlannerBase.html)
 
 [descartes_planner::!DensePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1DensePlanner.html)
