@@ -19,7 +19,7 @@ We have a good installation of ROS, and we need to take the first step to settin
 
 ### 5.1. Create a New Git Branch
 
-1. Work will be performed on the source files and we don't want to include them in the indigo-devel branch. Therefore we will create a new branch for our training session. Also, this will allow us to revert to a correct version if we accidentally change the files. You may name this branch whatever you want.
+1. Work will be performed on the source files and we don't want to include them in the kinetic-devel branch. Therefore we will create a new branch for our training session. Also, this will allow us to revert to a correct version if we accidentally change the files. You may name this branch whatever you want.
 
  `git checkout -b kinetic-devel-training`
 
