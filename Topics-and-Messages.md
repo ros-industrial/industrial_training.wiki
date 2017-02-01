@@ -138,3 +138,5 @@ Your goal is to create your first ROS subscriber:
  9. The rectangles in the the window show the topics currently available on the system.
 
  10. The ovals are ROS nodes.  Arrows leaving the node indicate the topics the node publishes, and arrows entering the node indicate the topics the node subscribes to.
+
+<p align="center"><img src=http://aeswiki.datasys.swri.edu/rositraining/Exercises/1.6?action=AttachFile&do=get&target=1.png /></p>
