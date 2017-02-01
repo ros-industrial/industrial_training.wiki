@@ -125,7 +125,7 @@ Your goal is to create your first ROS subscriber:
    ros::Subscriber subscriber = nh.subscribe("marker", 1000, visionCallback);
  ```
  
- 4. Run `catkin_make`, then `rosrun myworkcell_core vision_node`.
+ 4. Run `catkin build`, then `rosrun myworkcell_core vision_node`.
 
  5. You should see the positions display from the publisher.
 
