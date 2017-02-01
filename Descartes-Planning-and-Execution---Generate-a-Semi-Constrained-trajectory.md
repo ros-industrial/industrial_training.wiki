@@ -17,7 +17,7 @@
 
 # Build Code and Run
 
- * CD into your catkin workspace and run '''catkin_make'''
+ * CD into your catkin workspace and run '''catkin build'''
  * The run the application launch file
 ```
 roslaunch plan_and_run demo_run.launch
