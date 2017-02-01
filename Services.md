@@ -19,104 +19,125 @@ http://wiki.ros.org/ROS/Tutorials/ExaminingServiceClient
 We now have a base ROS node which is subscribing to some information and we want to build on this node. In addition we want this node to serve as a sub-function to another "main" node. The original vision node will now be responsible for subscribing to the AR information and responding to requests from the main workcell node. 
 
 Your goal is to create a more intricate system of nodes:
+
  1.	Update the vision node to include a service server
+
  2.	Create a new node which will eventually run the Scan-N-Plan App
    a  First create the new node (myworkcell_core) as a service client, we will expand from there 
 
 # Scan-N-Plan Application: Guidance
 
 ## Create service '''definition'''
+
   1. Similar to the message file located in the fake_ar_publisher package, we need to create a service file. The following is a generic structure of a service file:
-```
+
+ ```
   #request
   ---
   #response
-``
+ ```
 
-  1. Create a folder called `srv` inside of your package (at same level as current `src` folder)
+  2. Create a folder called `srv` inside of your package (at same level as current `src` folder)
 
-```
+ ```
   cd ~/catkin_ws/src/myworkcell_core
   mkdir srv
-```
+ ```
   
-  1. Create a file (gedit or QT) called `LocalizePart.srv` inside of the `srv` folder
+  3. Create a file (gedit or QT) called `LocalizePart.srv` inside of the `srv` folder
 
-  1. Inside the file, define the service as outlined above with a request of type `string` named `base_frame` and a response of type `geometry_msgs/Pose` named `pose`
-```
+  4. Inside the file, define the service as outlined above with a request of type `string` named `base_frame` and a response of type `geometry_msgs/Pose` named `pose`
+
+ ```
   #request
   string base_frame
   ---
   #response
   geometry_msgs/Pose pose
-```
+ ```
 
-  1. Edit the `CMakeLists.txt` to find the message_generation package
-```
+  5. Edit the `CMakeLists.txt` to find the message_generation package
+
+ ``` cmake
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   fake_ar_publisher
   geometry_msgs
   message_generation
 )
-```
+ ```
 
-  1. Edit the `CMakeLists.txt` to generate services in the srv folder
-```
+  6. Edit the `CMakeLists.txt` to generate services in the srv folder
+
+ ``` cmake
 ## Generate services in the 'srv' folder
 add_service_files(
   FILES
   LocalizePart.srv
 )
-```
+ ```
 
-  1. Edit the `CMakeLists.txt` to enable generation of messages and services
-```
+  7. Edit the `CMakeLists.txt` to enable generation of messages and services
+
+ ``` cmake
 ## Generate added messages and services with any dependencies listed here
 generate_messages(
   DEPENDENCIES
   geometry_msgs
   std_msgs  # Or other packages containing msgs
 )
-```
+ ```
 
-  1. Edit the `CMakeLists.txt` to add a catkin dependency on message_runtime
-```
+  8. Edit the `CMakeLists.txt` to add a catkin dependency on message_runtime
+
+ ``` cmake
 catkin_package(
 #  INCLUDE_DIRS include
 #  LIBRARIES myworkcell_node
   CATKIN_DEPENDS roscpp fake_ar_publisher message_runtime
 #  DEPENDS system_lib
 )
-```
-  1. Edit the `package.xml` file to add a build dependency on message_generation:
-```
+ ```
+
+  9. Edit the `package.xml` file to add a build dependency on message_generation:
+
+ ``` xml
 <build_depend>message_generation</build_depend>
 <build_depend>geometry_msgs</build_depend>
-```
-  1. Edit the `package.xml` file to add a run dependency on message_generation:
-```
+ ```
+
+  10. Edit the `package.xml` file to add a run dependency on message_generation:
+
+ ``` xml
 <run_depend>message_runtime</run_depend>
 <run_depend>geometry_msgs</run_depend>
-```
+ ```
 
-  5. NOW! you have a service defined in you package and you can attempt to '''Build''' the code to generate the service
+  11. NOW! you have a service defined in you package and you can attempt to '''Build''' the code to generate the service
+
    1. `cd` into your catkin workspace
-   1. Run `catkin_make` (or use Qt!)
+
+   2. Run `catkin_make` (or use Qt!)
 
 ## Service '''server'''
 
-  1. '''Edit''' ''vision_node.cpp''; remember the [[http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29|ros wiki]] is a resource. <<BR>>
+  1. '''Edit''' ''vision_node.cpp''; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29) is a resource.
+
   2. Create a ROS ServiceServer named server_
-```
+
+ ``` c++
   ros::ServiceServer server_;//lives inside of class
-```
+ ```
+
   2. Advertise your service
-```
+
+ ``` c++
   server_ = nh.advertiseService("localize_part", &Localizer::localizePart, this);
-```
+ ```
+
   3. Your service callback is named `localizePart`, create the empty boolean function with this name. Remember that your request and response types were created in the .srv file. The arguments to the boolean function are the request and response type with the structure `Package::ServiceName:Request` or `Package::ServiceName:Response`. 
-```
+
+ ``` c++
   bool localizePart(myworkcell_core::LocalizePart::Request& req,
                     myworkcell_core::LocalizePart::Response& res)
   {
@@ -127,16 +148,18 @@ catkin_package(
     res.pose = p->pose.pose;
     return true;
   }
-```
+ ```
+
   4. Update your subscriber callback to create a variable which is also accessible to the service callback
-```
+
+ ``` c++
   void visionCallback(const fake_ar_publisher::ARMarkerConstPtr& msg)
   {
     last_msg_ = msg;
   }
 
   fake_ar_publisher::ARMarkerConstPtr last_msg_;lives inside of class with server_
-```
+ ```
   3. Your service callback is named `localizePart`, now write the code for the boolean function which will fill the response. The response is of type geometry_msgs/Pose, which is also contained in the message from the fake_ar_publisher. Take the information that you are currently subscribing to and put the Pose information into the service response. 
 ```
   bool localizePart(myworkcell_core::LocalizePart::Request& req,
@@ -153,7 +176,8 @@ catkin_package(
 
 ## Service '''client'''
 
-  1. '''Create''' ''myworkcell_node.cpp''. <<BR>>
+  1. '''Create''' ''myworkcell_node.cpp''.
+
   1. Be sure to include the standard ros header as well as the service header
 ```
 #include <ros/ros.h>
