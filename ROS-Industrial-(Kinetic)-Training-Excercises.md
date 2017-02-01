@@ -36,7 +36,7 @@
 * [Exercise 3.1](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) - Workcell XACRO
 * [Exercise 3.2](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) - Coordinate Transforms using TF
 * [Exercise 3.3](https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package) - Build a Moveit! Package
-* [Exercise 3.4](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning)
+* [Exercise 3.4](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-RVIZ) - Motion Planning using RViz
 
 ## Session 4 - Descartes & Perception
 * [Presentation Slides - Session 4](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+4%28Indigo-Devel%29.pdf)
