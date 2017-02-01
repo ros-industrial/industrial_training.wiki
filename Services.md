@@ -1,0 +1,261 @@
+>In this exercise, we will create a custom service by defining a .srv file. Then we will write server and client nodes to utilize this service.
+# Motivation
+The first type of ROS communication that we explored was a one way interaction called messages which are sent over channels called topics. Now we are going to explore a different communication type which is a two-way interaction via a request from one node to another and a response from that node to the first. In this module we will create a service server (waits for request and comes up with response) and client (makes request for info then waits for response). 
+
+# Reference Example
+
+[Create a Service Server/Client](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29)
+
+# Further Information and Resources
+
+http://wiki.ros.org/ROS/Tutorials/CreatingMsgAndSrv
+
+http://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams
+
+http://wiki.ros.org/ROS/Tutorials/ExaminingServiceClient
+
+# Scan-N-Plan Application: Problem Statement
+We now have a base ROS node which is subscribing to some information and we want to build on this node. In addition we want this node to serve as a sub-function to another "main" node. The original vision node will now be responsible for subscribing to the AR information and responding to requests from the main workcell node. 
+
+Your goal is to create a more intricate system of nodes:
+ 1.	Update the vision node to include a service server
+ 2.	Create a new node which will eventually run the Scan-N-Plan App
+   a  First create the new node (myworkcell_core) as a service client, we will expand from there 
+
+# Scan-N-Plan Application: Guidance
+
+## Create service '''definition'''
+  1. Similar to the message file located in the fake_ar_publisher package, we need to create a service file. The following is a generic structure of a service file:
+```
+  #request
+  ---
+  #response
+``
+
+  1. Create a folder called `srv` inside of your package (at same level as current `src` folder)
+
+```
+  cd ~/catkin_ws/src/myworkcell_core
+  mkdir srv
+```
+  
+  1. Create a file (gedit or QT) called `LocalizePart.srv` inside of the `srv` folder
+
+  1. Inside the file, define the service as outlined above with a request of type `string` named `base_frame` and a response of type `geometry_msgs/Pose` named `pose`
+```
+  #request
+  string base_frame
+  ---
+  #response
+  geometry_msgs/Pose pose
+```
+
+  1. Edit the `CMakeLists.txt` to find the message_generation package
+```
+find_package(catkin REQUIRED COMPONENTS
+  roscpp
+  fake_ar_publisher
+  geometry_msgs
+  message_generation
+)
+```
+
+  1. Edit the `CMakeLists.txt` to generate services in the srv folder
+```
+## Generate services in the 'srv' folder
+add_service_files(
+  FILES
+  LocalizePart.srv
+)
+```
+
+  1. Edit the `CMakeLists.txt` to enable generation of messages and services
+```
+## Generate added messages and services with any dependencies listed here
+generate_messages(
+  DEPENDENCIES
+  geometry_msgs
+  std_msgs  # Or other packages containing msgs
+)
+```
+
+  1. Edit the `CMakeLists.txt` to add a catkin dependency on message_runtime
+```
+catkin_package(
+#  INCLUDE_DIRS include
+#  LIBRARIES myworkcell_node
+  CATKIN_DEPENDS roscpp fake_ar_publisher message_runtime
+#  DEPENDS system_lib
+)
+```
+  1. Edit the `package.xml` file to add a build dependency on message_generation:
+```
+<build_depend>message_generation</build_depend>
+<build_depend>geometry_msgs</build_depend>
+```
+  1. Edit the `package.xml` file to add a run dependency on message_generation:
+```
+<run_depend>message_runtime</run_depend>
+<run_depend>geometry_msgs</run_depend>
+```
+
+  5. NOW! you have a service defined in you package and you can attempt to '''Build''' the code to generate the service
+   1. `cd` into your catkin workspace
+   1. Run `catkin_make` (or use Qt!)
+
+## Service '''server'''
+
+  1. '''Edit''' ''vision_node.cpp''; remember the [[http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29|ros wiki]] is a resource. <<BR>>
+  2. Create a ROS ServiceServer named server_
+```
+  ros::ServiceServer server_;//lives inside of class
+```
+  2. Advertise your service
+```
+  server_ = nh.advertiseService("localize_part", &Localizer::localizePart, this);
+```
+  3. Your service callback is named `localizePart`, create the empty boolean function with this name. Remember that your request and response types were created in the .srv file. The arguments to the boolean function are the request and response type with the structure `Package::ServiceName:Request` or `Package::ServiceName:Response`. 
+```
+  bool localizePart(myworkcell_core::LocalizePart::Request& req,
+                    myworkcell_core::LocalizePart::Response& res)
+  {
+    // Read last message
+    fake_ar_publisher::ARMarkerConstPtr p = last_msg_;  
+    if (!p) return false;
+
+    res.pose = p->pose.pose;
+    return true;
+  }
+```
+  4. Update your subscriber callback to create a variable which is also accessible to the service callback
+```
+  void visionCallback(const fake_ar_publisher::ARMarkerConstPtr& msg)
+  {
+    last_msg_ = msg;
+  }
+
+  fake_ar_publisher::ARMarkerConstPtr last_msg_;lives inside of class with server_
+```
+  3. Your service callback is named `localizePart`, now write the code for the boolean function which will fill the response. The response is of type geometry_msgs/Pose, which is also contained in the message from the fake_ar_publisher. Take the information that you are currently subscribing to and put the Pose information into the service response. 
+```
+  bool localizePart(myworkcell_core::LocalizePart::Request& req,
+                    myworkcell_core::LocalizePart::Response& res)
+  {
+    // Read last message
+    fake_ar_publisher::ARMarkerConstPtr p = last_msg_;  
+    if (!p) return false;
+
+    res.pose = p->pose.pose;
+    return true;
+  }
+```
+
+## Service '''client'''
+
+  1. '''Create''' ''myworkcell_node.cpp''. <<BR>>
+  1. Be sure to include the standard ros header as well as the service header
+```
+#include <ros/ros.h>
+#include <myworkcell_core/LocalizePart.h>
+```
+  1. Create your main function (standard cpp main) and make sure to initialize your ROS node and create the node handle.
+```
+  ros::init(argc, argv, "myworkcell_node");
+  ros::NodeHandle nh;
+
+  // Hello World
+  ROS_INFO("Hello, World! ScanNPlan node has been initialized");
+
+  //make sure at the end of main to spin
+  ros::spin();
+```
+  1. We will be using a cpp class. The class will be called ScanNPlan. Create a skeleton of this class with a ScanNPlan constructor which takes in a ros nodehandle. Also be sure to have a private area for some internal/private variables.
+```
+class ScanNPlan
+{
+public:
+  ScanNPlan(ros::NodeHandle& nh)
+  {
+
+  }
+
+private:
+  // Planning components
+
+};
+```
+  1. Within your new ScanNPlan class, create a void function (named `start`) with no arguments. This function will call the service from the client and it will print the response. The client should be created as a ROS ServiceClient which is a private member of the class. Additionally your constructor should initialize the client to subscribe to the service as the client. 
+```
+class ScanNPlan
+{
+public:
+  ScanNPlan(ros::NodeHandle& nh)
+  {
+    vision_client_ = nh.serviceClient<myworkcell_core::LocalizePart>("localize_part");
+  }
+
+  void start()
+  {
+    ROS_INFO("Attempting to localize part");
+    // Localize the part
+    myworkcell_core::LocalizePart srv;
+    if (!vision_client_.call(srv))
+    {
+      ROS_ERROR("Could not localize part");
+      return;
+    }
+    ROS_INFO_STREAM("part localized: " << srv.response);
+  }
+
+private:
+  // Planning components
+  ros::ServiceClient vision_client_;
+};
+```
+
+  1. Now back in your main function, instantiate the ScanNPlan class as `app` and call the start function.
+```
+  ScanNPlan app (nh);
+
+  ros::Duration(.5).sleep();
+
+  app.start();
+```
+
+## Build service client/server nodes
+  1. Edit the `CMakeLists.txt` to add CMake target dependencies to ensure services are generated before the executables.
+```
+## Add cmake target dependencies of the executable
+## same as for the library above
+add_dependencies(myworkcell_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+```
+
+  1. Edit the `CMakeLists.txt` to add your myworkcell_node as an executable and link libraries to it.
+```
+## Declare a C++ executable
+add_executable(vision_node src/vision_node.cpp)
+add_executable(myworkcell_node src/myworkcell_node.cpp)
+
+## Specify libraries to link a library or executable target against
+target_link_libraries(vision_node ${catkin_LIBRARIES})
+target_link_libraries(myworkcell_node ${catkin_LIBRARIES})
+```
+
+  5. '''Build''' the nodes
+   1. `cd` into your catkin workspace
+   1. Run `catkin_make` (or use Qt!)
+
+## Use new service
+
+  1. Enter each of these commands in their own terminal:
+```
+roscore
+rosrun fake_ar_publisher fake_ar_publisher_node
+rosrun myworkcell_core vision_node
+rosrun myworkcell_core myworkcell_node
+```
+## Terminal commands for services
+```
+rossrv show myworkcell_core/LocalizePart}}}
+```
