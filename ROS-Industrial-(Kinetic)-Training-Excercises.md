@@ -21,7 +21,7 @@
 * [Exercise 1.1](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.1) - Create a Workspace
 * [Exercise 1.2](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.2) - Installing Packages
 * [Exercise 1.3](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.3) - Building Packages
-* [Exercise 1.4](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.4) - Topics and Messages
+* [Exercise 1.4](https://github.com/ros-industrial/industrial_training/wiki/Topics-and-Messages) - Topics and Messages
 
 ## Session 2 - Basic ROS Applications
 * [Presentation Slides - Session 2](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+2+%28Indigo-Devel%29.pdf)
