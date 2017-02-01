@@ -29,13 +29,6 @@ roslaunch plan_and_run demo_run.launch
 
 [descartes_planner::DensePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1DensePlanner.html)
 
-
- ||<tablewidth="717px" tableheight="31px" tablestyle="max-width: 60%;"#E5EEFF style="border:solid;border-color:#4A7EBB;border-width:2px;">In this exercise, we'll pass our trajectory to the Descartes planner in order to plan a robot path ||
-
-
-
-||<tablewidth="100%" tablestyle="font-size:80%"rowstyle="border:none"style="border:none">[[../Exercise 5|< Prev]] ||<style="border:none;text-align:right">[[../Exercise 7|Next >]] ||
-
 # Locate exercise source file
 
   * Go to the main application source file located in '''plan_and_run/src/plan_and_run_node.cpp'''.
@@ -59,7 +52,6 @@ roslaunch plan_and_run demo_run.launch
 ```
 roslaunch plan_and_run demo_run.launch
 ```
-
 
 # API References
 
