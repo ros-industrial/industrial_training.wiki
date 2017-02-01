@@ -10,7 +10,7 @@ In order to start programming in ROS, you should know how to install ROS on a ne
 [Configuring ROS](http://www.ros.org/wiki/ROS/Tutorials/InstallingandConfiguringROSEnvironment)
 
 ## 3. Further Information and Resources
-[Installation Instructions](http://www.ros.org/wiki/indigo/Installation/Ubuntu)
+[Installation Instructions](http://www.ros.org/wiki/kinetic/Installation/Ubuntu)
 
 [Navigating ROS](http://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem)
 
@@ -25,7 +25,7 @@ We believe we have a good installation of ROS but lets test it to make sure.
 
 2. If they are not then you might need to 'source' some setup.*sh files.
 
- `source /opt/ros/indigo/setup.bash`
+ `source /opt/ros/kinetic/setup.bash`
 
 3. You will need to run this command on every new shell you open to have access to the ROS commands, unless you add this line to your .bashrc:
 
