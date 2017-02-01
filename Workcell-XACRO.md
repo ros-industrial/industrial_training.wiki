@@ -45,6 +45,6 @@ Macros in Xacro are just fancy wrappers around copy-paste. You make a macro and 
  <xacro:ur5_robot prefix="" joint_limited="false"/>
  `
 
- 5. Connect the UR5 {{{base_link}}} to your existing static geometry with a fixed link.
+ 5. Connect the UR5 `base_link` to your existing static geometry with a fixed link.
 
 In case you’re curious, the second parameter to the UR5 macro, “joint_limited”, switches some of the robot’s joints from continuous (able to rotate forever) to merely revolute (has a joint limit). While in reality, some of the UR5’s joints can rotate forever it can make some path planners choke. Continuous motion also doesn’t play nice if your robot has any cables attached to it.
