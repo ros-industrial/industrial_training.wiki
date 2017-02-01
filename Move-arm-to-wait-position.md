@@ -12,39 +12,38 @@
 
   * Find every line that begins with the comment "''Fill Code: ''" and read the description.  Then, replace every instance of the comment  "''ENTER CODE HERE''"  
  with the appropriate line of code
-   {{{
+```
 /* Fill Code: 
      .
      .
      .
 */
 /* ========  ENTER CODE HERE ======== */
-  }}}
+```
 
   * The name of the predefined "wait" pose was saved in the global variable '''cfg.WAIT_POSE_NAME''' during initialization.
 
-== Build Code and Run ==
+# Build Code and Run
 
   * Compile the pick and place node  in Eclipse
-   {{{
+```
 Project -> Build Project
-  }}}
+```
 
   * Alternatively, in a terminal cd into the '''demo_manipulation''' directory and do the following
-   {{{
-catkin_make --pkg collision_avoidance_pick_and_place
-  }}}
+```
+catkin build --pkg collision_avoidance_pick_and_place
+```
 
   * Run your node with the launch file:
-   {{{
+```
 roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
-  }}}
+```
   * If the robot is not already in the wait position, it should move to the wait position. In the terminal, you will see something like the following message:
-   {{{
+```
 [ INFO] [1400553673.460328538]: Move wait Succeeded
 [ERROR] [1400553673.460434627]: set_gripper is not implemented yet.  Aborting.
-  }}}
-
+```
 
 # API References
 
