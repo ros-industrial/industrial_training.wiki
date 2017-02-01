@@ -44,7 +44,7 @@ Your goal is to create your first ROS node:
 3. There will now be a folder named _myworkcell_core_. Change into that folder and edit the _package.xml_ file. Edit the file and change the description, author, etc., as desired.
 
  ```
-cd src
+cd myworkcell_core
 gedit package.xml
  ```
 
