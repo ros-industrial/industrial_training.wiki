@@ -22,7 +22,7 @@ An installation [shell script](https://github.com/AustinDeric/ros-industrial-env
 # Check Out the Code from GitHub 
 Clone the industrial training repository into your home directory and build it:
 
-`git clone -b kinetic-devel https://github.com/ros-industrial/industrial_training.git`
+`git clone -b kinetic-devel https://github.com/AustinDeric/industrial_training.git`
 
 `cd industrial_training`
 
