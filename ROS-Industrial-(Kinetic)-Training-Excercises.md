@@ -64,7 +64,7 @@
 * [Perception-Driven Manipulation Exercise 7](https://github.com/ros-industrial/industrial_training/wiki/Detect-box-pick-point) - Detect box pick point
 * [Perception-Driven Manipulation Exercise 8](https://github.com/ros-industrial/industrial_training/wiki/Create-pick-moves) - Create pick moves
 * [Perception-Driven Manipulation Exercise 9](https://github.com/ros-industrial/industrial_training/wiki/Pick-up-box) - Pick up box
-* [Perception-Driven Manipulation Exercise 10](https://github.com/ros-industrial/industrial_training/wiki/) - Create place moves
+* [Perception-Driven Manipulation Exercise 10](https://github.com/ros-industrial/industrial_training/wiki/Create-place-moves) - Create place moves
 * [Perception-Driven Manipulation Exercise 11](https://github.com/ros-industrial/industrial_training/wiki/Place-box) - Place box
 
 ## Application Demo - Descartes Planning and Execution
