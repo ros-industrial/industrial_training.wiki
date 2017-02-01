@@ -6,23 +6,28 @@ Most of the infrastructure for a ros node has already been completed for you; th
 
  1. Headers:
 
- 1. int main():<<BR>>  The main function has been provided along with a while loop within the main function
+ 1. int main():
+The main function has been provided along with a while loop within the main function
 
- 1. ROS initialization<<BR>>  Both ros::init and ros::NodeHandle have been called/initialized. Additionally there is a private nodehandle to use if you want to get parameters from a launch file within the node's namespace.
+ 1. ROS initialization:
+Both ros::init and ros::NodeHandle have been called/initialized. Additionally there is a private nodehandle to use if you want to get parameters from a launch file within the node's namespace.
 
- 1. Set up parameters<<BR>>  Currently there are three parameters included in the example and they are strings which represent the world frame, the camera frame and the topic being published by the camera. It would be easy to write up a few nh.getParam lines which would read these parameters in from a launch file. If you have the time, you should set this up because there will be many parameters for the pcl methods that would be better adjusted via a launch file that hardcoded.
+ 1. Set up parameters:
+Currently there are three parameters included in the example and they are strings which represent the world frame, the camera frame and the topic being published by the camera. It would be easy to write up a few nh.getParam lines which would read these parameters in from a launch file. If you have the time, you should set this up because there will be many parameters for the pcl methods that would be better adjusted via a launch file that hardcoded.
 
- 1. Set up publishers<<BR>>  Two publishers have been set up to publish ros messages for point clouds. It is often useful to visualize your results when working with image or point cloud processing.
+ 1. Set up publishers:
+Two publishers have been set up to publish ros messages for point clouds. It is often useful to visualize your results when working with image or point cloud processing.
 
- 1. Listen for PointCloud2 (within while loop)<<BR>>  Typically one would listen for a ros message using the ros subscribe method with a callback function, as done [[http://wiki.ros.org/pcl/Tutorials|here]]. However it is often useful to do this outside of a callback function, so we show an example of listening for a message using ros::topic::waitForMessage.
+ 1. Listen for PointCloud2 (within while loop):
+Typically one would listen for a ros message using the ros subscribe method with a callback function, as done <http://wiki.ros.org/pcl/Tutorials>. However it is often useful to do this outside of a callback function, so we show an example of listening for a message using ros::topic::waitForMessage.
 
- 1. Transform PointCloud2 (within while loop)<<BR>>
- While we could work in the camera frame, things are more understandable/useful if we looking at the points of a point cloud in an xyz space that makes more sense with our environment. In this case we are transforming the points from the camera frame to a world frame. 
+ 1. Transform PointCloud2 (within while loop):
+While we could work in the camera frame, things are more understandable/useful if we looking at the points of a point cloud in an xyz space that makes more sense with our environment. In this case we are transforming the points from the camera frame to a world frame. 
 
  1. Convert PointCloud2 (ROS to PCL) (within while loop)
 
- 1. Convert PointCloud2 (PCL to ROS) and publish (within while loop)<<BR>>
- This step is not necessary, but visualizing point cloud processing results is often useful, so conversion back into a ROS type and creating the ROS message for publishing is done for you. 
+ 1. Convert PointCloud2 (PCL to ROS) and publish (within while loop):
+This step is not necessary, but visualizing point cloud processing results is often useful, so conversion back into a ROS type and creating the ROS message for publishing is done for you. 
 
 So it seems that a lot has been done! Should be easy to finish up... All you need to do is fill in the middle section.
 
