@@ -23,6 +23,6 @@ roslaunch plan_and_run demo_run.launch
 
 # API References
 
-[ros::!NodeHandle](http://docs.ros.org/indigo/api/roscpp/html/classros_1_1NodeHandle.html)
+[ros::NodeHandle](http://docs.ros.org/indigo/api/roscpp/html/classros_1_1NodeHandle.html)
 
-[!NodeHandle::getParam()](http://docs.ros.org/indigo/api/roscpp/html/classros_1_1NodeHandle.html#afaaf745b7483da9a621b07db0700f866)
+[NodeHandle::getParam()](http://docs.ros.org/indigo/api/roscpp/html/classros_1_1NodeHandle.html#afaaf745b7483da9a621b07db0700f866)
