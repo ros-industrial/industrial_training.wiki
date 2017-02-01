@@ -10,7 +10,7 @@ The VM method is the most convenient method of utilizing the training materials:
 
 
 ## Limitations of Virtual Box
-The virtual box is limited both in hardware capability(due to VM limitations) and package installs (to save space).  Kinect based demos aren't possible due to USB limitations.  Additional packages may be installed after downloading the VM, see [[#ROS_Software_Installation|here]].   
+The virtual box is limited both in hardware capability(due to VM limitations) and package installs (to save space).  Kinect based demos aren't possible due to USB limitations.   
 
 ## Common VM Issues
 On most new systems, Virtual Box and VMs work out of the box.  The following is a list of issues others have encountered and solutions:
