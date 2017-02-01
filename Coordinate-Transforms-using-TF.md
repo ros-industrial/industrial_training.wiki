@@ -15,17 +15,16 @@ TF is a fundamental tool that allows for the lookup the transformation between a
 
 # Scan-N-Plan Application: Problem Statement
 The part pose information returned by our (simulated) camera is given in the optical reference frame of the camera itself. For the robot to do something with this data, we need to transform the data into the robot’s base frame.
-Specifically, edit the service callback inside the vision_node to transform the last known part pose from {{{camera_frame}}} to the service call’s {{{target_frame}}} request field.
+Specifically, edit the service callback inside the vision_node to transform the last known part pose from `camera_frame` to the service call’s `target_frame` request field.
 
 
 # Scan-N-Plan Application: Guidance
 
  1.	Locate the service callback inside the vision_node file.
- 1.     Specify {{{tf}}} as a dependency of your core package.
- 2.	Add a {{{tf::TransformListener}}} object to the vision node. 
+ 1.     Specify `tf` as a dependency of your core package.
+ 2.	Add a `tf::TransformListener` object to the vision node. 
 
 This can either be at global scope if your vision node is implemented with free functions, a member of your class if you went that route, or even a static variable inside the callback itself if you’re feeling frisky.
-
 ```
 #include <tf/transform_listener.h>
 tf::TransformListener listener;
