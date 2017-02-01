@@ -68,7 +68,7 @@
 * [Perception-Driven Manipulation Exercise 11](https://github.com/ros-industrial/industrial_training/wiki/Place-box) - Place box
 
 ## Application Demo - Descartes Planning and Execution
-* [Introduction](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Introduction)
+* [Introduction](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Introduction)
 * [Structure](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Structure)
 * [Setup](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Setup)
 * [General Instructions](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution-General-Instructions)
