@@ -47,7 +47,7 @@ Your goal is to have access to both of these packages' resources within your pac
  * This is a tool for searching the titles and descriptions of all available packages for the term "ros-kinetic-calibration".
  * Among the packages listed is _ros-kinetic-calibration-msgs_. This will be the one we will install.
 
-3. Type _apt-get install ros-indigo-calibration-msgs_.
+3. Type _apt-get install ros-kinetic-calibration-msgs_.
 
  `apt-get install ros-kinetic-calibration-msgs`
 
