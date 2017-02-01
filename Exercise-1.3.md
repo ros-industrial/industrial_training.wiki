@@ -184,4 +184,32 @@ int main(int argc, char* argv[])
 
 ### Run a Node
 
+1. Open a terminal and start the ROS master.
+
+ `roscore`
+
+ _The ROS Master must be running before any ROS nodes can function.
+
+2. Open a second terminal and source your setup, this will export the results of the build into your terminal session.
+
+ `source devel/setup.bash`
+
+3. Run your node.
+
+ `rosrun myworkcell_core vision_node`
+
+ _This runs the program we just created. Remember to use TAB to help speed-up typing and reduce errors._
+
+4. In a third terminal, check what nodes are running.
+
+ `rosnode list`
+
+ _In addition to the /rosout node, you should now see a new /vision_node listed._
+
+5. Enter _rosnode kill /vision_node_. This will stop the node.
+
+ _Ctrl+C is also commonly-used to stop a running node in the current terminal window_
+
 #### Challenge
+
+Goal: Modify the node so that it prints your name. This will require you to run through the build process again and source your environment.
