@@ -1,4 +1,3 @@
-# Navigating the Ubuntu GUI
 > In this exercise, we will familiarize ourselves with the graphical user interface (GUI) of the Ubuntu operating system.
 
 ***
