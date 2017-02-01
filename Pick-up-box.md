@@ -1,13 +1,13 @@
 >In this exercise, we will move the robot through the pick motion while avoiding obstacles in the environment.  This is to be accomplished by planning for each pose and closing or opening the vacuum gripper when apropriate. Also, it will be demonstrated how to create a motion plan that moveit can understand and solve.
 
-# Locate Function ==
+# Locate Function
 
   * In the main program, locate the function call to '''application.pickup_box()'''. 
   * Go to the source file of that function by clicking in any part of the function and pressing "F3".
   * Remove the fist line containing the following '''ROS_ERROR_STREAM ...''' so that the program runs.
 
 
-# Complete Code ==
+# Complete Code
 
   * Find every line that begins with the comment "''Fill Code: ''" and read the description.  Then, replace every instance of the comment  "''ENTER CODE HERE''"  
  with the appropriate line of code
@@ -24,9 +24,9 @@
 
  * Inspect the '''create_motion_plan''' method to see how an entire motion plan request is defined and sent.
 
- * The [[http://docs.ros.org/hydro/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#a82f1bb33058893e8a16fa49af24d689f|execute()]] method sends a motion plan to the robot.
+ * The [[execute()|http://docs.ros.org/hydro/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#a82f1bb33058893e8a16fa49af24d689f]] method sends a motion plan to the robot.
 
-# Build Code and Run ==
+# Build Code and Run
 
   * Compile the pick and place node  in Eclipse
 ```
@@ -49,6 +49,6 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 [ERROR] [1400555978.405061541]: create_place_moves is not implemented yet.  Aborting.
 ```
 
-# API References ==
+# API References
 
 [Useful '''!MoveGroup'''](http://docs.ros.org/hydro/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html)
