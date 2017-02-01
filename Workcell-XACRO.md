@@ -22,6 +22,7 @@ Specifically, you will need to:
 
 # Scan-N-Plan Application: Guidance
  1. Identify and rename the `*.urdf` file from the previous exercise to a file with a new extension `*.xacro`
+
  2. Bring in the `ur_description` package into your namespace. You have a few options:
     a. You can apt-get install it: `sudo apt-get install ros-indigo-universal-robot`
 
@@ -29,22 +30,24 @@ Specifically, you will need to:
 
     a. You can copy it from your `industrial_training/training/resources/universal_robot/` folder.
 
-It’s not uncommon for description packages to put each “module”, “part”, or “assembly” into its own file. In many cases, a package will also define one more extra files that define a complete cell with the given part so that we can easily visually inspect the result. The UR package defines such a file for the UR5 <https://github.com/ros-industrial/universal_robot/blob/indigo-devel/ur_description/urdf/ur5_robot.urdf.xacro>: It’s a great example for this module.
+  It’s not uncommon for description packages to put each “module”, “part”, or “assembly” into its own file. In many cases, a package will also define one more extra files that define a complete cell with the given part so that we can easily visually inspect the result. The UR package defines such a file for the UR5 <https://github.com/ros-industrial/universal_robot/blob/indigo-devel/ur_description/urdf/ur5_robot.urdf.xacro>: It’s a great example for this module.
 
  3. Locate the xacro file that implements the UR5 macro and include it in your newly renamed xacro workcell file.
- `
+
+ ``` xml
  <xacro:include filename="$(find ur_description)/urdf/UR5_MACRO_FILE.xacro" />
- `
+ ```
 
-If you dig around in the dig around in the UR5 definition file, or just about any other file that defines a Xacro macro, you’ll find a lot of uses of ${prefix} in element names. Xacro evaluates anything inside a “${}” at run-time. It can do basic math, and it can look up variables that come to it via properties (ala-global variables) or macro parameters. Most macros will take a “prefix” parameter to allow a user to create multiple instances of said macro. It’s the mechanism by which we can make the eventual URDF element names unique, otherwise we’d get duplicate link names and URDF would complain.
+  If you dig around in the dig around in the UR5 definition file, or just about any other file that defines a Xacro macro, you’ll find a lot of uses of ${prefix} in element names. Xacro evaluates anything inside a “${}” at run-time. It can do basic math, and it can look up variables that come to it via properties (ala-global variables) or macro parameters. Most macros will take a “prefix” parameter to allow a user to create multiple instances of said macro. It’s the mechanism by which we can make the eventual URDF element names unique, otherwise we’d get duplicate link names and URDF would complain.
 
-Macros in Xacro are just fancy wrappers around copy-paste. You make a macro and it gets turned into a chunk of links and joints. You still have to connect the rest of your world to that macro’s results. This means you have to look at the macro and see what the base link is and what the end link is. Hopefully your macro follows a standard, like the ROS-Industrial one, that says that base links are named “base_link” and the last link is called “tool0”.
+  Macros in Xacro are just fancy wrappers around copy-paste. You make a macro and it gets turned into a chunk of links and joints. You still have to connect the rest of your world to that macro’s results. This means you have to look at the macro and see what the base link is and what the end link is. Hopefully your macro follows a standard, like the ROS-Industrial one, that says that base links are named “base_link” and the last link is called “tool0”.
 
  4. Instantiate an instance of this UR5 macro in your code. E.g.
- `
+
+ ``` xml
  <xacro:ur5_robot prefix="" joint_limited="false"/>
- `
+ ```
 
  5. Connect the UR5 `base_link` to your existing static geometry with a fixed link.
 
-In case you’re curious, the second parameter to the UR5 macro, “joint_limited”, switches some of the robot’s joints from continuous (able to rotate forever) to merely revolute (has a joint limit). While in reality, some of the UR5’s joints can rotate forever it can make some path planners choke. Continuous motion also doesn’t play nice if your robot has any cables attached to it.
+  In case you’re curious, the second parameter to the UR5 macro, “joint_limited”, switches some of the robot’s joints from continuous (able to rotate forever) to merely revolute (has a joint limit). While in reality, some of the UR5’s joints can rotate forever it can make some path planners choke. Continuous motion also doesn’t play nice if your robot has any cables attached to it.
