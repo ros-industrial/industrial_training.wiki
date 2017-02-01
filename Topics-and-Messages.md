@@ -9,11 +9,11 @@ The first type ROS communication that we will explore is a one way communication
 
 # Further Information and Resources
 
-<http://www.ros.org/wiki/ROS/Tutorials/UnderstandingTopics>
+[Understanding Topics](http://www.ros.org/wiki/ROS/Tutorials/UnderstandingTopics)
 
-<http://www.ros.org/wiki/ROS/Tutorials/ExaminingPublisherSubscriber>
+[Examining Publisher & Subscriber](http://www.ros.org/wiki/ROS/Tutorials/ExaminingPublisherSubscriber)
 
-<http://www.ros.org/wiki/ROS/Tutorials/CreatingMsgAndSrv>
+[Creating Messages and Services](http://www.ros.org/wiki/ROS/Tutorials/CreatingMsgAndSrv)
 
 # Scan-N-Plan Application: Problem Statement
 We now have a base ROS node and we want to build on this node. Now we want to create a subscriber within our node.
