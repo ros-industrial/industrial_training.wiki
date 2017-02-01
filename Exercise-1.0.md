@@ -14,10 +14,11 @@ In order to start programming in ROS, you should know how to install ROS on a ne
 
 [Navigating ROS](http://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem)
 
-## 4. Exploring ROS
+## 4. Scan-N-Plan Application: Problem Statement
 We believe we have a good installation of ROS but lets test it to make sure.
 
-### 4.1. ~/.bashrc Setup
+## 5. Scan-N-Plan Application: Guidance
+### 5.1. ~/.bashrc Setup
 1. If you are ever having problems finding or using your ROS packages make sure that you have your environment properly setup. A good way to check is to ensure that environment variables like ROS_ROOT and ROS_PACKAGE_PATH are set:
 
  `printenv | grep ROS`
@@ -36,7 +37,7 @@ We believe we have a good installation of ROS but lets test it to make sure.
 
  This process allows you to install several ROS distributions (e.g. indigo and kinetic) on the same computer and switch between them.
 
-### 4.2 Starting roscore
+### 5.2 Starting roscore
 1. _roscore_ is a collection of nodes and programs that are pre-requisites of a ROS-based system. You must have a roscore running in order for ROS nodes to communicate. It is launched using the _roscore_ command.
 
  `roscore`
