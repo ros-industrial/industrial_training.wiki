@@ -1,16 +1,18 @@
-== Motivation ==
+# Motivation
 Writing URDFs that involve more than just a few elements can quickly become a pain. Your file gets huge and duplicate items in your workspace means copy pasting a bunch of links and joints while having to change their names just slightly. It’s really easy to make a mistake that may, or may not, be caught at startup. 
 It’d be nice if we could take some guidance from programming languages themselves: define a component once, then re-use it anywhere without excessive duplication. Functions and classes do that for programs, and XACRO macros do that for URDFs. XACRO has other cool features too, like a file include system (think #include), constant variables, math expression evaluation (e.g. say PI/2.0 instead of 1.57), and more. 
 
-== Reference Example ==
+# Reference Example
+
 [Cleaning Up URDF with XACRO Tutorial](http://wiki.ros.org/urdf/Tutorials/Using%20Xacro%20to%20Clean%20Up%20a%20URDF%20File)
 
-== Further Information and Resources ==
+# Further Information and Resources
+
 [Xacro Extension Documentation](http://wiki.ros.org/xacro)
 
 [Creating a URDF for an Industrial Robot](http://wiki.ros.org/Industrial/Tutorials/Create%20a%20URDF%20for%20an%20Industrial%20Robot)
 
-== Scan-N-Plan Application: Problem Statement ==
+# Scan-N-Plan Application: Problem Statement
 In the previous exercise we created a work-cell consisting of only static geometry. In this exercise, we'll add a UR5 robot ''assembly'' using XACRO tools.
 
 Specifically, you will need to:
@@ -18,7 +20,7 @@ Specifically, you will need to:
  2. Include a file containing the xacro-macro definition of a `UR5`
  3. Instantiate a `UR5` in your workspace and connect it to the ''table'' link.
 
-== Scan-N-Plan Application: Guidance ==
+# Scan-N-Plan Application: Guidance
  1. Identify and rename the `*.urdf` file from the previous exercise to a file with a new extension `*.xacro`
  2. Bring in the `ur_description` package into your namespace. You have a few options:
     a. You can apt-get install it: `sudo apt-get install ros-indigo-universal-robot`
