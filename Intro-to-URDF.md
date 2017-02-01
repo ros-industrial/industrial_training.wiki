@@ -39,7 +39,7 @@ Your goal is to describe a workcell that features:
 
  `roslaunch urdf_tutorial xacro_display.launch model:=<RELATIVE_PATH_TO_URDF>`
 
-If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.
+  If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.
 
  4.	Add the required links. See the <https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71> example from an ABB2400.
    a. Add the `world` frame.
@@ -47,4 +47,5 @@ If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left
    a. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
 
    a. Add the `camera_frame` frame. You'll need to specify an `rpy` tag inside the associated joint `origin` tag.
+
  5.	Connect your links with a fixed joint.
