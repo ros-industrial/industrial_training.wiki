@@ -1,4 +1,4 @@
->In this exercise, we will explore the concept of ROS messages and topics.#
+>In this exercise, we will explore the concept of ROS messages and topics.
 
 ## 1. Motivation
 The first type of ROS communication that we will explore is a one-way communication called messages which are sent over channels called topics. Typically one node publishes messages on a topic and another node subscribes to messages on that same topic. In this module we will create a subscriber node which subscribes to an existing publisher (topic/message).
@@ -82,7 +82,8 @@ add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORT
  7. In a terminal, enter `rosmsg list`.  You will notice that, included in the list, is `fake_ar_publisher/ARMarker`.  If you want to see only the messages in a package, type `rosmsg package <package_name>`
 
  8. Type `rosmsg show fake_ar_publisher/ARMarker`.  The terminal will return the types and names of the fields in the message.
-  ~-''Note that three fields under the `header` field are indented, indicating that these are members of the `std_msgs/Header` message type''-~
+
+   *Note that three fields under the `header` field are indented, indicating that these are members of the `std_msgs/Header` message type*
 
 ### 5.2. Run a Publisher Node
 
