@@ -1,5 +1,4 @@
-## Setup Your PC
-* [PC Setup](https://github.com/ros-industrial/industrial_training/wiki/PC-Setup---ROS-Kinetic)
+[## Setup Your PC](https://github.com/ros-industrial/industrial_training/wiki/PC-Setup---ROS-Kinetic)
 
 ## Prerequisites
 ### Linux Fundamentals
