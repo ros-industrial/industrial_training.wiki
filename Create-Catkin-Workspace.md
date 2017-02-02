@@ -44,3 +44,11 @@ cd catkin_ws
  `source devel/setup.bash`
 
  * _This file MUST be sourced for every new terminal._
+
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Installing-Existing-Packages) |
+|:---  | ---:|
+
+</center>
