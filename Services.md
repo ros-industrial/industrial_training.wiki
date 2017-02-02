@@ -298,3 +298,10 @@ rosrun myworkcell_core myworkcell_node
  ```
 rossrv show myworkcell_core/LocalizePart
  ```
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Services) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Actions) |
+|:---  | ---:|
+
+</center>
