@@ -32,3 +32,9 @@
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Building-a-Perception-Pipeline">Exercise 4.3</a></li>
   </ul>
 </details>
+
+[Indigo](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/)
+
+[Hydro](http://aeswiki.datasys.swri.edu/rositraining/hydro/Exercises/)
+
+[Groovy](http://aeswiki.datasys.swri.edu/rositraining/groovy/Exercises/)
