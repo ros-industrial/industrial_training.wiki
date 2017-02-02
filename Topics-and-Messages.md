@@ -57,7 +57,7 @@ Your goal is to create your first ROS subscriber:
    #  LIBRARIES lesson_simple_topic
      CATKIN_DEPENDS 
        roscpp 
-       fake_ar_puplisher
+       fake_ar_publisher
   #  DEPENDS system_lib
   )
 
