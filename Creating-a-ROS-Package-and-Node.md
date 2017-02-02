@@ -133,7 +133,7 @@ int main(int argc, char* argv[])
         // Create a ROS node handle
         ros::NodeHandle nh;
 
-        ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
+        ROS_INFO("Hello, World!");
 }
  ```
 
@@ -153,7 +153,7 @@ int main(int argc, char* argv[])
         // Create a ROS node handle
         ros::NodeHandle nh;
 
-        ROS_INFO("Hello, World from a ROS Node that will become the 'vision' node in a Scan-N-Plan application!");
+        ROS_INFO("Hello, World!");
 
         // Don't exit the program.
         ros::spin();
