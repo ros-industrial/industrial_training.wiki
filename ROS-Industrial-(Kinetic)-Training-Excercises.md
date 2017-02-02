@@ -17,7 +17,7 @@
 
 ## Session 1 - ROS Concepts and Fundamentals
 * [Presentation Slides - Session 1](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+1+%28Indigo-Devel%29.pdf)
-* [Exercise 1.0](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.0) - ROS Setup
+* [Exercise 1.0](https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup) - ROS Setup
 * [Exercise 1.1](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.1) - Create a Workspace
 * [Exercise 1.2](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.2) - Installing Packages
 * [Exercise 1.3](https://github.com/ros-industrial/industrial_training/wiki/Exercise-1.3) - Building Packages
