@@ -101,6 +101,7 @@ git clone https://github.com/geoffreychiou/fake_ar_publisher.git
  ```
 cd ~/catkin_ws
 catkin build
+echo "source $HOME/catkin_ws/devel/setup.bash" >> $HOME/.bashrc
  ```
 
 4. Once the build completes, explore the _build_ and _devel_ directories to see what files were created.
