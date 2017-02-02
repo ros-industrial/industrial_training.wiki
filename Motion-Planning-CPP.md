@@ -1,13 +1,13 @@
 # Motivation
-Now that we’ve got a working MoveIt configuration for your workcell and we’ve played a bit in RViz with the planning tools, let’s perform planning and motion in code. This exercise will introduce you to the basic C++ interface for interacting with the MoveIt node in your own program. There are lots of ways to use MoveIt, but for simple applications this is the most straight-forward.
+Now that we’ve got a working MoveIt! configuration for your workcell and we’ve played a bit in RViz with the planning tools, let’s perform planning and motion in code. This exercise will introduce you to the basic C++ interface for interacting with the MoveIt! node in your own program. There are lots of ways to use MoveIt!, but for simple applications this is the most straight-forward.
 
 # Reference Example
-[MoveIt planning interface tutorial](http://docs.ros.org/indigo/api/moveit_tutorials/html/doc/pr2_tutorials/planning/src/doc/move_group_interface_tutorial.html#setup)
+[MoveIt! planning interface tutorial](http://docs.ros.org/indigo/api/moveit_tutorials/html/doc/pr2_tutorials/planning/src/doc/move_group_interface_tutorial.html#setup)
 
 # Further Information and Resources
-[MoveIt Tutorials](http://docs.ros.org/indigo/api/moveit_tutorials/html/)
+[MoveIt! Tutorials](http://docs.ros.org/indigo/api/moveit_tutorials/html/)
 
-[MoveIt home-page](http://moveit.ros.org/)
+[MoveIt! home-page](http://moveit.ros.org/)
 
 # Scan-N-Plan Application: Problem Statement
 In this exercise, your goal is to modify the myworkcell_core node to:
@@ -18,7 +18,7 @@ In this exercise, your goal is to modify the myworkcell_core node to:
 
 # Scan-N-Plan Application: Guidance
 
- 1. The simple moveit planning interface is part of the moveit_ros_planning_interface package, so you’ll need to add this as a dependency to your myworkcell_core package. Modify your package.xml and CMakeLists.txt file accordingly.
+ 1. The simple MoveIt! planning interface is part of the moveit_ros_planning_interface package, so you’ll need to add this as a dependency to your myworkcell_core package. Modify your package.xml and CMakeLists.txt file accordingly.
 
  ``` cmake
 find_package(catkin REQUIRED COMPONENTS
@@ -36,7 +36,7 @@ find_package(catkin REQUIRED COMPONENTS
 <run_depend>moveit_ros_planning_interface</run_depend>
  ```
 
- 2. Add an instance of a {{{moveit::planning_interface::MoveGroup}}} object to your coordinate node. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
+ 2. Add an instance of a ```moveit::planning_interface::MoveGroup``` object to your coordinate node. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
 
  ``` c++
 moveit::planning_interface::MoveGroup group_ (“manipulator”);
