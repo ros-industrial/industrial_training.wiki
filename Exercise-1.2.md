@@ -86,11 +86,11 @@ Your goal is to have access to both of these packages' resources within your pac
  2. Search for fake_ar_publisher (you should only find one package with that name).
  3. Click on this repository, and look to the right for the _Clone or Download_, then copy to clipboard.
 
-2. Clone the _fake_ar_publisher_ [repository](https://github.com/Jmeyer1292/fake_ar_publisher.git) into the _src_ directory.
+2. Clone the _fake_ar_publisher_ [repository](https://github.com/geoffreychiou/fake_ar_publisher.git) into the _src_ directory.
 
  ```
 cd src
-git clone https://github.com/Jmeyer1292/fake_ar_publisher.git
+git clone https://github.com/geoffreychiou/fake_ar_publisher.git
  ```
 
  * _Use Ctrl-Shift-V to paste within the terminal, or use your mouse to right-click and select paste_
