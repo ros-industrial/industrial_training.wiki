@@ -1,6 +1,6 @@
 >In this exercise, we will take a first look at the main application "pick_and_place_node.cpp", its public variables, and how to properly initialize it as a ros node.
 
-# Application Variables
+## 1. Application Variables
 
   In QT, open the "''[Source directory]/include/collision_avoidance_pick_and_place/pick_and_place_utilities.h''" file.  The c++ class '''pick_and_place_config''' defines public global variables used in various parts of the program. 
   These variables 
@@ -32,9 +32,9 @@
 ROS_INFO_STREAM("world frame: " << application.cfg.WORLD_FRAME_ID)
 ```
 
-# Node Initialization
+## 2. Node Initialization
 
-  In the '''pick_and_place_node.cpp''' file,  the following block of code in the "main" function initializes the '''!PickAndPlace''' application class and its main ros and moveit components.
+  In the '''pick_and_place_node.cpp''' file,  the following block of code in the "main" function initializes the '''!PickAndPlace''' application class and its main ros and MoveIt! components.
 
 ```
 int main(int argc,char** argv)
@@ -78,7 +78,7 @@ int main(int argc,char** argv)
   application.planning_scene_publisher = nh.advertise<moveit_msgs::PlanningScene>(
   		application.cfg.PLANNING_SCENE_TOPIC,1);
 
-  // moveit interface
+  // MoveIt! interface
   application.move_group_ptr = MoveGroupPtr(
 		  new move_group_interface::MoveGroup(application.cfg.ARM_GROUP_NAME));
 
