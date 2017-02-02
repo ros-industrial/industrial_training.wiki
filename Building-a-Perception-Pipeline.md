@@ -32,4 +32,11 @@ This step is not necessary, but visualizing point cloud processing results is of
 So it seems that a lot has been done! Should be easy to finish up... All you need to do is fill in the middle section.
 
 # Primary Task: Filling in the blanks
-The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task page, but all steps  should be completed in order to consider Exercise 4.5 complete. 
+The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task page, but all steps  should be completed in order to consider Exercise 4.5 complete.
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-Perception) | [Home](https://github.com/ros-industrial/industrial_training/wiki/ROS-Industrial-(Kinetic)-Training-Exercises) |
+|:---  | ---:|
+
+</center> 
