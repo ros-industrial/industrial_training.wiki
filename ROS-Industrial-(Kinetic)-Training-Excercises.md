@@ -27,7 +27,7 @@ Creating a ROS Package and Node
 ## Session 2 - Basic ROS Applications
 * [Presentation Slides - Session 2](https://github.com/AustinDeric/industrial_training/blob/kinetic-devel/training/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%202.pdf)
 * [Exercise 2.0](https://github.com/ros-industrial/industrial_training/wiki/Services) - Services
-* [Exercise 2.1](https://github.com/ros-industrial/industrial_training/wiki/Actions) - Actions
+* Exercise 2.1 - Actions (Under Development)
 * [Exercise 2.2](https://github.com/ros-industrial/industrial_training/wiki/ROS-Launch-Files) - ROS Launch Files
 * [Exercise 2.3](https://github.com/ros-industrial/industrial_training/wiki/Parameters) - Parameters
 
