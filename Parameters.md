@@ -1,14 +1,14 @@
 >In this exercise, we will look at ROS Parameters for configuring nodes||
 
-# Motivation
-By this point in these tutorials (or your career), you've probably typed the words {{{int main(int argc, char** argv)}}} more times than you can count. The arguments to {{{main}}} are the means by which a system outside scope and understanding of your program can configure your program to do a particular task. These are so called ''command line parameters''.
+## 1. Motivation
+By this point in these tutorials (or your career), you've probably typed the words ```int main(int argc, char** argv)``` more times than you can count. The arguments to ```main``` are the means by which a system outside scope and understanding of your program can configure your program to do a particular task. These are ''command line parameters''.
 
-The ROS ecosystem has an analogous system for configuring entire groups of nodes. It's a fancy key-value storage program that gets brought up as part of {{{roscore}}}. It's best used to pass configuration parameters to nodes individually (e.g. to identify which camera a node should subscribe to), but it can be used for much more complicated items.
+The ROS ecosystem has an analogous system for configuring entire groups of nodes. It's a fancy key-value storage program that gets brought up as part of ```roscore```. It's best used to pass configuration parameters to nodes individually (e.g. to identify which camera a node should subscribe to), but it can be used for much more complicated items.
 
-# Reference Example
+## 2. Reference Example
 [Understanding Parameters](http://www.ros.org/wiki/ROS/Tutorials/UnderstandingServicesParams#Using_rosparam)
 
-# Further Information and Resource
+## 3. Further Information and Resource
 [Roscpp tutorial](http://www.ros.org/wiki/roscpp_tutorials/Tutorials/Parameters)
 
 [Private Parameters](http://www.ros.org/wiki/roscpp_tutorials/Tutorials/AccessingPrivateNamesWithNodeHandle)
@@ -16,7 +16,7 @@ The ROS ecosystem has an analogous system for configuring entire groups of nodes
 [Parameter Server](http://www.ros.org/wiki/Parameter%20Server)
 
 
-# Scan-N-Plan Application: Problem Statement
+## 4. Scan-N-Plan Application: Problem Statement
 In previous exercises, we added a service with the following definition:
 ```
 # request
@@ -34,11 +34,11 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  3. When making the service call to the `vision_node`, use this parameter to fill out the `request::base_frame` field.
  4. Add a `<param>` tag to your launch file to initialize the new value.
 
-# Scan-N-Plan Application: Guidance
+## 5. Scan-N-Plan Application: Guidance
 
- 1. Open up `myworkcell_node.cpp` for editing and,
+ 1. Open up `myworkcell_node.cpp` for editing.
 
- 2. Add a new `ros::NodeHandle` object to the `main` function, and make it private through it's parameters. For more guidance, see <http://www.ros.org/wiki/roscpp_tutorials/Tutorials/AccessingPrivateNamesWithNodeHandle> on this subject.
+ 2. Add a new `ros::NodeHandle` object to the `main` function, and make it private through its parameters. For more guidance, see <http://www.ros.org/wiki/roscpp_tutorials/Tutorials/AccessingPrivateNamesWithNodeHandle> on this subject.
 
  ``` c++
  ros::NodeHandle private_node_handle ("~");
