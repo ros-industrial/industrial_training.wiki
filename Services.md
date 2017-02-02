@@ -173,6 +173,8 @@ catkin_package(
   }
  ```
 
+  3. You probably want to comment out the `ROS_INFO_STREAM` call in your `visionCallback`, to avoid cluttering the screen with useless info.
+
 ### 5.3. Service Client
 
   1. '''Create''' ''myworkcell_node.cpp''.
