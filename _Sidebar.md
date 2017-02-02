@@ -9,7 +9,6 @@
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Creating-a-ROS-Package-and-Node">Exercise 1.3</a></li>
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Topics-and-Messages">Exercise 1.4</a></li>
   </ul>
-
   <h5>Session 2</h5>
   <ul style="list-style-type:none">
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Services">Exercise 2.0</a></li>
@@ -17,7 +16,6 @@
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/ROS-Launch-Files">Exercise 2.2</a></li>
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Parameters">Exercise 2.3</a></li>
   </ul>
-
   <h5>Session 3</h5>
   <ul style="list-style-type:none">
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF">Exercise 3.0</a></li>
@@ -26,7 +24,6 @@
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package">Exercise 3.3</a></li>
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-RVIZ">Exercise 3.4</a></li>
   </ul>
-
   <h5>Session 4</h5>
   <ul style="list-style-type:none">
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-CPP">Exercise 4.0</a></li>
