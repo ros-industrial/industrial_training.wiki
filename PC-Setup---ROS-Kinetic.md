@@ -24,7 +24,7 @@ Clone the industrial training repository into your home directory and build it:
 
 `git clone -b kinetic-devel https://github.com/AustinDeric/industrial_training.git`
 
-`cd industrial_training`
+`cd industrial_training/training`
 
 # Configuration Check 
 The following is a quick check to ensure that the appropriate packages have been installed and the training unit bash add-ons correctly sourced.  Enter the following into the terminal:
