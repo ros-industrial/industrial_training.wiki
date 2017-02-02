@@ -33,8 +33,6 @@
   </ul>
 </details>
 
-[Indigo](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/)
-
-[Hydro](http://aeswiki.datasys.swri.edu/rositraining/hydro/Exercises/)
-
+[Indigo](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/)  
+[Hydro](http://aeswiki.datasys.swri.edu/rositraining/hydro/Exercises/)  
 [Groovy](http://aeswiki.datasys.swri.edu/rositraining/groovy/Exercises/)
