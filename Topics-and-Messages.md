@@ -103,26 +103,51 @@ Your goal is to create your first ROS subscriber:
 ## Creating a Subscriber Node
  1. Edit the `vision_node.cpp` file.
 
- 2. Indclude the message type as a header
+ 2. Include the message type as a header
 
  ``` c++
-  #include <fake_ar_publisher/ARMarker.h>
+#include <ros/ros.h>
+#include <std_msgs/String.h>
+#include <tf/transform_listener.h>
+#include <fake_ar_publisher/ARMarker.h>
  ```
 
  2. Add the code that will be run when a message is received from the topic (the callback). 
 
  ``` c++
-  void visionCallback(const fake_ar_publisher::ARMarkerConstPtr& msg)
-  {
-    ROS_INFO("New position: %.1f,%.1f,%.1f", msg.x, msg.y,
-    msg.angle * 180.0 / 3.141592);
-  }
+class Localizer
+{
+public:
+    Localizer(ros::NodeHandle& nh)
+    {
+        ar_sub_ = nh.subscribe<fake_ar_publisher::ARMarker>("ar_pose_marker", 1, 
+        &Localizer::visionCallback, this);
+    }
+
+    void visionCallback(const fake_ar_publisher::ARMarkerConstPtr& msg)
+    {
+        last_msg_ = msg;
+        ROS_INFO_STREAM(*last_msg_);
+    }
+  
+    ros::Subscriber ar_sub_;
+    fake_ar_publisher::ARMarkerConstPtr last_msg_;
+};
  ```
 
  3. Add the code that will connect the callback to the topic (within main)
 
  ``` c++
-   ros::Subscriber subscriber = nh.subscribe("marker", 1000, visionCallback);
+int main(int argc, char** argv)
+{
+    ros::init(argc, argv, "vision_node");
+
+    ros::NodeHandle nh;
+    Localizer localizer (nh);
+
+    ROS_INFO("Vision node starting");
+    ros::spin();
+}
  ```
  
  4. Run `catkin build`, then `rosrun myworkcell_core vision_node`.
