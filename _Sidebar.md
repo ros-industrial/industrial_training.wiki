@@ -1,6 +1,6 @@
 ## Beginner Training
 <details>
-  <summary><a href="https://github.com/ros-industrial/industrial_training/wiki/ROS-Industrial-(Kinetic)-Training-Exercises">Kinetic</a> (latest)</summary>
+  <summary><a href="https://github.com/ros-industrial/industrial_training/wiki">Kinetic</a> (latest)</summary>
   <h5>Session 1</h5>
   <ul style="list-style-type:none">
     <li><a href="https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup">Exercise 1.0</a></li>
