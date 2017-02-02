@@ -89,7 +89,7 @@ add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORT
 
  1. In a terminal, type `rosrun fake_ar_publisher fake_ar_publisher_node`. You should see the program start up and begin publishing messages.
 
- 2. In another terminal, enter `rostopic list`.  You should see `/ARMarker` among the topics listed. Entering `rostopic type /ar_pose_marker` will return the type of the message.
+ 2. In another terminal, enter `rostopic list`.  You should see `/ar_pose_marker` among the topics listed. Entering `rostopic type /ar_pose_marker` will return the type of the message.
 
  3. Enter `rostopic echo /ar_pose_marker`. The terminal will show the fields for each message as they come in, separated by a `---` line.  Press Ctrl+C to exit.
 
