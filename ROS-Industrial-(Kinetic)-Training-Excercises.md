@@ -26,7 +26,7 @@
 ## Session 2 - Basic ROS Applications
 * [Presentation Slides - Session 2](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Basic+Developers+Training+-+Session+2+%28Indigo-Devel%29.pdf)
 * [Exercise 2.0](https://github.com/ros-industrial/industrial_training/wiki/Services) - Services
-* [Exercise 2.1](https://github.com/ros-industrial/industrial_training/wiki/Actions) - _Actions_
+* [Exercise 2.1](https://github.com/ros-industrial/industrial_training/wiki/Actions) - Actions
 * [Exercise 2.2](https://github.com/ros-industrial/industrial_training/wiki/Basic-Launch-Files) - Basic Launch Files
 * [Exercise 2.3](https://github.com/ros-industrial/industrial_training/wiki/Parameters) - Parameters
 
