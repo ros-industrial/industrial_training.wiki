@@ -122,3 +122,10 @@ roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
       * It also may help to reduce the planning attempts (e.g. to 1), for some reason
 
  <p align="center"><img src=http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/3.5?action=AttachFile&do=get&target=Obstacle.png /></p>
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-CPP) |
+|:---  | ---:|
+
+</center>
