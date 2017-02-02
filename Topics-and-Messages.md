@@ -65,6 +65,13 @@ Your goal is to create your first ROS subscriber:
 add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
  ```
 
+ 3. add dependencies into your package's `package.xml`:
+
+```
+  <build_depend>fake_ar_publisher</build_depend>
+  <run_depend>fake_ar_publisher</run_depend>
+```
+
  4. `cd` into your catkin workspace
 
  ```
