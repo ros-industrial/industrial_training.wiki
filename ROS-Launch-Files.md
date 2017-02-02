@@ -31,13 +31,13 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
   catkin create pkg myworkcell_support --catkin-deps myworkcell_core
  ```
 
- 2. Create a directory for launch files:
+ 2. Create a directory for launch files (inside the new `myworkcell_support` package):
 
  ```
   mkdir launch
  ```
 
- 3. Create a new file, `workcell.launch` with the following XML skeleton:
+ 3. Create a new file, `workcell.launch` (inside the `launch` directory) with the following XML skeleton:
 
  ``` xml
 <launch>
