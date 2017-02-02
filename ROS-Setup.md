@@ -52,3 +52,10 @@ We believe we have a good installation of ROS but let's test it to make sure.
  The logging node is named _/rosout_
 
 3. Press _Ctrl+C_ in the terminal to stop roscore
+
+<center>
+
+| [< Prev](sfsdf) | [Next >](sfds) |
+|:---  | ---:|
+
+</center>
