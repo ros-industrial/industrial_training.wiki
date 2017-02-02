@@ -1,4 +1,4 @@
->The '''!MoveGroup''' class in '''moveit''' allows us to move the robot in various ways.  With '''!MoveGroup''' it is possible to move to a desired joint position, cartesian goal or a predefined pose created with the Setup Assistant.  In this exercise, we will move the robot to a predefined joint pose. 
+>The '''MoveGroup''' class in '''moveit''' allows us to move the robot in various ways.  With '''MoveGroup''' it is possible to move to a desired joint position, cartesian goal or a predefined pose created with the Setup Assistant.  In this exercise, we will move the robot to a predefined joint pose. 
 
 ***
 
