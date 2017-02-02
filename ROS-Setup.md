@@ -1,21 +1,21 @@
 > In this exercise, we will setup ROS to be used from the terminal, and start roscore
 
-# Motivation
+# 1. Motivation
 In order to start programming in ROS, you should know how to install ROS on a new machine as well and check that the installation worked properly. This module will walk you through a few simple checks of your installed ROS system. Assuming you are working from the VM, you can skip any installation instructions as ROS is already installed.
 
-# Reference Example
+# 2. Reference Example
 [Configuring ROS](http://www.ros.org/wiki/ROS/Tutorials/InstallingandConfiguringROSEnvironment)
 
-# Further Information and Resources
+# 3. Further Information and Resources
 [Installation Instructions](http://www.ros.org/wiki/kinetic/Installation/Ubuntu)
 
 [Navigating ROS](http://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem)
 
-# Scan-N-Plan Application: Problem Statement
+# 4. Scan-N-Plan Application: Problem Statement
 We believe we have a good installation of ROS but let's test it to make sure.
 
-# Scan-N-Plan Application: Guidance
-## ~/.bashrc Setup
+# 5. Scan-N-Plan Application: Guidance
+## 5.1. ~/.bashrc Setup
 1. If you are ever having problems finding or using your ROS packages make sure that you have your environment properly setup. A good way to check is to ensure that environment variables like ROS_ROOT and ROS_PACKAGE_PATH are set:
 
  `printenv | grep ROS`
@@ -30,11 +30,9 @@ We believe we have a good installation of ROS but let's test it to make sure.
 
 4. Restart your terminal for this change to take effect. 
 
- **Instructor Note: navigate to .bashrc and view the new line**
-
  This process allows you to install several ROS distributions (e.g. indigo and kinetic) on the same computer and switch between them.
 
-## Starting roscore
+## 5.2. Starting roscore
 1. _roscore_ is a collection of nodes and programs that are pre-requisites of a ROS-based system. You must have a roscore running in order for ROS nodes to communicate. It is launched using the _roscore_ command.
 
  `roscore`
