@@ -1,6 +1,6 @@
 >In this exercise, we'll take a look at all the packages and files that will be used during the completion of these exercises.
 
-## 1. List All the Packages in the Application ==
+## 1. List All the Packages in the Application
 ```
 cd src
 ls -la
