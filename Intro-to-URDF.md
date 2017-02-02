@@ -53,3 +53,10 @@ Your goal is to describe a workcell that features:
    a. Add the `camera_frame` frame. You'll need to specify an `rpy` tag inside the associated joint `origin` tag.
 
  5.	Connect your links with a fixed joint.
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Parameters) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) |
+|:---  | ---:|
+
+</center>
