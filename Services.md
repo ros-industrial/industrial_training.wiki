@@ -149,12 +149,7 @@ catkin_package(
   bool localizePart(myworkcell_core::LocalizePart::Request& req,
                     myworkcell_core::LocalizePart::Response& res)
   {
-    // Read last message
-    fake_ar_publisher::ARMarkerConstPtr p = last_msg_;  
-    if (!p) return false;
-
-    res.pose = p->pose.pose;
-    return true;
+    // Code goes here ...
   }
  ```
 
