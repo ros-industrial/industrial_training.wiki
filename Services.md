@@ -39,7 +39,7 @@ Your goal is to create a more intricate system of nodes:
   #response
  ```
 
-  2. Create a folder called `srv` inside your package (at same level as current `src` folder)
+  2. Create a folder called `srv` inside your `myworkcell_core` package (at same level as the package's `src` folder)
 
  ```
   cd ~/catkin_ws/src/myworkcell_core
