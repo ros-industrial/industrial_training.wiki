@@ -25,26 +25,23 @@ We have a good installation of ROS, and we need to take the first step to settin
 
 ### 5.2. Create a Catkin Workspace
 
-1. Create the root workspace directory (we'll use catkin_ws)
+1. Create the root workspace directory (we'll use `catkin_ws`)
 
  ```
 cd
 mkdir --parents catkin_ws/src
-cd catkin_ws/src
+cd catkin_ws
  ```
 
 2. Initialize the Catkin workspace
 
- `catkin_init_workspace`
+ `catkin init`
 
-3. Build the workspace. This command must be issued in the workspace root-directory (i.e. catking_ws).
+3. Build the workspace. This command may be issued anywhere under the workspace root-directory (i.e. `catkin_ws`).
 
- ```
-cd ..
-catkin build
- ```
+ `catkin build`
 
- * _The catkin_ws directory now contains additional build and devel directories which can be deleted at any time. Re-run catkin_make to re-create them._
+ * _The `catkin_ws` directory now contains additional directories (build, devel, logs) which can be deleted at any time. Re-run `catkin build` to re-create them._
 
 4. Make the workspace visible to ROS. Source the setup file in the devel directory.
 
