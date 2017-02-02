@@ -59,7 +59,7 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
  roslaunch myworkcell_support workcell.launch
  ```
 
- 6. Launch files will suppress console output below the {{{ERROR}}} severity level by default. To undo this, add an extra tag to your launch files:
+ 6. Launch files will suppress console output below the ```ERROR``` severity level by default. To undo this, add an extra tag to your launch files:
 
  ``` xml
  <node ... output="screen"/>
