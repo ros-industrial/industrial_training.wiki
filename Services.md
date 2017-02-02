@@ -25,7 +25,7 @@ Your goal is to create a more intricate system of nodes:
  1.	Update the vision node to include a service server
 
  2.	Create a new node which will eventually run the Scan-N-Plan App
-   a  First create the new node (myworkcell_core) as a service client, we will expand from there 
+   *  First, we'll create the new node (myworkcell_core) as a service client.  Later, we will expand from there 
 
 ## 5. Scan-N-Plan Application: Guidance
 
