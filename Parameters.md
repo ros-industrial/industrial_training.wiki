@@ -73,4 +73,9 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  ```
   roslaunch myworkcell_support workcell.launch
   rosrun myworkcell_node myworkcell_node
+  <Ctrl-C> to kill myworkcell_node
+
+  rosparam set myworkcell_node "test_frame"
+  rosrun myworkcell_node myworkcell_node
+    (observe message with new pose-request frame)
 ```
