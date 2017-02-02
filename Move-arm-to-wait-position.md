@@ -1,6 +1,8 @@
 >The '''!MoveGroup''' class in '''moveit''' allows us to move the robot in various ways.  With '''!MoveGroup''' it is possible to move to a desired joint position, cartesian goal or a predefined pose created with the Setup Assistant.  In this exercise, we will move the robot to a predefined joint pose. 
 
-# Locate Function
+***
+
+## 1. Locate Function
 
   * In the main program , locate the method call to '''application.move_to_wait_position()'''. 
   * Go to the source file of that function by clicking in any part of the function and pressing "F3".
@@ -8,7 +10,7 @@
   * Remove the fist line containing the following '''ROS_ERROR_STREAM ...''' so that the program runs.
 
 
-# Complete Code
+## 2. Complete Code
 
   * Find every line that begins with the comment "''Fill Code: ''" and read the description.  Then, replace every instance of the comment  "''ENTER CODE HERE''"  
  with the appropriate line of code
@@ -23,7 +25,7 @@
 
   * The name of the predefined "wait" pose was saved in the global variable '''cfg.WAIT_POSE_NAME''' during initialization.
 
-# Build Code and Run
+##  3. Build Code and Run
 
   * Compile the pick and place node  in Eclipse
 ```
@@ -45,7 +47,7 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 [ERROR] [1400553673.460434627]: set_gripper is not implemented yet.  Aborting.
 ```
 
-# API References
+## 4. API References
 
 [setNamedTarget()](http://docs.ros.org/hydro/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#af6850334bb1b4f12e457257550d5f92c)
 
