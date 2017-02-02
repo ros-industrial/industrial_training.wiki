@@ -3,7 +3,7 @@
 
 ## 2. Objectives
  * Become familiar with the Descartes workflow.
- * Learn how to load a custom Descartes !RobotModel 
+ * Learn how to load a custom Descartes RobotModel.
  * Learn how to create a semi-constrained trajectory from 6DOF tool poses.
  * Plan a robot path with a Descartes Planner.
  * Convert a Descartes Path into a MoveIt! message for execution.
