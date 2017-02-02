@@ -152,17 +152,6 @@ catkin_package(
   }
  ```
 
-  4. Update your subscriber callback to create a variable which is also accessible to the service callback:
-
- ``` c++
-  void visionCallback(const fake_ar_publisher::ARMarkerConstPtr& msg)
-  {
-    last_msg_ = msg;
-  }
-
-  fake_ar_publisher::ARMarkerConstPtr last_msg_;lives inside of class with server_
- ```
-
   3. Your service callback is named `localizePart`, now write the code for the boolean function which will fill the response. The response is of type geometry_msgs/Pose, which is also contained in the message from the fake_ar_publisher. Take the information that you are currently subscribing to and put the Pose information into the service response. 
 
  ``` c++
