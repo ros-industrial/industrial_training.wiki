@@ -25,7 +25,6 @@ We have a good installation of ROS, and we need to take the first step to settin
 1. Create the root workspace directory (we'll use `catkin_ws`)
 
  ```
-cd
 mkdir --parents catkin_ws/src
 cd catkin_ws
  ```
