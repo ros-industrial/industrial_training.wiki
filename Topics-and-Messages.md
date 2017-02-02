@@ -1,13 +1,13 @@
 >In this exercise, we will explore the concept of ROS messages and topics.#
 
-# Motivation
-The first type ROS communication that we will explore is a one way communication called messages which are sent over channels called topics. Typically one node publishes messages on a topic and another node subscribes to messages on that same topic. In this module we will create a subscriber node which subscribes to an existing publisher (topic/message).
+## 1. Motivation
+The first type of ROS communication that we will explore is a one-way communication called messages which are sent over channels called topics. Typically one node publishes messages on a topic and another node subscribes to messages on that same topic. In this module we will create a subscriber node which subscribes to an existing publisher (topic/message).
 
-# Reference Example
+## 2. Reference Example
 
 [Create a Subscriber](http://www.ros.org/wiki/ROS/Tutorials/WritingPublisherSubscriber%28c%2B%2B%29)
 
-# Further Information and Resources
+## 3. Further Information and Resources
 
 [Understanding Topics](http://www.ros.org/wiki/ROS/Tutorials/UnderstandingTopics)
 
@@ -15,17 +15,16 @@ The first type ROS communication that we will explore is a one way communication
 
 [Creating Messages and Services](http://www.ros.org/wiki/ROS/Tutorials/CreatingMsgAndSrv)
 
-# Scan-N-Plan Application: Problem Statement
+## 4. Scan-N-Plan Application: Problem Statement
 We now have a base ROS node and we want to build on this node. Now we want to create a subscriber within our node.
 
 Your goal is to create your first ROS subscriber:
- 1.	First you will want to find out the message structure
- 2.	You also want to determine the topic name
- 3.     Lastly you can write the c++ code which serves as the subscriber
+ 1.	First you will want to find out the message structure.
+ 2.	You also want to determine the topic name.
+ 3.     Last you can write the c++ code which serves as the subscriber.
 
-
-# Scan-N-Plan Application: Guidance
-## Access the publisher package and Identify Message Type
+## 5. Scan-N-Plan Application: Guidance
+### 5.1. Access the Publisher Package and Identify Message Type
 
  1. Locate the `fake_ar_publisher` package in resources
 
@@ -80,12 +79,12 @@ add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORT
 
  6. Run `source ./devel/setup.sh`
 
- 7. In a terminal, enter `rosmsg list`.  You will notice that, included in the list, is `fake_ar_publisher/ARMarker`. (You may have to scroll backwards to find it).  If you want to see only the messages in a package, type `rosmsg package <package_name>`
+ 7. In a terminal, enter `rosmsg list`.  You will notice that, included in the list, is `fake_ar_publisher/ARMarker`.  If you want to see only the messages in a package, type `rosmsg package <package_name>`
 
  8. Type `rosmsg show fake_ar_publisher/ARMarker`.  The terminal will return the types and names of the fields in the message.
   ~-''Note that three fields under the `header` field are indented, indicating that these are members of the `std_msgs/Header` message type''-~
 
-## Run a Publisher Node
+### 5.2. Run a Publisher Node
 
  1. In a terminal, type `rosrun fake_ar_publisher fake_ar_publisher_node`. You should see the program start up and begin publishing messages.
 
@@ -103,7 +102,7 @@ add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORT
 
  5. Leave the publisher node running for the next task.
 
-## Creating a Subscriber Node
+## 5.3. Create a Subscriber Node
  1. Edit the `vision_node.cpp` file.
 
  2. Include the message type as a header
