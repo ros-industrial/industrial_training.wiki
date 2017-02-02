@@ -1,5 +1,6 @@
->In this exercise, we will create a custom action by defining a .action file. Then we will write server and client nodes to utilize this action.
+>The Actions session is an instructor led demonstration, please refer to the [slides](https://github.com/AustinDeric/industrial_training/blob/kinetic-devel/training/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%202.pdf)
 
+***
 
 ## 1. Reference instructions found on 
 [http://www.ros.org/wiki/actionlib_tutorials/Tutorials/SimpleActionServer(ExecuteCallbackMethod)](http://www.ros.org/wiki/actionlib_tutorials/Tutorials/SimpleActionServer%28ExecuteCallbackMethod%29)
