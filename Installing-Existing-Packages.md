@@ -1,9 +1,5 @@
-# Installing Existing Packages
-
-***
-
 ## 1. Motivation
-Many of the coolest and most useful capabilities of ROS already exist somewhere in its community. Often times, stable resources exist as easily downloadable debian packages. Alternately some resources are less tested, or more "cutting edge" and have not reached a stable release state; you can still access many of these resources by downloading them from their repository (usually housed on Github). Getting these git packages takes a few more steps than the debian packages. In this module we will access both types of packages and install them on our system.
+Many of the coolest and most useful capabilities of ROS already exist somewhere in its community. Often, stable resources exist as easily downloadable debian packages. Alternately, some resources are less tested or more "cutting edge" and have not reached a stable release state; you can still access many of these resources by downloading them from their repository (usually housed on Github). Getting these git packages takes a few more steps than the debian packages. In this module we will access both types of packages and install them on our system.
 
 ## 2. Reference Example
 [apt-get usage](http://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/)
@@ -54,7 +50,7 @@ Your goal is to have access to both of these packages' resources within your pac
  * The program will say it cannot install the package, and suggests that we must run the program as root.
  * Try pressing the _TAB_ key while typing the package name.
   * The system will try to automatically complete the package name, if possible.
-  * Frequent use of the TAB key will help speed-up entry of many typed commands.
+  * Frequent use of the TAB key will help speed up entry of many typed commands.
 
 4. Type _sudo apt-get install ros-kinetic-calibration-msgs_.
 
@@ -81,7 +77,7 @@ Your goal is to have access to both of these packages' resources within your pac
 
 ### 5.2 Download and Build a Package from Source
 
-1. Identify the source repository for the desired package
+1. Identify the source repository for the desired package:
  1. Go to [github](http://github.com)
  2. Search for fake_ar_publisher (you should only find one package with that name).
  3. Click on this repository, and look to the right for the _Clone or Download_, then copy to clipboard.
