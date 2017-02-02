@@ -64,3 +64,9 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
  ``` xml
  <node ... output="screen"/>
  ```
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Actions) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Parameters) |
+|:---  | ---:|
+
+</center>
