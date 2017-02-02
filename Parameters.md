@@ -70,3 +70,7 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  ```
 
  5. Try it out by running the system.
+ ```
+  roslaunch myworkcell_support workcell.launch
+  rosrun myworkcell_node myworkcell_node
+```
