@@ -1,19 +1,19 @@
 >In this exercise, we will explore starting groups of nodes at once with launch files.
 
-# Motivation
+## 1. Motivation
 The ROS architecture encourages engineers to use ''nodes'' as a fundamental unit of organization in their systems, and applications can quickly grow to require many nodes to operate. Opening a new terminal and running each node individually quickly becomes unfeasible. It'd be nice to have a tool to bring up groups of nodes at once. ROS ''launch'' files are one such tool. It even handles bringing {{{roscore}}} up and down for you.
 
-# Reference Example
+## 2. Reference Example
 
 [Roslaunch Examples](http://wiki.ros.org/roslaunch/XML#Example_.launch_XML_Config_Files)
 
-# Further Information and Resources
+## 3. Further Information and Resources
 
 [Roslaunch XML Specification](http://wiki.ros.org/roslaunch/XML)
 
 [Debugging and Launch Files](http://wiki.ros.org/roslaunch/Tutorials/Roslaunch%20Nodes%20in%20Valgrind%20or%20GDB)
 
-# Scan-N-Plan Application: Problem Statement
+## 4. Scan-N-Plan Application: Problem Statement
 In this exercise, you will:
  1. Create a new package, `myworkcell_support`.
  2. Create a directory in this package called `launch`.
@@ -23,15 +23,15 @@ In this exercise, you will:
 
 You may also choose to launch `myworkcell_core` node with the others or keep it separate.
 
-# Scan-N-Plan Application: Guidance
+## 5. Scan-N-Plan Application: Guidance
 
- 1. In your workspace, create the new package `myworkcell_support` with a dependency on `myworkcell_core`
+ 1. In your workspace, create the new package `myworkcell_support` with a dependency on `myworkcell_core`:
 
  ```
   catkin_create_pkg myworkcell_support myworkcell_core
  ```
 
- 2. Create a directory for launch files
+ 2. Create a directory for launch files:
 
  ```
   mkdir launch
@@ -45,7 +45,7 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
 </launch>
  ```
 
- 4. Insert lines to bring up the nodes outlined in the problem statement. See the reference documentation for more information.
+ 4. Insert lines to bring up the nodes outlined in the problem statement. See the reference documentation for more information:
 
  ``` xml
   <node name="vision_node" pkg="myworkcell_core" type="vision_node" />
@@ -53,7 +53,7 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
   <node name="fake_ar_publisher" pkg="fake_ar_publisher" type="fake_ar_publisher_node" />
  ```
  
- 5. Test the launch file
+ 5. Test the launch file:
 
  ```
  roslaunch myworkcell_support workcell.launch
