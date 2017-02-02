@@ -142,3 +142,10 @@ controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, w
   
 </launch>
  ```
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-RVIZ) |
+|:---  | ---:|
+
+</center>
