@@ -9,8 +9,8 @@
 
 ## 2. Complete Code
  * Observe how the '''createLemniscate()''' is invoked in order to generate all the poses of the tool for the trajectory.  The poses from it are then used to create the Descartes Trajectory.
- * Use the [[http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html#a552cfabcd4891ea01886fa1b258de7f1| AxialSymmetric]] constructor to specify a point with rotational freedom about the z-axis.
- * The [[http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html#a65bf672235bde219db6667892efebbc2|AxialSymmetricPt::FreeAxis::Z_AXIS]] enumeration constant allows you to specify the ''Z'' as the free rotational axis.
+ * Use the [[AxialSymmetric|http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html#a552cfabcd4891ea01886fa1b258de7f1]] constructor to specify a point with rotational freedom about the z-axis.
+ * The [[AxialSymmetricPt::FreeAxis::Z_AXIS|http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html#a65bf672235bde219db6667892efebbc2]] enumeration constant allows you to specify the ''Z'' as the free rotational axis.
  * Find comment block that starts with ```/*  Fill Code:``` and complete as described.
 
  * Replace every instance of ```[ COMPLETE HERE ]``` accordingly.
