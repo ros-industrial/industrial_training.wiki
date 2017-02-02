@@ -107,3 +107,10 @@ echo "source $HOME/catkin_ws/devel/setup.bash" >> $HOME/.bashrc
  `rospack find fake_ar_publisher`
 
   * _It's sometimes necessary to re-source devel/setup.bash when adding or changing packages_
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Create-Catkin-Workspace) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Creating-a-ROS-Package-and-Node) |
+|:---  | ---:|
+
+</center>
