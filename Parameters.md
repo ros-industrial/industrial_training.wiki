@@ -50,7 +50,7 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  private_node_handle.param<std::string>("base_frame", base_frame, "world"); // parameter name, string object reference, default value
  ```
 
- 4. Add a parameter to your `myworkcell_node` class function or free function that accepts the base_frame argument, and assign the value from the parameter into the service request. For example: 
+ 4. Add a parameter to your `myworkcell_node` "start" function that accepts the base_frame argument, and assign the value from the parameter into the service request. For example: 
 
  ``` c++
   void start(const std::string& base_frame)
