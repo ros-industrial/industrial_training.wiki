@@ -58,7 +58,7 @@ Your goal is to create a more intricate system of nodes:
   geometry_msgs/Pose pose
  ```
 
-  5. Edit the `CMakeLists.txt` to find the message_generation package:
+  5. Edit the package's `CMakeLists.txt` to find the message_generation package:
 
  ``` cmake
 find_package(catkin REQUIRED COMPONENTS
