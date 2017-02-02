@@ -61,6 +61,9 @@ Your goal is to create your first ROS subscriber:
        fake_ar_puplisher
   #  DEPENDS system_lib
   )
+
+
+add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
  ```
 
  4. `cd` into your catkin workspace
