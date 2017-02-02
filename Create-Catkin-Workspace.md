@@ -30,7 +30,7 @@ mkdir --parents catkin_ws/src
 cd catkin_ws
  ```
 
-2. Initialize the Catkin workspace
+2. Initialize the catkin workspace
 
  `catkin init`
 
