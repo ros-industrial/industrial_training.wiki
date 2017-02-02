@@ -71,7 +71,7 @@ Creating a ROS Package and Node
 
 ## Application Demo - Descartes Planning and Execution
 * [Introduction](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Introduction)
-* [Application Structure](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Structure)
+* [Application Structure](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution----Application-Structure)
 * [Setup](https://github.com/ros-industrial/industrial_training/wiki/Descartes Planning and Execution-Setup)
 * [General Instructions](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution-General-Instructions)
 * [Descartes Planning and Execution Exercise 1](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Planning-and-Execution---Load-Parameters) - Load Parameters
