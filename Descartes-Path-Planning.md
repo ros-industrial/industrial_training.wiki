@@ -49,3 +49,10 @@ Hints:
  *	In makeDescartesTrajectorty(...) we need to convert the relative tool poses into world coordinates using the “ref” pose.
  *	In makeTolerancedCartesianPoint(...) consider the following documentation for specific implementations of common joint trajectory points:
 ◦	<http://docs.ros.org/indigo/api/descartes_trajectory/html/>
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-CPP) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-Perceptiong) |
+|:---  | ---:|
+
+</center>
