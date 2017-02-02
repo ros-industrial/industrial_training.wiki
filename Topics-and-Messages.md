@@ -168,3 +168,10 @@ int main(int argc, char** argv)
  10. The ovals are ROS nodes.  Arrows leaving the node indicate the topics the node publishes, and arrows entering the node indicate the topics the node subscribes to.
 
 <p align="center"><img src=http://aeswiki.datasys.swri.edu/rositraining/Exercises/1.6?action=AttachFile&do=get&target=1.png /></p>
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Topics-and-Messages) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Services) |
+|:---  | ---:|
+
+</center>
