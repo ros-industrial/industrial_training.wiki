@@ -1,12 +1,12 @@
 >In this exercise, we will create a custom action by defining a .action file. Then we will write server and client nodes to utilize this action.
 
 
-## Reference instructions found on 
+## 1. Reference instructions found on 
 [http://www.ros.org/wiki/actionlib_tutorials/Tutorials/SimpleActionServer(ExecuteCallbackMethod)](http://www.ros.org/wiki/actionlib_tutorials/Tutorials/SimpleActionServer%28ExecuteCallbackMethod%29)
 
 [http://www.ros.org/wiki/actionlib_tutorials/Tutorials/SimpleActionClient](http://www.ros.org/wiki/actionlib_tutorials/Tutorials/SimpleActionClient)
 
-# Action definition
+## 2. Action definition
 
   1. '''Edit''' `src/lesson_actions/action/Fibonacci.action` to contain these lines:
 
@@ -20,21 +20,21 @@ int32[] sequence}}}
 
 The "---" are necessary lines. If they are missing, or commented, the build will fail.
 
-# Action server
+## 3. Action Server
 
   1. '''Edit''' `src/lesson_actions/src/fibonacci_server.cpp`.
   Uncomment key instructions as we discuss their function.
 lines 3, 11, 14, 15, 23, 44, 47, 51, 52, 62 need to be uncommented
 
 
-# Action client
+## 4. Action client
 
   1. '''Edit''' `src/lesson_actions/src/fibonacci_client.cpp`.
   Uncomment key instructions as we discuss their function.
 lines 4, 11, 14, 18, 19, 20, 23, 27 need to be uncommented 
 
 
-# Build action and client/server files
+## 5. Build action and client/server files
   1. Uncomment the following lines in the `src/lesson_actions/package.xml` file:
    1. '''Lines: 44-46, 48-50''' - The dependencies for actions. 
 
@@ -120,7 +120,7 @@ add_dependencies(fibonacci_client ${PROJECT_NAME}_generate_messages_cpp)
 
    1. Run `catkin build`.
 
-# Use the action
+## 6. Use the action
 
   1. Run each the following commands in their own terminals:
 
