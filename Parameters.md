@@ -79,3 +79,10 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
   rosrun myworkcell_node myworkcell_node
     (observe message with new pose-request frame)
 ```
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/ROS-Launch-Files) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) |
+|:---  | ---:|
+
+</center>
