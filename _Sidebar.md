@@ -1,7 +1,7 @@
 ## Beginner Training
 <details>
-  <summary><font size="15"><b>Kinetic</b></font></summary>
-    <h4>Session 1</h4>
+  <summary><b>Kinetic</b></summary>
+    <h5>Session 1</h5>
     <ul style="list-style-type:none">
       <li><a href="https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup">Exercise 1.0</a></li>
       <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Create-Catkin-Workspace">Exercise 1.1</a></li>
