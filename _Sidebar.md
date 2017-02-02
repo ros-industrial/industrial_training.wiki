@@ -1,10 +1,16 @@
 ## Beginner Training
-### Session 1
-* [Exercise 1.0](https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup)
-* [Exercise 1.1](https://github.com/ros-industrial/industrial_training/wiki/Create-Catkin-Workspace)
-* [Exercise 1.2](https://github.com/ros-industrial/industrial_training/wiki/Installing-Existing-Packages)
-* [Exercise 1.3](https://github.com/ros-industrial/industrial_training/wiki/Creating-a-ROS-Package-and-Node)
-* [Exercise 1.4](https://github.com/ros-industrial/industrial_training/wiki/Topics-and-Messages)
+<details>
+  <summary>Kinetic</summary>
+    <h4>Session 1</h4>
+    <ul style="list-style-type:none">
+      <li><a href="https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup">Exercise 1.0</a></li>
+      <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Create-Catkin-Workspace">Exercise 1.1</a></li>
+      <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Installing-Existing-Packages">Exercise 1.2</a></li>
+      <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Creating-a-ROS-Package-and-Node">Exercise 1.2</a></li>
+      <li><a href="https://github.com/ros-industrial/industrial_training/wiki/Topics-and-Messages">Exercise 1.2</a></li>
+    </ul>
+  </details>
+</details>
 
 ### Session 2
 * [Exercise 2.0](https://github.com/ros-industrial/industrial_training/wiki/Services)
