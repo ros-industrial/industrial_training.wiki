@@ -28,7 +28,7 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
  1. In your workspace, create the new package `myworkcell_support` with a dependency on `myworkcell_core`:
 
  ```
-  catkin_create_pkg myworkcell_support myworkcell_core
+  catkin create pkg myworkcell_support --catkin-deps myworkcell_core
  ```
 
  2. Create a directory for launch files:
