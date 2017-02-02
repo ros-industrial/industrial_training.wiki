@@ -6,7 +6,7 @@ In order to start programming in ROS, you should know how to install ROS on a ne
 # Reference Example
 [Configuring ROS](http://www.ros.org/wiki/ROS/Tutorials/InstallingandConfiguringROSEnvironment)
 
-## Further Information and Resources
+# Further Information and Resources
 [Installation Instructions](http://www.ros.org/wiki/kinetic/Installation/Ubuntu)
 
 [Navigating ROS](http://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem)
