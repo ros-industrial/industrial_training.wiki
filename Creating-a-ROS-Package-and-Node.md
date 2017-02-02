@@ -94,7 +94,7 @@ int main(int argc, char* argv[])
 int main(int argc, char* argv[])
 {
         // This must be called before anything else ROS-related
-        ros::init(argc, argv, "lesson_simple_node");
+        ros::init(argc, argv, "vision_node");
 }
  ```
 
@@ -110,7 +110,7 @@ int main(int argc, char* argv[])
 int main(int argc, char* argv[])
 {
         // This must be called before anything else ROS-related
-        ros::init(argc, argv, "lesson_simple_node");
+        ros::init(argc, argv, "vision_node");
 
         // Create a ROS node handle
         ros::NodeHandle nh;
@@ -128,7 +128,7 @@ int main(int argc, char* argv[])
 int main(int argc, char* argv[])
 {
         // This must be called before anything else ROS-related
-        ros::init(argc, argv, "lesson_simple_node");
+        ros::init(argc, argv, "vision_node");
 
         // Create a ROS node handle
         ros::NodeHandle nh;
@@ -148,7 +148,7 @@ int main(int argc, char* argv[])
 int main(int argc, char* argv[])
 {
         // This must be called before anything else ROS-related
-        ros::init(argc, argv, "lesson_simple_node");
+        ros::init(argc, argv, "vision_node");
 
         // Create a ROS node handle
         ros::NodeHandle nh;
