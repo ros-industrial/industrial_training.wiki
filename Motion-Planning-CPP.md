@@ -67,3 +67,10 @@ group_.move();
  ```
 
  4. Test the system!
+
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-RVIZ) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Path-Planning) |
+|:---  | ---:|
+
+</center>
