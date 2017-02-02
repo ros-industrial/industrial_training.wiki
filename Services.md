@@ -119,7 +119,7 @@ catkin_package(
 
    1. `cd` into your catkin workspace
 
-   2. Run `catkin_make` (or use Qt!)
+   2. Run `catkin build` (or use Qt!)
 
 ### 5.2. Service Server
 
