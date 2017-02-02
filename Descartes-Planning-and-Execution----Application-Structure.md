@@ -1,57 +1,38 @@
-#pragma section-numbers on
-## Funky table formatting is used just so we can explicitly set text properties without modifying the style's CSS sheet
-##   - Default H1 heading includes too much whitespace between lines to do a clean title/subtitle
-##   - Default style specifies border in both rowstyle and cellstyle, so we have to negate both.
-||<tablewidth="100%" tablestyle=""rowstyle="border:none"style="font-size:250%;padding:0;border:none">'''Descartes Plan and Run ''' ||
-||<rowstyle="border:none"style="font-size:200%;padding:0;border:none">''Application Structure<<BR>>'' ||
+>In this exercise, we'll take a look at all the packages and files that will be used during the completion of these exercises.
 
-
- ||<tablewidth="717px" tableheight="31px" tablestyle="max-width: 60%;"#E5EEFF style="border:solid;border-color:#4A7EBB;border-width:2px;">In this exercise, we'll take a look at all the packages and files that will be used during the completion of these exercises. ||
-
-
-
-||<tablewidth="100%" tablestyle="font-size:80%"rowstyle="border:none"style="border:none">[[../intro|< Prev]] ||<style="border:none;text-align:right">[[../setup|Next >]] ||
-
-
------
-
-{{{#!wiki note
-'''Remember to activate this exercise:'''<<BR>>
-`  training_unit demo_descartes`
-}}}
-== List all the packages in the application ==
- {{{
+## 1. List All the Packages in the Application ==
+```
 cd src
 ls -la
-}}}
+```
 
  * ''plan_and_run'' :           Contains the source code for the ''plan_and_run'' application.  You'll be completing the exercises by editing source files in this package
  * ''ur5_demo_moveit_config'' : Contains support files for planning and execution robot motions with Moveit.  This package was generated with the Moveit Setup Assistant
  * ''ur5_demo_support'' :       Provides the robot definition as a URDF file.  This URDF is loaded at run time by our ''plan_and_run'' application.
  * ''ur5_demo_descartes'' :     Provides a custom Descartes Robot Model for the UR5 arm.  It uses a Inverse-Kinematics closed form solution; which is significantly faster than the numerical approach used by the !MoveitStateAdapter.
 
-== The ''plan_and_run'' package ==
+## 2. The ''plan_and_run'' package
 
- {{{
+```
 roscd plan_and_run
 ls -la
-}}}
+```
 
  * ''src'' :     Application source files. 
-  * ''src/demo_application.cpp'' : It is a class source file that contains the application implementation code.
-  * ''src/plan_and_run.cpp''     : It is the application main access point. It invokes all the task in the application and wraps them inside the "''main''" routine.
+  * ''src/demo_application.cpp'' : A class source file that contains the application implementation code.
+  * ''src/plan_and_run.cpp''     : The application main access point. It invokes all the tasks in the application and wraps them inside the "''main''" routine.
   * ''src/tasks''                : A directory that contains all of the source files that you'll be editing or completing as you make progress through the exercises.
  * ''include'' : Header files
-  * ''include/plan_and_run/demo_application.h'' : It defines the application skeleton and provides a number of global variables for passing data at various points in the exercises.
+  * ''include/plan_and_run/demo_application.h'' : Defines the application skeleton and provides a number of global variables for passing data at various points in the exercises.
  * ''launch'': Launch files needed to run the application
   * ''launch/demo_setup.launch'' : Loads roscore, moveit and the runtime resources needed by our application.  
   * ''launch/demo_run.launch'' : Starts our application main executable as a ros node.
  * ''config'': Directory that contains non-critical configuration files.
 
-== The Main Application Source File ==
+## 3. Main Application Source File
 
  In the "'''plan_and_run/src/plan_and_run_node.cpp'''" you'll find the following code:
- {{{
+```
 int main(int argc,char** argv)
 {
   ros::init(argc,argv,"plan_and_run");
@@ -92,18 +73,18 @@ int main(int argc,char** argv)
 
   return 0;
 }
-}}}
+```
 
   In short, this program will run through each exercise by calling the corresponding function from the '''application''' object.  For instance, in order to initialize Descartes the program calls '''application.iniDescartes()'''.  Thus each exercise consists of editing the source file where that exercise is implemented, so for '''application.initDescartes()''' you'll be editing the ''plan_and_run/src/tasks/init_descartes.src'' source file.
 
 
-== The DemoApplication class ==
+## 4. The DemoApplication Class
 
   In the header file "'''plan_and_run/include/plan_and_run/demo_application.h'''" you'll find the definition for the application's main class along with several support constructs. Some of the important components to take notice of are as follows:
 
   * Program Variables: Contain hardcoded values that are used at various points in the application.
 
- {{{
+```
 const std::string ROBOT_DESCRIPTION_PARAM = "robot_description";
 const std::string EXECUTE_TRAJECTORY_SERVICE = "execute_kinematic_path";
 const std::string VISUALIZE_TRAJECTORY_TOPIC = "visualize_trajectory_curve";
@@ -114,18 +95,17 @@ const double AXIS_LINE_LENGHT = 0.01;
 const double AXIS_LINE_WIDTH = 0.001;
 const std::string PLANNER_ID = "RRTConnectkConfigDefault";
 const std::string HOME_POSITION_NAME = "home";
-
-}}}
+```
 
  * Trajectory Type: Convenience type that represents an array of Descartes Trajectory Points.
 
- {{{
+```
 typedef std::vector<descartes_core::TrajectoryPtPtr> DescartesTrajectory;
-}}}
+```
 
 
  * !DemoConfiguration Data Structure:  Provides variables whose values are initialize at run-time from corresponding ros parameters.
- {{{
+```
 struct DemoConfiguration
 {
   std::string group_name;                 /* Name of the manipulation group containing the relevant links in the robot */
@@ -152,12 +132,11 @@ struct DemoConfiguration
    */
   double min_point_distance;      /* Minimum distance between consecutive trajectory points. */
 };
-
-}}}
+```
 
  * !DemoApplication Class:  Main component of the application which provides functions for each step in our program.  It also contains several constructs that turn this application into a ros node.
 
- {{{
+```
 class DemoApplication
 {
 public:
@@ -225,10 +204,9 @@ protected:
   descartes_planner::SparsePlanner planner_;      /* Plans a smooth robot path given a trajectory of points */
 
 };
+```
 
-}}}
-
-== The Application Launch File ==
+## 5. Application Launch File
  This file starts our application as a ros node and loads up the necessary parameters into the ros parameter server. Observe how this is done by opening the "'''plan_and_run/launch/demo_run.launch'''" file:
  {{{
 <launch>
