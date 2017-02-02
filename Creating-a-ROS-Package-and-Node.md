@@ -1,4 +1,5 @@
 > In this exercise, we will create our own ROS package and node.
+
 ## 1. Motivation
 The basis of ROS communication is that multiple executables called nodes are running in an environment and communicating with each other in various ways. These nodes exist within a structure called a package. In this module we will create a node inside a newly created package.
 
