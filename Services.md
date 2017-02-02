@@ -1,13 +1,13 @@
 >In this exercise, we will create a custom service by defining a .srv file. Then we will write server and client nodes to utilize this service.
 
-# Motivation
-The first type of ROS communication that we explored was a one way interaction called messages which are sent over channels called topics. Now we are going to explore a different communication type which is a two-way interaction via a request from one node to another and a response from that node to the first. In this module we will create a service server (waits for request and comes up with response) and client (makes request for info then waits for response). 
+## 1. Motivation
+The first type of ROS communication that we explored was a one-way interaction called messages which are sent over channels called topics. Now we are going to explore a different communication type, which is a two-way interaction via a request from one node to another and a response from that node to the first. In this module we will create a service server (waits for request and comes up with response) and client (makes request for info then waits for response). 
 
-# Reference Example
+## 2. Reference Example
 
 [Create a Service Server/Client](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29)
 
-# Further Information and Resources
+## 3. Further Information and Resources
 
 http://wiki.ros.org/ROS/Tutorials/CreatingMsgAndSrv
 
@@ -15,7 +15,7 @@ http://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams
 
 http://wiki.ros.org/ROS/Tutorials/ExaminingServiceClient
 
-# Scan-N-Plan Application: Problem Statement
+## 4. Scan-N-Plan Application: Problem Statement
 We now have a base ROS node which is subscribing to some information and we want to build on this node. In addition we want this node to serve as a sub-function to another "main" node. The original vision node will now be responsible for subscribing to the AR information and responding to requests from the main workcell node. 
 
 Your goal is to create a more intricate system of nodes:
@@ -25,9 +25,9 @@ Your goal is to create a more intricate system of nodes:
  2.	Create a new node which will eventually run the Scan-N-Plan App
    a  First create the new node (myworkcell_core) as a service client, we will expand from there 
 
-# Scan-N-Plan Application: Guidance
+## 5. Scan-N-Plan Application: Guidance
 
-## Create service '''definition'''
+### 5.1 Create Service Definition
 
   1. Similar to the message file located in the fake_ar_publisher package, we need to create a service file. The following is a generic structure of a service file:
 
@@ -37,16 +37,16 @@ Your goal is to create a more intricate system of nodes:
   #response
  ```
 
-  2. Create a folder called `srv` inside of your package (at same level as current `src` folder)
+  2. Create a folder called `srv` inside your package (at same level as current `src` folder)
 
  ```
   cd ~/catkin_ws/src/myworkcell_core
   mkdir srv
  ```
   
-  3. Create a file (gedit or QT) called `LocalizePart.srv` inside of the `srv` folder
+  3. Create a file (gedit or QT) called `LocalizePart.srv` inside the `srv` folder.
 
-  4. Inside the file, define the service as outlined above with a request of type `string` named `base_frame` and a response of type `geometry_msgs/Pose` named `pose`
+  4. Inside the file, define the service as outlined above with a request of type `string` named `base_frame` and a response of type `geometry_msgs/Pose` named `pose`:
 
  ```
   #request
@@ -56,7 +56,7 @@ Your goal is to create a more intricate system of nodes:
   geometry_msgs/Pose pose
  ```
 
-  5. Edit the `CMakeLists.txt` to find the message_generation package
+  5. Edit the `CMakeLists.txt` to find the message_generation package:
 
  ``` cmake
 find_package(catkin REQUIRED COMPONENTS
@@ -67,7 +67,7 @@ find_package(catkin REQUIRED COMPONENTS
 )
  ```
 
-  6. Edit the `CMakeLists.txt` to generate services in the srv folder
+  6. Edit the `CMakeLists.txt` to generate services in the srv folder:
 
  ``` cmake
 ## Generate services in the 'srv' folder
@@ -77,7 +77,7 @@ add_service_files(
 )
  ```
 
-  7. Edit the `CMakeLists.txt` to enable generation of messages and services
+  7. Edit the `CMakeLists.txt` to enable generation of messages and services:
 
  ``` cmake
 ## Generate added messages and services with any dependencies listed here
@@ -88,7 +88,7 @@ generate_messages(
 )
  ```
 
-  8. Edit the `CMakeLists.txt` to add a catkin dependency on message_runtime
+  8. Edit the `CMakeLists.txt` to add a catkin dependency on message_runtime:
 
  ``` cmake
 catkin_package(
@@ -113,13 +113,13 @@ catkin_package(
 <run_depend>geometry_msgs</run_depend>
  ```
 
-  11. NOW! you have a service defined in you package and you can attempt to '''Build''' the code to generate the service
+  11. NOW! you have a service defined in you package and you can attempt to '''Build''' the code to generate the service:
 
    1. `cd` into your catkin workspace
 
    2. Run `catkin_make` (or use Qt!)
 
-## Service '''server'''
+### 5.2. Service Server
 
   1. '''Edit''' ''vision_node.cpp''; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29) is a resource.
 
@@ -150,7 +150,7 @@ catkin_package(
   }
  ```
 
-  4. Update your subscriber callback to create a variable which is also accessible to the service callback
+  4. Update your subscriber callback to create a variable which is also accessible to the service callback:
 
  ``` c++
   void visionCallback(const fake_ar_publisher::ARMarkerConstPtr& msg)
@@ -176,11 +176,11 @@ catkin_package(
   }
  ```
 
-## Service '''client'''
+### 5.3. Service Client
 
   1. '''Create''' ''myworkcell_node.cpp''.
 
-  1. Be sure to include the standard ros header as well as the service header
+  1. Be sure to include the standard ros header as well as the service header:
 
  ``` c++
 #include <ros/ros.h>
@@ -257,9 +257,8 @@ private:
   app.start();
  ```
 
-## Build service client/server nodes
+### 5.4. Build Service Client and Server Nodes
   1. Edit the `CMakeLists.txt` to add CMake target dependencies to ensure services are generated before the executables.
-
 
  ``` cmake
 ## Add cmake target dependencies of the executable
@@ -280,11 +279,11 @@ target_link_libraries(vision_node ${catkin_LIBRARIES})
 target_link_libraries(myworkcell_node ${catkin_LIBRARIES})
  ``` 
 
-  5. '''Build''' the nodes
+  5. '''Build''' the nodes:
    1. `cd` into your catkin workspace
    1. Run `catkin build` (or use Qt!)
 
-## Use new service
+### 5.5. Use New Service
 
   1. Enter each of these commands in their own terminal:
 
@@ -295,7 +294,7 @@ rosrun myworkcell_core vision_node
 rosrun myworkcell_core myworkcell_node
  ```
 
-## Terminal commands for services
+### 5.6. Terminal commands for services
 
  ```
 rossrv show myworkcell_core/LocalizePart
