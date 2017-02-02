@@ -125,6 +125,12 @@ catkin_package(
 
   1. '''Edit''' ''vision_node.cpp''; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29) is a resource.
 
+  1. Add the header for the service we just created
+
+ ``` c++
+  #include <myworkcell_core/LocalizePart.h>
+ ```
+
   2. Create a ROS ServiceServer named server_
 
  ``` c++
