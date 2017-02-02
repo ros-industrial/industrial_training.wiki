@@ -64,3 +64,9 @@ geometry_msgs::Pose out_pose;
 tf::poseTFToMsg(base_to_target, out_pose);
 request.pose = out_pose;  
  ```
+<center>
+
+| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package) |
+|:---  | ---:|
+
+</center>
