@@ -65,6 +65,11 @@ Specifically, you will need to:
 
   In case you’re curious, the second parameter to the UR5 macro, “joint_limited”, switches some of the robot’s joints from continuous (able to rotate forever) to merely revolute (has a joint limit). While in reality, some of the UR5’s joints can rotate forever it can make some path planners choke. Continuous motion also doesn’t play nice if your robot has any cables attached to it.
 
+ 6. Check the updated URDF in RViz.  Use the `gui` option to test out robot kinematics:
+
+    `roslaunch urdf_tutorial xacrodisplay.launch model:=urdf/workcell.xacro gui:=True`
+
+
 <center>
 
 | [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) |
