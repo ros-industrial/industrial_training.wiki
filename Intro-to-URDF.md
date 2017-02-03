@@ -37,7 +37,7 @@ Your goal is to describe a workcell that features:
     ```
     <?xml version="1.0" ?>
     <robot name="table">
-    <robot>
+    </robot>
     ```
  6.	To visualize your work-cell as it develops, run:
 
