@@ -52,7 +52,7 @@ listener_.lookupTransform(req.base_frame, p->header.frame_id, ros::Time(0), req_
 
  ``` c++
 tf::Transform req_to_target;
-req_to_target = req_to_camera * camera_to_target;
+req_to_target = req_to_cam * cam_to_target;
  ```
 
  7.	Return the transformed pose in the service response. 
