@@ -31,7 +31,7 @@ Specifically, edit the service callback inside the vision_node to transform the 
 
   ``` c++
 #include <tf/transform_listener.h>
-tf::TransformListener listener;
+tf::TransformListener listener_;
   ```
 
  4. For better or worse, ROS uses lots of different math libraries. You’ll need to transform the over-the-wire format of `geometry_msgs::Pose` into a `tf::Transform object`:
