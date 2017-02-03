@@ -40,7 +40,7 @@ Specifically, you will need to:
  3. Locate the xacro file that implements the UR5 macro and include it in your newly renamed xacro workcell file.
 
  ``` xml
- <xacro:include filename="$(find ur_description)/urdf/UR5_MACRO_FILE.xacro" />
+ <xacro:include filename="$(find ur_description)/urdf/ur5.urdf.xacro" />
  ```
 
   If you dig around in the dig around in the UR5 definition file, or just about any other file that defines a Xacro macro, you’ll find a lot of uses of ${prefix} in element names. Xacro evaluates anything inside a “${}” at run-time. It can do basic math, and it can look up variables that come to it via properties (ala-global variables) or macro parameters. Most macros will take a “prefix” parameter to allow a user to create multiple instances of said macro. It’s the mechanism by which we can make the eventual URDF element names unique, otherwise we’d get duplicate link names and URDF would complain.
