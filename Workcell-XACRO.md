@@ -24,13 +24,18 @@ Specifically, you will need to:
  1. Identify and rename the `*.urdf` file from the previous exercise to a file with a new extension `*.xacro`
 
  2. Bring in the `ur_description` package into your namespace. You have a few options:
-    a. You can apt-get install it: `sudo apt-get install ros-indigo-universal-robot`
 
-    a. You can clone it from <https://github.com/ros-industrial/universal_robot>: `git clone https://github.com/ros-industrial/universal_robot.git`
+    1. You can apt-get install it: `sudo apt-get install ros-kinetic-universal-robot`
 
-    a. You can copy it from your `industrial_training/training/resources/universal_robot/` folder.
+        *This has not yet been released, but will work later...*
 
-  It’s not uncommon for description packages to put each “module”, “part”, or “assembly” into its own file. In many cases, a package will also define one more extra files that define a complete cell with the given part so that we can easily visually inspect the result. The UR package defines such a file for the UR5 <https://github.com/ros-industrial/universal_robot/blob/indigo-devel/ur_description/urdf/ur5_robot.urdf.xacro>: It’s a great example for this module.
+    1. You can clone it from [GitHub](https://github.com/ros-industrial/universal_robot) to your catkin workspace:
+
+        `git clone https://github.com/ros-industrial/universal_robot.git`
+
+    1. You can copy it from your `industrial_training/training/resources/universal_robot/` folder to your catkin workspace.
+
+  It’s not uncommon for description packages to put each “module”, “part”, or “assembly” into its own file. In many cases, a package will also define one more extra files that define a complete cell with the given part so that we can easily visually inspect the result. The UR package defines such a file for the UR5 ([ur5_robot.urdf.xacro](https://github.com/ros-industrial/universal_robot/blob/indigo-devel/ur_description/urdf/ur5_robot.urdf.xacro)): It’s a great example for this module.
 
  3. Locate the xacro file that implements the UR5 macro and include it in your newly renamed xacro workcell file.
 
