@@ -8,7 +8,6 @@ The VM method is the most convenient method of utilizing the training materials:
  1. Start virtual machine
  1. Log into virtual machine, user: '''ros-industrial''', pass: '''rosindustrial''' (no spaces or hyphens)
 
-
 ## Limitations of Virtual Box
 The Virtual Box is limited both in hardware capability(due to VM limitations) and package installs (to save space).  Kinect-based demos aren't possible due to USB limitations.   
 
@@ -19,14 +18,7 @@ On most new systems, Virtual Box and VMs work out of the box.  The following is 
 # PC Configuration (**NOT Recommended**)
 An installation [shell script](https://github.com/AustinDeric/ros-industrial-env) is provided to run in Ubuntu Linux 16.04 (Xenial Xerus) LTS.  This script loads all the programs needed and configures the environment.
 
-# Check Out the Code from GitHub 
-Clone the industrial training repository into your home directory and build it:
-
-`git clone -b kinetic-devel https://github.com/AustinDeric/industrial_training.git`
-
-`cd industrial_training/training`
-
 # Configuration Check 
-The following is a quick check to ensure that the appropriate packages have been installed and the training unit bash add-ons correctly sourced.  Enter the following into the terminal:
+The following is a quick check to ensure that the appropriate packages have been installed and the the `industrial_training` git repository is current.  Enter the following into the terminal:
 
-`./.check_training_config.bash`
+`~/industrial_training/training/.check_training_config.bash`
