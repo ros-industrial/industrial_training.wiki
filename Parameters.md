@@ -76,7 +76,7 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
   <Ctrl-C> to kill myworkcell_node
 
   rosparam set myworkcell_node/base_frame "test_frame"
-  rosrun myworkcell_node myworkcell_node
+  rosrun myworkcell_core myworkcell_node
     (observe message with new pose-request frame)
 ```
 
