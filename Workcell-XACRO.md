@@ -72,7 +72,7 @@ Specifically, you will need to:
       <arg name="gui" default="true"/>
       <param name="robot_description" command="$(find xacro)/xacro.py '$(find myworkcell_support)/urdf/workcell.xacro'" />
       <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
-      <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher>
+      <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
         <param name="use_gui" value="$(arg gui)"/>
       </node>
       <node name="rviz" pkg="rviz" type="rviz" if="$(arg gui)"/>
@@ -83,7 +83,8 @@ Specifically, you will need to:
 
     `roslaunch myworkcell_support urdf.launch`
 
-
+    * Add the RobotModel and TF displays to the tree view on the left, to show the robot and some transforms.
+    * Try moving the joint sliders to see the UR5 robot move.
 <center>
 
 | [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) |
