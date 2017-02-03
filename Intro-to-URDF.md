@@ -40,11 +40,13 @@ Your goal is to describe a workcell that features:
   <robot name="table">
   </robot>
   ```
- 6.	To visualize your work-cell as it develops, run:
 
- `roslaunch urdf_tutorial xacro_display.launch model:=<RELATIVE_PATH_TO_URDF>`
+ 6.	It helps to visualize your URDF as you add links, to verify things look as expected:
 
-  If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.
+ `roslaunch urdf_tutorial xacrodisplay.launch model:=<RELATIVE_PATH_TO_URDF>`
+
+  If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.  *Note: nothing will show until you add at least one link.*
+
 
  4.	Add the required links. See the <https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71> example from an ABB2400.
    a. Add the `world` frame.
