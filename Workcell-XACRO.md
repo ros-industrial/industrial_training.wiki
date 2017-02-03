@@ -65,9 +65,23 @@ Specifically, you will need to:
 
   In case you’re curious, the second parameter to the UR5 macro, “joint_limited”, switches some of the robot’s joints from continuous (able to rotate forever) to merely revolute (has a joint limit). While in reality, some of the UR5’s joints can rotate forever it can make some path planners choke. Continuous motion also doesn’t play nice if your robot has any cables attached to it.
 
- 6. Check the updated URDF in RViz.  Use the `gui` option to test out robot kinematics:
+ 6. Create a new `urdf.launch` file to load the URDF model and (optionally) display it in rviz:
 
-    `roslaunch urdf_tutorial xacrodisplay.launch model:=urdf/workcell.xacro gui:=True`
+    ``` xml
+    <launch>
+      <arg name="gui" default="true"/>
+      <param name="robot_description" command="$(find xacro)/xacro.py '$(find myworkcell_support)/urdf/workcell.xacro'" />
+      <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+      <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher>
+        <param name="use_gui" value="$(arg gui)"/>
+      </node>
+      <node name="rviz" pkg="rviz" type="rviz" if="$(arg gui)"/>
+    </launch>
+    ```
+
+ 6. Check the updated URDF in RViz, using the launch file you just created:
+
+    `roslaunch myworkcell_support urdf.launch`
 
 
 <center>
