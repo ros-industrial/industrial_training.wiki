@@ -50,7 +50,7 @@ Specifically, you will need to:
  4. Instantiate an instance of this UR5 macro in your code. E.g.
 
     ``` xml
-    <xacro:ur5_robot prefix="" joint_limited="false"/>
+    <xacro:ur5_robot prefix="" joint_limited="true"/>
     ```
 
  5. Connect the UR5 `base_link` to your existing static geometry with a fixed link.
