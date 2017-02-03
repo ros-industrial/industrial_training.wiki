@@ -25,44 +25,40 @@ Specifically, edit the service callback inside the vision_node to transform the 
  
  2. Specify `tf` as a dependency of your core package.
 
- 3. Add a `tf::TransformListener` object to the vision node. 
+      * Edit `package.xml` and `CMakeLists.txt` as in previous exercises
 
-   This can either be at global scope if your vision node is implemented with free functions, a member of your class if you went that route, or even a static variable inside the callback itself if you’re feeling frisky.
+ 3. Add a `tf::TransformListener` object to the vision node (as a class member variable). 
 
   ``` c++
 #include <tf/transform_listener.h>
 tf::TransformListener listener;
   ```
 
- 4. For better or worse, ROS uses lots of different math libraries. You’ll need to transform the over-the-wire format of `geometry_msgs::Pose` into a `tf::Transform object`. This can be done with the commands:
+ 4. For better or worse, ROS uses lots of different math libraries. You’ll need to transform the over-the-wire format of `geometry_msgs::Pose` into a `tf::Transform object`:
 
  ``` c++
-tf::poseMsgToTF(ros_msg, tf);
-tf::poseTFtoMsg(tf, ros_msg);
+tf::Transform cam_to_target;
+tf::poseMsgToTF(p->pose.pose, cam_to_target);
  ```
 
  5. Use the listener object to perform a lookup between the request.target_frame and the camera_frame from the pose message.
 
  ``` c++
-listener_.lookupTransform(<const std::string &target_frame, const std::string &source_frame, const ros::Time &time, StampedTransform &transform>);
+tf::StampedTransform req_to_cam;
+listener_.lookupTransform(req.base_frame, p->header.frame_id, ros::Time(0), req_to_cam);
  ```
 
  6.	Using the above information, transform the object pose into the target frame.
 
  ``` c++
-Base_to_object = base_to_camera * camera_to_object 
+tf::Transform req_to_target;
+req_to_target = req_to_camera * camera_to_target;
  ```
 
  7.	Return the transformed pose in the service response. 
 
  ``` c++
-tf::Transform cam_to_target; // from camera to target
-tf::poseMsgToTF(pose.pose, cam_to_target); // source, target
-… // tf lookup code base_to_camera
-tf::Transform base_to_target = base_to_camera * cam_to_target;
-geometry_msgs::Pose out_pose;
-tf::poseTFToMsg(base_to_target, out_pose);
-request.pose = out_pose;  
+tf::poseTFToMsg(req_to_target, res.pose);
  ```
 <center>
 
