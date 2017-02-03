@@ -31,6 +31,7 @@ Specifically, edit the service callback inside the vision_node to transform the 
 
   ``` c++
 #include <tf/transform_listener.h>
+...
 tf::TransformListener listener_;
   ```
 
