@@ -60,6 +60,17 @@ req_to_target = req_to_cam * cam_to_target;
  ``` c++
 tf::poseTFToMsg(req_to_target, res.pose);
  ```
+
+ 8. Run the nodes to test the transforms:
+   ```
+   roslaunch myworkcell_support workcell.launch
+   rosrun myworkcell_core myworkcell_node
+   <Ctrl-C> to exit
+
+   rosparam set myworkcell_node/base_frame "table"
+   rosrun myworkcell_core myworkcell_node
+   (note different frame and pose result)
+   ```
 <center>
 
 | [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package) |
