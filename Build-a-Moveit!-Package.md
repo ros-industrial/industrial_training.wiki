@@ -42,7 +42,7 @@ type = 'fixed'
 
  7. Don't worry about adding end effectors/grippers or passive joints for this exercise.
 
- 8. If you'd like to add a named position, go ahead.
+ 8. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
 
  9. Create a package and name it `myworkcell_moveit_config`.
 
@@ -51,6 +51,8 @@ type = 'fixed'
  ```
 roslaunch myworkcell_moveit_config demo.launch
 ```
+
+  Don't worry about learning how to use RViz to move the robot; that's what we'll cover next!
 
 # Using MoveIt with Physical Hardware
 
@@ -64,7 +66,7 @@ MoveIt!'s setup assistant generates a suite of files that, upon launch:
 
  To do this, we need to define a few extra files.
 
- 1. Create a {{{controllers.yaml}}} file at {{{myworkcell_moveit_config/config/controllers.yaml}}} with the following contents:
+ 1. Create a `controllers.yaml` file (`myworkcell_moveit_config/config/controllers.yaml`) with the following contents:
 
  ```
 controller_list:
