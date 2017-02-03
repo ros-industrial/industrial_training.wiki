@@ -49,11 +49,19 @@ Specifically, you will need to:
 
  4. Instantiate an instance of this UR5 macro in your code. E.g.
 
- ``` xml
- <xacro:ur5_robot prefix="" joint_limited="false"/>
- ```
+    ``` xml
+    <xacro:ur5_robot prefix="" joint_limited="false"/>
+    ```
 
  5. Connect the UR5 `base_link` to your existing static geometry with a fixed link.
+
+    ``` xml
+    <joint name="table_to_robot" type="fixed">
+      <parent link="table"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    ```
 
   In case you’re curious, the second parameter to the UR5 macro, “joint_limited”, switches some of the robot’s joints from continuous (able to rotate forever) to merely revolute (has a joint limit). While in reality, some of the UR5’s joints can rotate forever it can make some path planners choke. Continuous motion also doesn’t play nice if your robot has any cables attached to it.
 
