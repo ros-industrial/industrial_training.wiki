@@ -37,7 +37,7 @@ Your goal is to describe a workcell that features:
 
   ```
   <?xml version="1.0" ?>
-  <robot name="workcell" xmlns:xacro="http://ros.org/wiki/xacro">
+  <robot name="myworkcell" xmlns:xacro="http://ros.org/wiki/xacro">
   </robot>
   ```
 
