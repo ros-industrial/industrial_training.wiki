@@ -37,7 +37,7 @@ Your goal is to describe a workcell that features:
 
   ```
   <?xml version="1.0" ?>
-  <robot name="table">
+  <robot name="workcell">
   </robot>
   ```
 
@@ -49,13 +49,47 @@ Your goal is to describe a workcell that features:
 
 
  4.	Add the required links. See the <https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71> example from an ABB2400.
-   a. Add the `world` frame.
 
-   a. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
+   1. Add the `world` frame.
 
-   a. Add the `camera_frame` frame. You'll need to specify an `rpy` tag inside the associated joint `origin` tag.
+     `<link name="world"/>`
 
- 5.	Connect your links with a fixed joint.
+   1. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
+
+     ```
+     <link name="table">
+       <visual>
+         <geometry>
+           <box size="0.6 0.6 0.05"/>
+         </geometry>
+       </visual>
+       <collision>
+         <geometry>
+           <box size="0.6 0.6 0.05"/>
+         </geometry>
+       </collision>
+     </link>
+     ```
+
+   1. Add the `camera_frame` frame. You'll need to specify an `rpy` tag inside the associated joint `origin` tag.
+
+     `<link name="camera_frame"/>`
+
+   5.	Connect your links with a fixed joint.
+
+     ```
+     <joint name="world_to_table" type="fixed">
+       <parent link="world"/>
+       <child link="table"/>
+       <origin xyz="0 0 0.5" rpy="0 0 0"/>
+     </joint>
+
+     <joint name="world_to_camera" type="fixed">
+       <parent link="world"/>
+       <child link="camera_frame"/> 
+       <origin xyz="0 0 1.0" rpy="0 1.571 0"/>
+     </joint>
+     ```
 
 <center>
 
