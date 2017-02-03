@@ -85,6 +85,14 @@ Specifically, you will need to:
 
     * Add the RobotModel and TF displays to the tree view on the left, to show the robot and some transforms.
     * Try moving the joint sliders to see the UR5 robot move.
+
+  7. Add the newly-created urdf.launch file to the overall workcell.launch file:
+
+     ``` xml
+     <include file="$(find myworkcell_support)/launch/urdf.launch">
+       <arg name="gui" value="false"/>
+     </include>
+     ```
 <center>
 
 | [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) |
