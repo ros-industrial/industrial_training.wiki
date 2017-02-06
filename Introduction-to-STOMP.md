@@ -57,14 +57,14 @@ stomp/manipulator_rail:
     num_timesteps: 60
     num_iterations: 40
     num_iterations_after_valid: 0    
-    num_rollouts: 20
-    max_rollouts: 20 
+    num_rollouts: 30
+    max_rollouts: 30 
     initialization_method: 1 #[1 : LINEAR_INTERPOLATION, 2 : CUBIC_POLYNOMIAL, 3 : MININUM_CONTROL_COST
     control_cost_weight: 0.0
   task:
     noise_generator:
       - class: stomp_moveit/NormalDistributionSampling
-        stddev: [0.1, 1.0, 1.0, 0.4, 0.4, 0.1, 0.1]
+        stddev: [0.05, 0.8, 1.0, 0.8, 0.4, 0.4, 0.4]
     cost_functions:
       - class: stomp_moveit/CollisionCheck
         collision_penalty: 1.0
@@ -128,7 +128,7 @@ stomp/manipulator:
         error_rgb: [255, 0, 0]
         publish_intermediate: True
         marker_topic: stomp_trajectory
-        marker_namespace: optimized    
+        marker_namespace: optimized      
  ``` 
     **!!!** *Save this file in the* **config** *directory of the moveit_config package*
 
@@ -154,12 +154,14 @@ stomp/manipulator:
        .
        .
   ```
+
 ### Run MoveIt! with STOMP 
+
 1.  In a sourced terminal, run the **demo.launch** file:
   ```
  roslaunch myworkcell_moveit_config demo.launch rviz:=false
   ```
-1.  In another terminal, run the **moveit_rviz.launch** file:
+1.  In another terminal, run the **moveit_rviz.launch** file to bring up Rviz:
   ```
 roslaunch myworkcell_moveit_config moveit_rviz.launch
   ```
@@ -169,8 +171,28 @@ roslaunch myworkcell_moveit_config moveit_rviz.launch
   * Click the "Select Start State" drop-down, select "mr_home" and click "Update"
   * Click the "Select Goal State" drop-down, select "mr_pose2" and click "Update"
   * Click the "Plan" button and watch the arm move past obstacles to reach the goal position. The blue line shows the tool path.
- 
+
+### Explore STOMP 
+
+1. In Rviz, select other "Start" and "Goal" positions and then hit plan and see the robot move.
+2. Display the *Noisy Trajectories* by clicking on the "Marker Array" checkbox in the "Displays" Rviz panel.  Hit the "Plan" button again and you'll see the noisy trajectory markers as yellow lines.
+
+> Note:
+>  STOMP explores the workspace by generating a number of noisy trajectories as a result of applying noise onto the current trajectory.  The degree of noise applied can be be changed by adjusting the "stddev" parameters in the "*stomp_config.yaml*" file.  Larger "stddev" values correspond to larger motions of the joints.
+>
 
  
 
 ### Configure STOMP 
+ 
+ We'll now change the parameters in the **stomp_config.yaml** and see what effect those changes have on the planning.
+ 
+1.  Ctrl-C in the terminal where you ran the **demo.launch** file earlier to stop the **move_group** planning node.
+1.  Locate and open up the **stomp_config.yaml** with your preferred editor.
+1.  Under the "manipulator_rail" group, take notice of the values assigned to "stddev" parameter.  Each value is the amplitude of the noise applied to the joint at that position in the array.  For instance, the leftmost value in the array will be the value used to set the noise of the first joint "rail_to_base"; which moves the rail along the x direction.  Since the "rail_to_base" is a prismatic joint then its units are in meters; for revolute joints the units are radians.
+1. Change the "stddev" values (preferably one entry at a time), save the file and rerun the "demo.launch" file in the terminal.
+1. Go back to the Rviz window and select arbitrary "Start" and "Goal" positions to see what effect your changes have had on the planning performance.
+
+### More info on the STOMP parameters
+
+ The [STOMP wiki]() explains these parameter in more detail.
