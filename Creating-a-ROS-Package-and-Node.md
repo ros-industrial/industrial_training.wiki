@@ -30,7 +30,7 @@ Your goal is to create your first ROS node:
 
 2. Use the ROS command to create a package called _myworkcell_core_ with a dependency on _roscpp_
 
- `catkin create myworkcell_core --catkin-deps roscpp`
+ `catkin create pkg myworkcell_core --catkin-deps roscpp`
 
  See [http://wiki.ros.org/ROS/Tutorials/CreatingPackage](http://wiki.ros.org/ROS/Tutorials/CreatingPackage) for the ROS command.
 
