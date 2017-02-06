@@ -186,6 +186,7 @@ catkin_package(
  ``` c++
   ros::init(argc, argv, "myworkcell_node");
   ros::NodeHandle nh;
+  ros::AsyncSpinner async_spinner (1);
 
   // Hello World
   ROS_INFO("Hello, World! ScanNPlan node has been initialized");
@@ -247,7 +248,7 @@ private:
   ScanNPlan app (nh);
 
   ros::Duration(.5).sleep();
-
+  async_spinner.start();
   app.start();
  ```
 
