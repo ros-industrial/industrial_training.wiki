@@ -83,7 +83,7 @@ Specifically, you will need to:
 
     `roslaunch myworkcell_support urdf.launch`
 
-    * Add the RobotModel and TF displays to the tree view on the left, to show the robot and some transforms.
+    * Set the 'Fixed Frame' to 'base' and add the RobotModel and TF displays to the tree view on the left, to show the robot and some transforms.
     * Try moving the joint sliders to see the UR5 robot move.
 
   7. Add the newly-created urdf.launch file to the overall workcell.launch file:
