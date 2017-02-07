@@ -41,7 +41,7 @@ cd catkin_ws
 
 3. Build the workspace. This command may be issued anywhere under the workspace root-directory (i.e. `catkin_ws`).
 
- `catkin build`
+ `catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'`
 
  * _The `catkin_ws` directory now contains additional directories (build, devel, logs) which can be deleted at any time. Re-run `catkin build` to re-create them._
 
