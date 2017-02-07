@@ -34,7 +34,8 @@ Project -> Build Project
 
   * Alternatively, in a terminal cd into the '''demo_manipulation''' directory and do the following
 ```
-catkin build --pkg collision_avoidance_pick_and_place
+catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles' --pkg collision_avoidance_pick_and_place
+source ./devel/setup.bash
 ```
 
   * Run your node with the launch file:
