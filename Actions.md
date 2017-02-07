@@ -119,7 +119,10 @@ add_dependencies(fibonacci_client ${PROJECT_NAME}_generate_messages_cpp)
 
    1. `cd` into the parent directory of `src/lesson_simple_topic`
 
-   1. Run `catkin build`.
+   1. Run
+```
+catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'`
+```
 
 ## 6. Use the action
 
