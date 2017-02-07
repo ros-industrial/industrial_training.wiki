@@ -177,9 +177,9 @@ int main(int argc, char* argv[])
 
  * This will build all of the programs, libraries, etc. in _myworkcell_core_
  * In this case, it's just a single ROS node _vision_node_
-
- `catkin build`
-
+```
+catkin build  --cmake-args -G 'CodeBlocks - Unix Makefiles'`
+```
 ### 5.3. Run a Node
 
 1. Open a terminal and start the ROS master.
