@@ -81,7 +81,7 @@ add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORT
  5. Build your package.
 
  ```
-  catkin build
+  catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'
  ```
 
  6. Run `source ./devel/setup.sh`
