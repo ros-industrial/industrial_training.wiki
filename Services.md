@@ -119,7 +119,7 @@ catkin_package(
 
    1. `cd` into your catkin workspace
 
-   2. Run `catkin build` (or use Qt!)
+   2. Run `catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'` (or use Qt!)
 
 ### 5.2. Service Server
 
@@ -274,7 +274,7 @@ target_link_libraries(myworkcell_node ${catkin_LIBRARIES})
 
   5. '''Build''' the nodes:
    1. `cd` into your catkin workspace
-   1. Run `catkin build` (or use Qt!)
+   1. Run `catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'` (or use Qt!)
 
 ### 5.5. Use New Service
 
