@@ -15,7 +15,11 @@
 
 # Build Code and Run
 
- * `cd` into your catkin workspace and run '''catkin_make'''
+ * `cd` into your catkin workspace and run:
+```
+catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'
+source ./devel/setup.bash
+```
  * Then run the application launch file:
 ```
 roslaunch plan_and_run demo_run.launch
