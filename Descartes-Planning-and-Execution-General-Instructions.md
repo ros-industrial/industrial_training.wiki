@@ -6,10 +6,11 @@
 
 ## 2. Complete Exercises
 
- 1. To complete an exercise, open the corresponding source file under the ''src/plan_and_run/src/tasks/' directory.  For instance, in exercise 1 you'll open '''load_parameters.cpp'''.
+ 1. To complete an exercise, open the corresponding source file under the `src/plan_and_run/src/tasks/` directory.  For instance, in Exercise 1 you'll open `load_parameters.cpp`.
 
- 1. Take a minute to read the header comments for specific instructions for how to complete this particular exercise.  For instance, the '''load_parameters.cpp'''  file contains the following instructions and hints:
-```
+ 1. Take a minute to read the header comments for specific instructions for how to complete this particular exercise.  For instance, the `load_parameters.cpp`  file contains the following instructions and hints:
+
+``` c++
 /* LOAD PARAMETERS
   Goal:
     - Load missing application parameters into the node from the ros parameter server.
@@ -20,10 +21,17 @@
 */
 ```
 
- 1. Don't forget to comment out the ```ROS_ERROR_STREAM("Task '"<<__FUNCTION__ <<"' is incomplete. Exiting"); exit(-1);``` line.  This line is usually located at the beginning of each function.  Omitting this step will cause the program to exit immediately when it reaches this point.
+ 1. Don't forget to comment out the line:
 
- 1. When you run into a comment block that starts with ```/*  Fill Code:``` this means that the line(s) of code that follow are incorrect, commented out or incomplete at best.  Read the instructions following ''Fill Code'' and complete that task as described.  An example of instructions comment block is the following:
-```
+ ``` c++
+ROS_ERROR_STREAM("Task '"<<__FUNCTION__ <<"' is incomplete. Exiting"); exit(-1);
+ ``` 
+
+ This line is usually located at the beginning of each function.  Omitting this step will cause the program to exit immediately when it reaches this point.
+
+ 1. When you run into a comment block that starts with `/*  Fill Code:` this means that the line(s) of code that follow are incorrect, commented out or incomplete at best.  Read the instructions following `Fill Code` and complete that task as described.  An example of instructions comment block is the following:
+
+``` c++
   /*  Fill Code:
    * Goal:
    * - Create a private handle by passing the "~" string to its constructor
@@ -32,25 +40,30 @@
    */
 ```
 
- 1. The ```[ COMPLETE HERE ]``` entries are meant to be replaced by the appropriate ''code entry''.  The right code entries could either be program variables, strings or numeric constants.  One example is shown below:
-```
+ 1. The ```[ COMPLETE HERE ]``` entries are meant to be replaced by the appropriate `code entry`.  The right code entries could either be program variables, strings or numeric constants.  One example is shown below:
+
+``` c++
 ros::NodeHandle ph("[ COMPLETE HERE ]: ?? ");
 ```
 
-In this case the correct replacement would be the string '''"~"''', so this line would look like this:
-```
+In this case the correct replacement would be the string `"~"`, so this line would look like this:
+
+``` c++
 ros::NodeHandle ph("~");
 ```
 
  1. As you are completing each task in this exercise, you can run the demo (see following sections) to verify that it was completed properly.
 
-## 3. Run Demo in Simulation Mode ==
+## 3. Run Demo in Simulation Mode
+
  1. In a terminal, run the setup launch file as follows:
+
 ```
 roslaunch plan_and_run demo_setup.launch
 ```
 
   * When the virtual robot is ready , Rviz should be up and running with a UR5 arm in the home position and you'll see the following messages in the terminal:
+
 ```
       .
       .
@@ -78,6 +91,7 @@ All is well! Everyone is happy! You can start planning now!
   * This launch file only needs to be run once.
  
  1. In a separate terminal, run the application launch file:
+
 ```
 roslaunch plan_and_run demo_run.launch 
 ```
@@ -87,7 +101,8 @@ roslaunch plan_and_run demo_run.launch
 
 ## 4. Run Demo on the Real Robot
 
-   '''Notes'''
+   `Notes`
+
     * Make sure that you can "''ping''" the robot and that there aren't any obstacles near it.
 
  1. In a terminal, run the setup launch file as follows:
