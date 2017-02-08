@@ -14,24 +14,29 @@ ls -la
 ## 2. The `plan_and_run` package
 
 ```
+catkin_init_workspace
+cd ..
+catkin build (This will produce build errors, that is fine)
+source devel/setup.bash
 roscd plan_and_run
 ls -la
 ```
 
- * ''src'' :     Application source files. 
-  * ''src/demo_application.cpp'' : A class source file that contains the application implementation code.
-  * ''src/plan_and_run.cpp''     : The application main access point. It invokes all the tasks in the application and wraps them inside the "''main''" routine.
-  * ''src/tasks''                : A directory that contains all of the source files that you'll be editing or completing as you make progress through the exercises.
- * ''include'' : Header files
-  * ''include/plan_and_run/demo_application.h'' : Defines the application skeleton and provides a number of global variables for passing data at various points in the exercises.
- * ''launch'': Launch files needed to run the application
-  * ''launch/demo_setup.launch'' : Loads roscore, moveit and the runtime resources needed by our application.  
-  * ''launch/demo_run.launch'' : Starts our application main executable as a ros node.
- * ''config'': Directory that contains non-critical configuration files.
+ * `src` :     Application source files. 
+  * `src/demo_application.cpp` : A class source file that contains the application implementation code.
+  * `src/plan_and_run.cpp`     : The application main access point. It invokes all the tasks in the application and wraps them inside the "`main`" routine.
+  * `src/tasks`                : A directory that contains all of the source files that you'll be editing or completing as you make progress through the exercises.
+ * `include` : Header files
+  * `include/plan_and_run/demo_application.h` : Defines the application skeleton and provides a number of global variables for passing data at various points in the exercises.
+ * `launch`: Launch files needed to run the application
+  * `launch/demo_setup.launch` : Loads `roscore`, `moveit` and the runtime resources needed by our application.  
+  * `launch/demo_run.launch` : Starts our application main executable as a ROS node.
+ * `config`: Directory that contains non-critical configuration files.
 
 ## 3. Main Application Source File
 
- In the "'''plan_and_run/src/plan_and_run_node.cpp'''" you'll find the following code:
+ In the "`plan_and_run/src/plan_and_run_node.cpp`" you'll find the following code:
+
 ```
 int main(int argc,char** argv)
 {
@@ -69,13 +74,11 @@ int main(int argc,char** argv)
   // exiting ros node
   spinner.stop();
 
-
-
   return 0;
 }
 ```
 
-  In short, this program will run through each exercise by calling the corresponding function from the '''application''' object.  For instance, in order to initialize Descartes the program calls '''application.iniDescartes()'''.  Thus each exercise consists of editing the source file where that exercise is implemented, so for '''application.initDescartes()''' you'll be editing the ''plan_and_run/src/tasks/init_descartes.src'' source file.
+  In short, this program will run through each exercise by calling the corresponding function from the `application` object.  For instance, in order to initialize Descartes the program calls `application.iniDescartes()`.  Thus each exercise consists of editing the source file where that exercise is implemented, so for `application.initDescartes()` you'll be editing the `plan_and_run/src/tasks/init_descartes.src` source file.
 
 
 ## 4. The DemoApplication Class
