@@ -103,7 +103,7 @@ roslaunch plan_and_run demo_run.launch
 
    **Notes**
 
-    * Make sure that you can "`ping`" the robot and that there aren't any obstacles near it.
+   * Make sure that you can `ping` the robot and that there aren't any obstacles near it.
 
  1. In a terminal, run the setup launch file as follows:
 
