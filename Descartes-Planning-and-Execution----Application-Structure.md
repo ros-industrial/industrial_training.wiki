@@ -2,16 +2,16 @@
 
 ## 1. List All the Packages in the Application
 ```
-cd src
+cd industrial_training/exercises/Descartes_Planning_and_Execution/src
 ls -la
 ```
 
- * ''plan_and_run'' :           Contains the source code for the ''plan_and_run'' application.  You'll be completing the exercises by editing source files in this package
- * ''ur5_demo_moveit_config'' : Contains support files for planning and execution robot motions with Moveit.  This package was generated with the Moveit Setup Assistant
- * ''ur5_demo_support'' :       Provides the robot definition as a URDF file.  This URDF is loaded at run time by our ''plan_and_run'' application.
- * ''ur5_demo_descartes'' :     Provides a custom Descartes Robot Model for the UR5 arm.  It uses a Inverse-Kinematics closed form solution; which is significantly faster than the numerical approach used by the !MoveitStateAdapter.
+ * `plan_and_run` :           Contains the source code for the `plan_and_run` application.  You'll be completing the exercises by editing source files in this package
+ * `ur5_demo_moveit_config` : Contains support files for planning and execution robot motions with Moveit.  This package was generated with the Moveit Setup Assistant
+ * `ur5_demo_support` :       Provides the robot definition as a URDF file.  This URDF is loaded at run time by our `plan_and_run` application.
+ * `ur5_demo_descartes` :     Provides a custom Descartes Robot Model for the UR5 arm.  It uses a Inverse-Kinematics closed form solution; which is significantly faster than the numerical approach used by the **MoveitStateAdapter**.
 
-## 2. The ''plan_and_run'' package
+## 2. The `plan_and_run` package
 
 ```
 roscd plan_and_run
