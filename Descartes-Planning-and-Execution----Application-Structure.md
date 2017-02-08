@@ -37,7 +37,7 @@ ls -la
 
  In the "`plan_and_run/src/plan_and_run_node.cpp`" you'll find the following code:
 
-```
+``` c++
 int main(int argc,char** argv)
 {
   ros::init(argc,argv,"plan_and_run");
@@ -83,11 +83,11 @@ int main(int argc,char** argv)
 
 ## 4. The DemoApplication Class
 
-  In the header file "'''plan_and_run/include/plan_and_run/demo_application.h'''" you'll find the definition for the application's main class along with several support constructs. Some of the important components to take notice of are as follows:
+  In the header file "`plan_and_run/include/plan_and_run/demo_application.h`" you'll find the definition for the application's main class along with several support constructs. Some of the important components to take notice of are as follows:
 
-  * Program Variables: Contain hardcoded values that are used at various points in the application.
+  * Program Variables: Contain hard coded values that are used at various points in the application.
 
-```
+``` c++
 const std::string ROBOT_DESCRIPTION_PARAM = "robot_description";
 const std::string EXECUTE_TRAJECTORY_SERVICE = "execute_kinematic_path";
 const std::string VISUALIZE_TRAJECTORY_TOPIC = "visualize_trajectory_curve";
@@ -102,13 +102,14 @@ const std::string HOME_POSITION_NAME = "home";
 
  * Trajectory Type: Convenience type that represents an array of Descartes Trajectory Points.
 
-```
+``` c++
 typedef std::vector<descartes_core::TrajectoryPtPtr> DescartesTrajectory;
 ```
 
 
- * !DemoConfiguration Data Structure:  Provides variables whose values are initialize at run-time from corresponding ros parameters.
-```
+ * **DemoConfiguration Data Structure**:  Provides variables whose values are initialize at run-time from corresponding ros parameters.
+
+``` c++
 struct DemoConfiguration
 {
   std::string group_name;                 /* Name of the manipulation group containing the relevant links in the robot */
@@ -137,9 +138,9 @@ struct DemoConfiguration
 };
 ```
 
- * !DemoApplication Class:  Main component of the application which provides functions for each step in our program.  It also contains several constructs that turn this application into a ros node.
+ * **DemoApplication Class**:  Main component of the application which provides functions for each step in our program.  It also contains several constructs that turn this application into a ROS node.
 
-```
+``` c++
 class DemoApplication
 {
 public:
@@ -210,8 +211,9 @@ protected:
 ```
 
 ## 5. Application Launch File
- This file starts our application as a ros node and loads up the necessary parameters into the ros parameter server. Observe how this is done by opening the "'''plan_and_run/launch/demo_run.launch'''" file:
- {{{
+ This file starts our application as a ROS node and loads up the necessary parameters into the ROS parameter server. Observe how this is done by opening the "`plan_and_run/launch/demo_run.launch`" file:
+
+``` xml
 <launch>
   <node name="plan_and_run_node" type="plan_and_run_node" pkg="plan_and_run" output="screen">
     <param name="group_name" value="manipulator"/>
@@ -228,13 +230,13 @@ protected:
     <param name="visualization/min_point_distance" value="0.02"/>
   </node>
 </launch>
-}}}
+```
 
  * Some of the important parameters are explained as follows:
-  * group_name: A namespace that points to the list of links in the robot that are included in the arm's kinematic chain (base to end-of-tooling links).  This list is defined in the '''ur5_demo_moveit_config''' package.
+  * group_name: A namespace that points to the list of links in the robot that are included in the arm's kinematic chain (base to end-of-tooling links).  This list is defined in the `ur5_demo_moveit_config` package.
   * tip_link: Name of the last link in the kinematic chain, usually the tool link.
   * base_link: Name for the base link of the robot.
   * world_frame: The absolute coordinate frame of reference for all the objects defined in the planning environment.
- * The parameters under the "''trajectory"'' namespace are used to generate the trajectory that is feed into the Descartes planner.
+ * The parameters under the "`trajectory`" namespace are used to generate the trajectory that is feed into the Descartes planner.
   * trajectory/seed_pose: This is of particular importance because it is used to indicate preferred start and end joint configurations of the robot when planning the path.  If a ''seed_pose'' wasn't specified then planning would take longer since multiple start and end joint configurations would have to be taken into account, leading to multiple path solutions that result from combining several start and end poses. 
  
