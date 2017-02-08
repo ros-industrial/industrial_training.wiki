@@ -2,7 +2,7 @@
 
 ## 1. Main Objective
 
- In general, you'll be implementing a '''plan_and_run''' node incrementally.  This means that in each exercise you'll be adding individual pieces that are needed to complete the full application demo. Thus, when an exercise is completed run the demo in simulation mode in order to verify your results.  Only when all of the exercises are finished should you run it on the real robot.
+ In general, you'll be implementing a `plan_and_run` node incrementally.  This means that in each exercise you'll be adding individual pieces that are needed to complete the full application demo. Thus, when an exercise is completed run the demo in simulation mode in order to verify your results.  Only when all of the exercises are finished should you run it on the real robot.
 
 ## 2. Complete Exercises
 
