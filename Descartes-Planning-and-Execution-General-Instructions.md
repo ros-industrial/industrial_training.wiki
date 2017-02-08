@@ -1,4 +1,4 @@
->In this exercise, we'll demonstrate how to run the demo as you make progress through the exercises.  Also, it will be shown how to run the system in simulation mode and on the real robot.||
+>In this exercise, we'll demonstrate how to run the demo as you make progress through the exercises.  Also, it will be shown how to run the system in simulation mode and on the real robot.
 
 ## 1. Main Objective
 
@@ -101,21 +101,23 @@ roslaunch plan_and_run demo_run.launch
 
 ## 4. Run Demo on the Real Robot
 
-   `Notes`
+   **Notes**
 
-    * Make sure that you can "''ping''" the robot and that there aren't any obstacles near it.
+    * Make sure that you can "`ping`" the robot and that there aren't any obstacles near it.
 
  1. In a terminal, run the setup launch file as follows:
+
 ```
 roslaunch plan_and_run demo_setup.launch sim:=false robot_ip:=000.000.0.00 
 ```
 
-  '''Notes''':
-   * Enter the robot's actual IP address into the ''robot_ip'' argument.  The robot model in Rviz should be in about the same position as the real robot.
+  **Notes:**
+
+   * Enter the robot's actual IP address into the `robot_ip` argument.  The robot model in Rviz should be in about the same position as the real robot.
 
 
- 
  1. In a separate terminal, run the application launch file:
+
 ```
 roslaunch plan_and_run demo_run.launch 
 ```
