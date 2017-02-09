@@ -18,10 +18,9 @@ There are several things you will notice on the desktop:
 2. The bar on the left side shows running and "favorite" applications, connected thumb drives, etc.
 3. The top icon is used to access all applications and files. We will look at this in more detail later.
  1. The next icons are either applications which are currently running or have been "pinned" (again, more on pinning later)
- 2. The 2x2 grid icon is a "workspace switcher". This can be ignored for now.
- 3. Any removable drives, like thumb drives, are found after the workspace switcher icon.
+ 3. Any removable drives, like thumb drives, are found after the application icons.
  4. If the launcher bar gets "too full", clicking and dragging up/down allows you to see the applications that are hidden.
- 5. To reorganize the icons on the launcher, click and hold the icon until it starts to jiggle, then move it to the desired location.
+ 5. To reorganize the icons on the launcher, click and hold the icon until it "pops out", then move it to the desired location.
 
 ## 3. Task 2: Open and Inspect an Application
 Click on the folder icon in the launcher. A window should show up, and your desktop should look like something below: 
