@@ -23,7 +23,7 @@ There are several things you will notice on the desktop:
  5. To reorganize the icons on the launcher, click and hold the icon until it "pops out", then move it to the desired location.
 
 ## 3. Task 2: Open and Inspect an Application
-Click on the folder icon in the launcher. A window should show up, and your desktop should look like something below: 
+Click on the filing-cabinet icon in the launcher. A window should show up, and your desktop should look like something below: 
 
 ![](http://aeswiki.datasys.swri.edu/rositraining/Exercises/1.1.1?action=AttachFile&do=get&target=3.png)
 
