@@ -4,7 +4,7 @@
 
 ##1. Using the File Browser to Navigate
 
- 1. Open the folder browser application we opened in the [previous exercise](https://github.com/ros-industrial/industrial_training/wiki/Navigating-the-Ubuntu-GUI). You should see an window like the one below. The icons and text above the main window show the current location of the window in the file system. 
+ 1. Open the folder browser application we opened in the [[previous exercise|Navigating-the-Ubuntu-GUI]]. You should see an window like the one below. The icons and text above the main window show the current location of the window in the file system. 
 
  ![](http://aeswiki.datasys.swri.edu/rositraining/Exercises/1.1.2?action=AttachFile&do=get&target=1.png)
 
@@ -16,11 +16,11 @@
 
  4. By default, the file browser doesn't show hidden files (files which begin with a . character) or "backup" files (which end with a ~ character). To show these files, click on the "View" menu, and select "Show Hidden Files" (or press Ctrl+H). This will show all of the hidden files.
 
- 5. Two hidden directories are _never_ shown: The . folder, which is a special folder that represents the current folder, and .., which represents the folder which contains the current folder. These will become important in the [next exercise](https://github.com/ros-industrial/industrial_training/wiki/The-Linux-Terminal).
+ 5. Two hidden directories are _never_ shown: The . folder, which is a special folder that represents the current folder, and .., which represents the folder which contains the current folder. These will become important in the [[next exercise|The-Linux-Terminal]].
 
  6. On the left hand side of the window are some quick links to removable devices, other hard drives, bookmarks, etc. Under the "Computer" category, click on the "File System" icon. This will take you to the "root" of the file system, the / folder. All of the files on the computer are in sub-folders under this folder.
 
- 7. Double click on the _opt_ folder, then the _ros_ folder. This is where all of the ROS software resides. Each version is stored in its own folder; we should see a kinetic folder there. Double-click on that folder. The _setup.*_ files will be used in the [terminal exercise](https://github.com/ros-industrial/industrial_training/wiki/The-Linux-Terminal) to configure the terminal for ROS. The programs, data, etc. are in the _share_ and _stacks_ folders. You generally do not need to modify any of these files directly, but it is good to know where they reside.
+ 7. Double click on the _opt_ folder, then the _ros_ folder. This is where all of the ROS software resides. Each version is stored in its own folder; we should see a kinetic folder there. Double-click on that folder. The _setup.*_ files will be used in the [[terminal exercise|The-Linux-Terminal]] to configure the terminal for ROS. The programs, data, etc. are in the _share_ and _stacks_ folders. You generally do not need to modify any of these files directly, but it is good to know where they reside.
 
 ## 2. Making Changes
 
