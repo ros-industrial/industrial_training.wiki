@@ -14,7 +14,7 @@
 
  3. The folder browser opens up in the user's home folder by default. This folder is typically _/home/<username>_, which in the ROS-Industrial training computer is _/home/user_. This folder is the only one which the user has full access to. This is by design for security's sake.
 
- 4. By default, the file browser doesn't show hidden files (files which begin with a . character) or "backup" files (which end with a ~ character). To show these files, click on the "View" menu, and select "Show Hidden Files" (or press Ctrl+H). This will show all of the hidden files.
+ 4. By default, the file browser doesn't show hidden files (files which begin with a . character) or "backup" files (which end with a ~ character). To show these files, click on the "View" menu, and select "Show Hidden Files" (or press Ctrl+H). This will show all of the hidden files.  Uncheck the option to re-hide those files.
 
  5. Two hidden directories are _never_ shown: The . folder, which is a special folder that represents the current folder, and .., which represents the folder which contains the current folder. These will become important in the [[next exercise|The-Linux-Terminal]].
 
@@ -26,17 +26,28 @@
 
 ### 2.1 Copying, Moving, and Removing Files
 
+ 1. Create a directory and file
+
+  1. Make a directory  _\<Home\>/ex0.3_. We will be working within this folder.
+
+    * Inside the file browser, click on the "Home" shortcut in the left sidebar.
+    * Right click in the file browser's main panel and select "New Folder".
+    * Name the folder "ex0.3" and press "return".
+
+  1. Make a file _test.txt_ inside the newly-created _ex0.3_ folder.
+
+    * Double-click on the _ex0.3_ folder.  Note how the File Browser header changes to show the current folder.
+    * Right click in the file browser's main panel and select "New Document", then "Empty Document".
+    * Name the file "test.txt" and press "return".
+
  1. Copying Files
 
-  1. Make a directory  _<training directory>/training/exercises/0.3_(on VM _/home/ros-industrial/industrial_training/training/exercises/0.3_). We will be working within this folder.
-
-  `touch test.txt`
-
-  2. Copy the file using one of the following methods:
+   Copy the file using one of the following methods:
 
    * Click and hold on the _test.txt_ file, hold down on the control key, drag somewhere else on the folder, and release.
 
-   * Click on the file, go to the "Copy" from the "Edit" menu, and then "Paste" from the "Edit" menu.
+   * Click on the file, go to the "Copy" from the "Edit" menu, and then "Paste" from the "Edit" menu.<BR>
+     _Remember: to see the Menu, hover your mouse above the bar at the top of the screen_
 
  2. Rename the copied file to _copy.txt_ using one of the following methods:
 
@@ -46,9 +57,9 @@
 
  3. Create a folder _new_ using one of the following methods:
 
-   * Right-click on an open area of the file browser window, select "Create New Folder", and naming it _new_
+   * Right-click on an open area of the file browser window, select "New Folder", and naming it _new_
 
-   * Select "Create New Folder" from the "File" menu, and naming it _new_
+   * Select "New Folder" from the "File" menu, and naming it _new_
 
  4. Move the file _copy.txt_ into the _new_ folder by dragging the file into the _new_ folder.
 
