@@ -6,8 +6,8 @@
 ### Linux Fundamentals
 * [Presentation Slides - Linux Basics](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%200.pdf)
 * [Exercise 0.1](https://github.com/ros-industrial/industrial_training/wiki/Navigating-the-Ubuntu-GUI) - Intro to the Ubuntu GUI
-* [Exercise 0.2](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.2) - The Linux File System
-* [Exercise 0.3](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.3) - Using the Terminal
+* [[Exercise 0.2|Exploring-the-Linux-File-System]] - The Linux File System
+* [[Exercise 0.3|The-Linux-Terminal]] - Using the Terminal
 
 ### C++
 * [MIT Open Courseware: Introduction to C++](http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-096-introduction-to-c-january-iap-2011/assignments/)
