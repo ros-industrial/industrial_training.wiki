@@ -6,7 +6,7 @@
 Don't forget about the [presentation slides](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%200.pdf) that accompany this Lesson!
 
 ## 2. Task 1: Familiarize Yourself with the Ubuntu Desktop
-At the log-in screen, click in the password input box, enter rosindustrial for the password, and hit enter. The screen should look like the image below when you log in: 
+At the log-in screen, click in the password input box, enter `rosindustrial` for the password, and hit enter. The screen should look like the image below when you log in: 
 
 ![](http://aeswiki.datasys.swri.edu/rositraining/Exercises/1.1.1?action=AttachFile&do=get&target=1.png)
 
