@@ -28,6 +28,7 @@ Click on the filing-cabinet icon in the launcher. A window should show up, and y
 ![](http://aeswiki.datasys.swri.edu/rositraining/Exercises/1.1.1?action=AttachFile&do=get&target=3.png)
 
 Things to notice:
+
 1. The close, minimize, and maximize buttons typically found on the right-hand side of the window title bar are found on the left-hand side.
 2. The menu for windows are found on the menu bar at the top of the screen, much in the same way Macs do. The menus, however, only show up when you hover the mouse over the menu bar.
 3. Notice that there are triangles on the left and right of the folder icon. The triangles on the left show how many windows of this application are open, and the right shows which application is currently in the foreground, or "has focus". Clicking on these icons when the applications are open does one of two things:
