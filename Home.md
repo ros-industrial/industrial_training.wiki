@@ -1,11 +1,11 @@
 # ROS Industrial (Kinetic) Training Exercises
 ## Setup Your PC
-* [PC Setup](https://github.com/ros-industrial/industrial_training/wiki/PC-Setup---ROS-Kinetic)
+* [[PC Setup|PC-Setup---ROS-Kinetic]]
 
 ## Prerequisites
 ### Linux Fundamentals
-* [Presentation Slides - Linux Basics](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%200.pdf)
-* [Exercise 0.1](https://github.com/ros-industrial/industrial_training/wiki/Navigating-the-Ubuntu-GUI) - Intro to the Ubuntu GUI
+* [Presentation Slides - Linux Basics](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%200.pdf)
+* [[Exercise 0.1|Navigating-the-Ubuntu-GUI]] - Intro to the Ubuntu GUI
 * [[Exercise 0.2|Exploring-the-Linux-File-System]] - The Linux File System
 * [[Exercise 0.3|The-Linux-Terminal]] - Using the Terminal
 
@@ -14,7 +14,7 @@
 * [Bruce Eckel: Thinking in C++](http://mindview.net/Books/TICPP/ThinkingInCPP2e.html)
 
 ## Introduction
-* [Presentation Slides - Introduction](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Developers%20Training%20-%20Introduction.pdf)
+* [Presentation Slides - Introduction](../raw/kinetic/slides/ROS-I%20Developers%20Training%20-%20Introduction.pdf)
 
 ## Session 1 - ROS Concepts and Fundamentals
 * [Presentation Slides - Session 1](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%201.pdf)
