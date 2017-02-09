@@ -1,8 +1,21 @@
 >In this exercise, we'll take a look at all the packages and files that will be used during the completion of these exercises.
 
-## 1. List All the Packages in the Application
+## 1. Acquire the Workspace
+
 ```
-cd industrial_training/exercises/Descartes_Planning_and_Execution/src
+cd ~/industrial_training/exercises/Descartes_Planning_and_Execution
+cp -r template_ws ~/descartes_ws
+cd ~/descartes_ws/src
+catkin_init_workspace
+cd ..
+rosinstall src
+catkin build
+source devel/setup.bash
+```
+
+## 2. List All the Packages in the Application
+```
+cd ~/descartes_ws/src
 ls -la
 ```
 
@@ -11,13 +24,9 @@ ls -la
  * `ur5_demo_support` :       Provides the robot definition as a URDF file.  This URDF is loaded at run time by our `plan_and_run` application.
  * `ur5_demo_descartes` :     Provides a custom Descartes Robot Model for the UR5 arm.  It uses a Inverse-Kinematics closed form solution; which is significantly faster than the numerical approach used by the **MoveitStateAdapter**.
 
-## 2. The `plan_and_run` package
+## 3. The `plan_and_run` package
 
 ```
-catkin_init_workspace
-cd ..
-catkin build (This will produce build errors, that is fine)
-source devel/setup.bash
 roscd plan_and_run
 ls -la
 ```
@@ -33,7 +42,7 @@ ls -la
   * `launch/demo_run.launch` : Starts our application main executable as a ROS node.
  * `config`: Directory that contains non-critical configuration files.
 
-## 3. Main Application Source File
+## 4. Main Application Source File
 
  In the "`plan_and_run/src/plan_and_run_node.cpp`" you'll find the following code:
 
@@ -81,7 +90,7 @@ int main(int argc,char** argv)
   In short, this program will run through each exercise by calling the corresponding function from the `application` object.  For instance, in order to initialize Descartes the program calls `application.iniDescartes()`.  Thus each exercise consists of editing the source file where that exercise is implemented, so for `application.initDescartes()` you'll be editing the `plan_and_run/src/tasks/init_descartes.src` source file.
 
 
-## 4. The DemoApplication Class
+## 5. The DemoApplication Class
 
   In the header file "`plan_and_run/include/plan_and_run/demo_application.h`" you'll find the definition for the application's main class along with several support constructs. Some of the important components to take notice of are as follows:
 
@@ -210,7 +219,7 @@ protected:
 };
 ```
 
-## 5. Application Launch File
+## 6. Application Launch File
  This file starts our application as a ROS node and loads up the necessary parameters into the ROS parameter server. Observe how this is done by opening the "`plan_and_run/launch/demo_run.launch`" file:
 
 ``` xml
