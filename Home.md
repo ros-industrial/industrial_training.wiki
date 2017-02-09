@@ -4,7 +4,7 @@
 
 ## Prerequisites
 ### Linux Fundamentals
-* [Presentation Slides - Linux Basics](https://github.com/ros-industrial/industrial_training/blob/kinetic/training/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%200.pdf)
+* [Presentation Slides - Linux Basics](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%200.pdf)
 * [Exercise 0.1](https://github.com/ros-industrial/industrial_training/wiki/Navigating-the-Ubuntu-GUI) - Intro to the Ubuntu GUI
 * [Exercise 0.2](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.2) - The Linux File System
 * [Exercise 0.3](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/0.3) - Using the Terminal
@@ -14,10 +14,10 @@
 * [Bruce Eckel: Thinking in C++](http://mindview.net/Books/TICPP/ThinkingInCPP2e.html)
 
 ## Introduction
-* [Presentation Slides - Introduction](https://github.com/ros-industrial/industrial_training/blob/kinetic/training/slides/ROS-I%20Developers%20Training%20-%20Introduction.pdf)
+* [Presentation Slides - Introduction](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Developers%20Training%20-%20Introduction.pdf)
 
 ## Session 1 - ROS Concepts and Fundamentals
-* [Presentation Slides - Session 1](https://github.com/ros-industrial/industrial_training/blob/kinetic/training/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%201.pdf)
+* [Presentation Slides - Session 1](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%201.pdf)
 * [Exercise 1.0](https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup) - ROS Setup
 * [Exercise 1.1](https://github.com/ros-industrial/industrial_training/wiki/Create-Catkin-Workspace) - Create a Catkin Workspace
 * [Exercise 1.2](https://github.com/ros-industrial/industrial_training/wiki/Installing-Existing-Packages) - Installing Existing Packages
@@ -26,14 +26,14 @@ Creating a ROS Package and Node
 * [Exercise 1.4](https://github.com/ros-industrial/industrial_training/wiki/Topics-and-Messages) - Topics and Messages
 
 ## Session 2 - Basic ROS Applications
-* [Presentation Slides - Session 2](https://github.com/ros-industrial/industrial_training/blob/kinetic/training/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%202.pdf)
+* [Presentation Slides - Session 2](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%202.pdf)
 * [Exercise 2.0](https://github.com/ros-industrial/industrial_training/wiki/Services) - Services
 * [Exercise 2.1](https://github.com/ros-industrial/industrial_training/wiki/Actions) - Actions
 * [Exercise 2.2](https://github.com/ros-industrial/industrial_training/wiki/ROS-Launch-Files) - ROS Launch Files
 * [Exercise 2.3](https://github.com/ros-industrial/industrial_training/wiki/Parameters) - Parameters
 
 ## Session 3 - Motion Control of Manipulators
-* [Presentation Slides - Session 3](https://github.com/ros-industrial/industrial_training/blob/kinetic/training/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%203.pdf)
+* [Presentation Slides - Session 3](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%203.pdf)
 * [Exercise 3.0](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) - Intro to URDF
 * [Exercise 3.1](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) - Workcell XACRO
 * [Exercise 3.2](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) - Coordinate Transforms using TF
@@ -41,7 +41,7 @@ Creating a ROS Package and Node
 * [Exercise 3.4](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-RVIZ) - Motion Planning Using RViz
 
 ## Session 4 - Descartes and Perception
-* [Presentation Slides - Session 4](https://github.com/ros-industrial/industrial_training/blob/kinetic/training/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%204.pdf)
+* [Presentation Slides - Session 4](https://github.com/ros-industrial/industrial_training/blob/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%204.pdf)
 * [Exercise 4.0](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-CPP) - Motion Planning using C++
 * [Exercise 4.1](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Path-Planning) - Descartes Path Planning
 * [Exercise 4.2](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-Perception) - Introduction to Perception
