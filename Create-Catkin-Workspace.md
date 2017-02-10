@@ -41,7 +41,11 @@ cd catkin_ws
  `source devel/setup.bash`
 
  * _This file MUST be sourced for every new terminal._
+ * To save typing, add this to your `~/.bashrc` file, so it is automatically sourced for each new terminal:
 
+    1. `gedit ~/.bashrc`
+    1. add to the end: `source ~/catkin_ws/devel/setup.bash`
+    1. save and close the editor
 
 <center>
 
