@@ -62,7 +62,11 @@ add_executable(vision_node src/vision_node.cpp)
 target_link_libraries(vision_node ${catkin_LIBRARIES})
  ```
 
- * _The line adds a new executable vision_node, which will be built with a single source code file, src/vision_node.cpp._
+ These lines can be placed anywhere in `CMakeLists.txt`, but I typically:
+
+  * Place `add_definitions` near the top (just below `project()`)
+  * Uncomment and edit existing template examples for `add_executable` and `target_link_libraries`
+  * This helps make sure these rules are defined in the correct order, and makes it easy to remember the proper syntax.
 
 2. In the package folder, create the file _src/vision_node.cpp_ (using _gedit_).
 
