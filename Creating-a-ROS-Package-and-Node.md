@@ -36,7 +36,7 @@ Your goal is to create your first ROS node:
 
  * _This command creates a directory and required files for a new ROS package._
  * _The first argument is the name of the new ROS package._
- * _Any further arguments are packages which the newly created package depends on._
+ * _Use `--catkin-deps` to specify packages which the newly created package depends on._
 
 3. There will now be a folder named _myworkcell_core_. Change into that folder and edit the _package.xml_ file. Edit the file and change the description, author, etc., as desired.
 
