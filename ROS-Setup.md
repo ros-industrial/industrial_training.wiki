@@ -26,13 +26,11 @@ We believe we have a good installation of ROS but let's test it to make sure.
 
  `source /opt/ros/kinetic/setup.bash`
 
-3. You will need to run this command on every new shell you open to have access to the ROS commands, unless you add this line to your .bashrc:
+3. In a "bare" ROS install, you will need to run this command on every new shell you open to have access to the ROS commands.  One of the setup steps in a _typical_ ROS install is to add that command to the end of your `~/.bashrc` file, which is run automatically in every new terminal window.  Check that your `.bashrc` file has already been configured to source the ROS-kinetic `setup.bash` script:
 
- `echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc`
+ `tail ~/.bashrc`
 
-4. Restart your terminal for this change to take effect. 
-
- This process allows you to install several ROS distributions (e.g. indigo and kinetic) on the same computer and switch between them.
+This process allows you to install several ROS distributions (e.g. indigo and kinetic) on the same computer and switch between them by sourcing the distribution-specific `setup.bash` file.
 
 ### 5.2. Starting roscore
 1. _roscore_ is a collection of nodes and programs that are pre-requisites of a ROS-based system. You must have a roscore running in order for ROS nodes to communicate. It is launched using the _roscore_ command.
