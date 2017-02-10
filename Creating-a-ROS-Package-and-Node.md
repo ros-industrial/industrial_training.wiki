@@ -179,8 +179,6 @@ int main(int argc, char* argv[])
   * To use a different logging level, replace INFO in _ROS_INFO_ or _ROS_INFO_STREAM_ with the appropriate level.
   * To use printf-style logging, use _ROS_INFO_.
   
- For a _full_ description of ROS logging, see [here](http://www.ros.org/wiki/roscpp/Overview/Logging).
-
 9. Change into the catkin workspace for _vision_node_.
 
  `cd ~/catkin_ws`
