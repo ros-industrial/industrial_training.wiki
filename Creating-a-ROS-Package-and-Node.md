@@ -215,7 +215,7 @@ Goal: Modify the node so that it prints your name. This will require you to run 
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Installing-Existing-Packages) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Topics-and-Messages) |
+| [[< Prev|Installing-Existing-Packages]] | [[Next >|Topics-and-Messages]] |
 |:---  | ---:|
 
 </center>
