@@ -88,19 +88,21 @@ git clone https://github.com/jmeyer1292/fake_ar_publisher.git
 3. Build the new package using `catkin build`<BR>
   _The build command can be issued from anywhere inside the catkin workspace_
 
- ```
-catkin build
-echo "source $HOME/catkin_ws/devel/setup.bash" >> $HOME/.bashrc
-source devel/setup.bash
- ```
+4. Once the build completes, notice the instruction to _"re-source setup files to use them"_.
 
-4. Once the build completes, explore the _build_ and _devel_ directories to see what files were created.
+  * In the previous exercise, we added a line to our `~/.bashrc` file to automatically re-source the catkin setup files in each new terminal.
+  * This is sufficient for most development activities, but you may sometimes need to re-execute the `source` command in your current terminal (e.g. when adding new packages):
 
-5. Run _rospack find fake_ar_publisher_ to verify the new packages are visible to ROS.
+    `source ~/catkin_ws/devel/setup.bash`
+
+5. Once the build completes, explore the _build_ and _devel_ directories to see what files were created.
+
+6. Run _rospack find fake_ar_publisher_ to verify the new packages are visible to ROS.
 
  `rospack find fake_ar_publisher`
 
-  * _It's sometimes necessary to re-source devel/setup.bash when adding or changing packages_
+  * This is a helpful command to troubleshoot problems with a ROS workspace.
+  * If ROS can't find your package, try re-building the workspace and then re-sourcing the workspace's `setup.bash` file.
 
 <center>
 
