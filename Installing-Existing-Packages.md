@@ -85,11 +85,11 @@ git clone https://github.com/jmeyer1292/fake_ar_publisher.git
  * _Use Ctrl-Shift-V to paste within the terminal, or use your mouse to right-click and select paste_
  * _Git commands are outside of the scope of this class, but there are good tutorials available [here](https://help.github.com/articles/git-and-github-learning-resources/)_
 
-3. From the workspace root directory (i.e. _catkin_ws_) build the workspace using _catkin build_
+3. Build the new package using `catkin build`<BR>
+  _The build command can be issued from anywhere inside the catkin workspace_
 
  ```
-cd ~/catkin_ws
-catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'
+catkin build
 echo "source $HOME/catkin_ws/devel/setup.bash" >> $HOME/.bashrc
 source devel/setup.bash
  ```
