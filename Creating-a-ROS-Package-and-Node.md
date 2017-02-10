@@ -32,7 +32,7 @@ Your goal is to create your first ROS node:
 
  `catkin create pkg myworkcell_core --catkin-deps roscpp`
 
- See [http://wiki.ros.org/ROS/Tutorials/CreatingPackage](http://wiki.ros.org/ROS/Tutorials/CreatingPackage) for the ROS command.
+ See the [catkin_tools](https://catkin-tools.readthedocs.io/en/latest/verbs/catkin_create.html) documentation for more details on this command.
 
  * _This command creates a directory and required files for a new ROS package._
  * _The first argument is the name of the new ROS package._
