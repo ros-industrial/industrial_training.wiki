@@ -54,7 +54,7 @@ cd catkin_ws
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/ROS-Setup) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Installing-Existing-Packages) |
+| [[< Prev|ROS-Setup]] | [[Next >|Installing-Existing-Packages]] |
 |:---  | ---:|
 
 </center>
