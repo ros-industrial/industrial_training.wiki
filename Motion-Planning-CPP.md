@@ -49,37 +49,44 @@ find_package(catkin REQUIRED COMPONENTS
 <run_depend>moveit_ros_planning_interface</run_depend>
      ```
 
- 2. Add an instance of a ```moveit::planning_interface::MoveGroup``` object to your coordinate node. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
+ 2. Make the following modification to your `myworkcell_node.cpp`
+    * Create a helper function “transformPose()” in the ScanNPlan class to flip the Z-axis of the part frame 180 degrees.
 
- ``` c++
-moveit::planning_interface::MoveGroup group_ (“manipulator”);
- ```
-
- 3. Flip the Z-axis of the part frame 180 degrees with the help of the provided “transformPose()” helper function.
-
- ``` c++
+      ``` c++
 geometry_msgs::Pose transformPose(const geometry_msgs::Pose& in) const
 {
-  tf::Transform in_world; tf::poseMsgToTF(in, in_world);
-  tf::Quaternion flip_z (tf::Vector3(1, 0, 0), M_PI);
+  tf::Transform in_world; 
+  tf::poseMsgToTF(in, in_world);
+  tf::Quaternion flip_z(tf::Vector3(1, 0, 0), M_PI);
   tf::Transform flip (flip_z);
   in_world = in_world * flip; 
   geometry_msgs::Pose msg; 
   tf::poseTFToMsg(in_world, msg);
   return msg;
- }
- ```
+}
+      ```
 
- 4. Set the pose target of your robot using the MoveGroup object’s setPoseTarget() function. Execute motion using the group’s “move()” function.
+   * Add required include
+      
+     ```
+#include <moveit/move_group_interface/move_group.h>
+     ``` 
+   * Create a `moveit::planning_interface::MoveGroup` object in the `start()` function at the end. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
 
- ``` c++
+     ``` c++
+moveit::planning_interface::MoveGroup group("manipulator");
+     ```
+
+    * Set the pose target of your robot using the MoveGroup object’s setPoseTarget() function. Execute motion using the group’s “move()” function.
+
+      ``` c++
 srv.response.pose = transformPose(srv.response.pose);
 // Plan for robot to move to part     
-group_.setPoseTarget(srv.response.pose); 
-group_.move();
- ```
+group.setPoseTarget(srv.response.pose); 
+group.move();
+      ```
 
- 4. Test the system!
+3. Test the system!
 
 <center>
 
