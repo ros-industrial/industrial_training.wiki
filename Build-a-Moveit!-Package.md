@@ -1,13 +1,17 @@
-# Motivation
-MoveIt! is a free-space motion planning framework for ROS. It’s an incredibly useful and easy to use tool for planning motions between two points in space without colliding with anything. Under the hood MoveIt is quite complicated, but unlike most ROS libraries, it has a really nice GUI Wizard to get you going.
+>In this exercise, we will create a MoveIt! package for an industrial robot. This package creates the configuration and launch files required to use a robot with the MoveIt! Motion-Control nodes. In general, the MoveIt! package does not contain any C++ code.
 
-# Reference Example
+***
+
+## 1. Motivation
+MoveIt! is a free-space motion planning framework for ROS. It’s an incredibly useful and easy-to-use tool for planning motions between two points in space without colliding with anything. Under the hood MoveIt is quite complicated, but unlike most ROS libraries, it has a really nice GUI Wizard to get you going.
+
+## 2. Reference Example
 [Using MoveIt with ROS-I](http://wiki.ros.org/Industrial/Tutorials/Create_a_MoveIt_Pkg_for_an_Industrial_Robot)
 
-# Further Information
+## 3. Further Information and Resources
 [MoveIt’s Standard Wizard Guide](http://docs.ros.org/hydro/api/moveit_setup_assistant/html/doc/tutorial.html)
 
-# Scan-N-Plan Application: Problem Statement
+## 4. Scan-N-Plan Application: Problem Statement
 In this exercise, you will generate a MoveIt package for the UR5 work-cell you built in a previous step. This process will mostly involve running the MoveIt! setup assistant. At the end of the exercise you should have the following:
 
  1.	A new package called `myworkcell_moveit_config`
@@ -16,7 +20,7 @@ In this exercise, you will generate a MoveIt package for the UR5 work-cell you b
 
  3.	Fun playing with the motion planning tools.
 
-# Scan-N-Plan Application: Guidance
+## 5. Scan-N-Plan Application: Guidance
 
  1. In a sourced terminal, you can start the MoveIt! Setup Assistant like so (don't forget auto-complete with tab):
 
@@ -26,8 +30,8 @@ In this exercise, you will generate a MoveIt package for the UR5 work-cell you b
 
  3. Work your way through the tabs on the left from the top down.
 
- 4. Generate a self collision matrix
- 5. Add a fixed virtual base joint. E.g.
+ 4. Generate a self-collision matrix.
+ 5. Add a fixed virtual base joint. e.g.
 
  ```
 name = 'FixedBase' (arbitrary)
@@ -54,11 +58,11 @@ roslaunch myworkcell_moveit_config demo.launch
 
   Don't worry about learning how to use RViz to move the robot; that's what we'll cover next!
 
-# Using MoveIt with Physical Hardware
+## 6. Using MoveIt! with Physical Hardware
 
 MoveIt!'s setup assistant generates a suite of files that, upon launch:
 
- * Loads your workspace description to the parameter server
+ * Loads your workspace description to the parameter server.
  * Starts a node `move_group` that offers a suite of ROS services & actions for doing kinematics, motion planning, and more.
  * An internal simulator that publishes the last planned path on a loop for other tools (like RViz) to visualize.
 
