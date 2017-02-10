@@ -104,7 +104,7 @@ source devel/setup.bash
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Create-Catkin-Workspace) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Creating-a-ROS-Package-and-Node) |
+| [[< Prev|Create-Catkin-Workspace]] | [[Next >|Creating-a-ROS-Package-and-Node]] |
 |:---  | ---:|
 
 </center>
