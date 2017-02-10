@@ -71,15 +71,15 @@ Your goal is to have access to both of these packages' resources within your pac
 ### 5.2 Download and Build a Package from Source
 
 1. Identify the source repository for the desired package:
- 1. Go to [github](http://github.com).
+ 1. Go to [github](http://github.com/search).
  2. Search for fake_ar_publisher.
  3. Click on this repository, and look to the right for the _Clone or Download_, then copy to clipboard.
 
-2. Clone the _fake_ar_publisher_ [repository](https://github.com/geoffreychiou/fake_ar_publisher.git) into the _src_ directory.
+2. Clone the _fake_ar_publisher_ [repository](https://github.com/jmeyer1292/fake_ar_publisher.git) into the catkin workspace's _src_ directory.
 
  ```
-cd src
-git clone https://github.com/geoffreychiou/fake_ar_publisher.git
+cd ~/catkin_ws/src
+git clone https://github.com/jmeyer1292/fake_ar_publisher.git
  ```
 
  * _Use Ctrl-Shift-V to paste within the terminal, or use your mouse to right-click and select paste_
