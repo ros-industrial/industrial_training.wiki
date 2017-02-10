@@ -34,6 +34,7 @@ moveit_ros_planning_interface
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   message_generation
+  fake_ar_publisher
   std_msgs
   geometry_msgs
   tf
