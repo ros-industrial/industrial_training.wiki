@@ -5,13 +5,13 @@
 roscd collision_avoidance_pick_and_place
 ```
 
-# Look into each file in the launch directory
+## 2. Look into each file in the launch directory
 ```
 ur5_setup.launch     : Brings up the entire ROS system (MoveIt!, rviz, perception, ROS-I drivers, robot I/O peripherals)
 ur5_pick_and_place.launch   : Runs your pick and place node.
 ```
 
-## 2. Look into the config directory
+## 3. Look into the config directory
 
 ```
 ur5/
@@ -22,7 +22,7 @@ ur5/
  - collision_obstacles.txt   : Description of each obstacle blob added to the simulated sensor data (simulated sensor mode only)
 ```
 
-## 3. Look into the src directory
+## 4. Look into the src directory
 
 ```
 nodes:
