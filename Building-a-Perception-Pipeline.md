@@ -1,7 +1,8 @@
-In this exercise, we will fill in the appropriate pieces of code to build a perception pipeline. The end goal will be to broadcast a transform with the pose information of the object of interest. ||
+>In this exercise, we will fill in the appropriate pieces of code to build a perception pipeline. The end goal will be to broadcast a transform with the pose information of the object of interest. ||
 
+***
 
-# Intro
+## 1. Intro
 Most of the infrastructure for a ros node has already been completed for you; the focus of this exercise is the perception algorithms/pipleline. The CMakelists.txt and package.xml are complete and an executable has been provided. You could run the executable as is, but you would get errors. At this time we will explore the source code that has been provided - browse the provided perception_node.cpp file. The following are highlights of what is included.
 
  1. Headers:
@@ -31,7 +32,7 @@ This step is not necessary, but visualizing point cloud processing results is of
 
 So it seems that a lot has been done! Should be easy to finish up... All you need to do is fill in the middle section.
 
-# Primary Task: Filling in the blanks
+## 2. Primary Task: Filling in the blanks
 The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task page, but all steps  should be completed in order to consider Exercise 4.5 complete.
 
 <center>
