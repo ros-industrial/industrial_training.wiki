@@ -57,7 +57,7 @@ We believe we have a good installation of ROS but let's test it to make sure.
 
 <center>
 
-| [Home](https://github.com/ros-industrial/industrial_training/wiki/ROS-Industrial-(Kinetic)-Training-Exercises) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Create-Catkin-Workspace) |
+| [[Home|ROS-Industrial-(Kinetic)-Training-Exercises]] | [[Next >|Create-Catkin-Workspace]] |
 |:---  | ---:|
 
 </center>
