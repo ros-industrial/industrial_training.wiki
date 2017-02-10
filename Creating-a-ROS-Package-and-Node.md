@@ -68,6 +68,8 @@ target_link_libraries(vision_node ${catkin_LIBRARIES})
   * Uncomment and edit existing template examples for `add_executable` and `target_link_libraries`
   * This helps make sure these rules are defined in the correct order, and makes it easy to remember the proper syntax.
 
+ _Note: You're also allowed to spread most of the CMakeLists rules across multiple lines, as shown in the `target_link_libraries` template code_
+
 2. In the package folder, create the file _src/vision_node.cpp_ (using _gedit_).
 
 3. Add the ros header (include ros.h).
