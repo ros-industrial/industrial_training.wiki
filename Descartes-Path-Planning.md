@@ -1,14 +1,18 @@
-# Motivation
-MoveIt! is a framework meant primarily for performing "free-space" motion where the objective is to move a robot from point A to point B and you don't particularly care about how that gets done. These types of problems are only a subset of those robots are frequently tasked to perform. Imagine any manufacturing ''process'' like welding or painting. You very much care about where that tool is pointing the entire time the robot is at work.
+>In this exercise, we will use what was learned in the previous exercises by creating a Descartes planner to create a robot path.
+
+***
+
+## 1. Motivation
+MoveIt! is a framework meant primarily for performing "free-space" motion where the objective is to move a robot from point A to point B and you don't particularly care about how that gets done. These types of problems are only a subset of frequently performed tasks. Imagine any manufacturing ''process'' like welding or painting. You very much care about where that tool is pointing the entire time the robot is at work.
 
 This tutorial introduces you to Descartes, a ''Cartesian'' motion planner meant for moving a robot along some process path. It's only one of a number of ways to solve this kind of problem, but it's got some neat properties:
- * It's deterministic and globally optimum (to a certain search resolution)
+ * It's deterministic and globally optimum (to a certain search resolution).
  * It can search redundant degrees of freedom in your problem (say you have 7 robot joints or you have a process where the tool's Z-axis rotation doesn't matter).
 
-# Reference Example
+## 2. Reference Example
 [Descartes Tutorial](http://wiki.ros.org/descartes/Tutorials/Getting%20Started%20with%20Descartes)
 
-# Other References
+## 3. Further Information and Resources
 [Descartes Wiki](http://wiki.ros.org/descartes)
 
 APIs:
@@ -19,16 +23,16 @@ APIs:
 
 [descartes_planner::!SparsePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1SparsePlanner.html)
 
-# Scan-N-Plan Application: Problem Statement
+## 4. Scan-N-Plan Application: Problem Statement
 In this exercise, you will add a new node to your Scan-N-Plan application, based on a reference template, that:
- 1. Takes the nominal pose of the marker as input through a ROS service, and
- 2. Produces a joint trajectory that commands the robot to trace the perimeter of the marker (as if it was dispensing adhesive)
+ 1. Takes the nominal pose of the marker as input through a ROS service.
+ 2. Produces a joint trajectory that commands the robot to trace the perimeter of the marker (as if it is dispensing adhesive).
 
-# Scan-N-Plan Application: Guidance
+## 5. Scan-N-Plan Application: Guidance
 In the interest of time, we've included a file, descartes_node_unfinished.cpp, that:
  1.	Defines a new node & accompaying class for our cartesian path planning.
  2.	Defines the actual service and initializes the Descartes library.
- 3.	Provides the high level work-flow (see planPath function).
+ 3.	Provides the high level work flow (see planPath function).
 
 Left to you are the details of:
  1.	Defining a series of Cartesian poses that comprise a robot “path”.
