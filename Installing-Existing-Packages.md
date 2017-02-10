@@ -36,14 +36,7 @@ Your goal is to have access to both of these packages' resources within your pac
  * You should see an error message `**No such package/stack 'calibration_msgs**' .
  * _This package is not installed on the system, so we will install it._
 
-2. Type _apt-cache search ros-kinetic-calibration_.
-
- `apt-cache search ros-kinetic-calibration`
-
- * This is a tool for searching the titles and descriptions of all available packages for the term "ros-kinetic-calibration".
- * Among the packages listed is _ros-kinetic-calibration-msgs_. This will be the one we will install.
-
-3. Type _apt-get install ros-kinetic-calibration-msgs_.
+2. Type _apt-get install ros-kinetic-calibration-msgs_.
 
  `apt-get install ros-kinetic-calibration-msgs`
 
@@ -52,14 +45,14 @@ Your goal is to have access to both of these packages' resources within your pac
   * The system will try to automatically complete the package name, if possible.
   * Frequent use of the TAB key will help speed up entry of many typed commands.
 
-4. Type _sudo apt-get install ros-kinetic-calibration-msgs_.
+3. Type _sudo apt-get install ros-kinetic-calibration-msgs_.
 
  `sudo apt-get install ros-kinetic-calibration-msgs`
 
  * Note the use of the _sudo_ command to run a command with "root" (administrator) privileges.
  * Enter your password, and (if asked) confirm you wish to install the program.
 
-5. Type _roscd calibration_msgs_ again.
+4. Type _roscd calibration_msgs_ again.
 
  `roscd calibration_msgs`
 
