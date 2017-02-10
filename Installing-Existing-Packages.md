@@ -36,18 +36,18 @@ Your goal is to have access to both of these packages' resources within your pac
  * You should see an error message `**No such package/stack 'calibration_msgs**' .
  * _This package is not installed on the system, so we will install it._
 
-2. Type _apt-get install ros-kinetic-calibration-msgs_.
+2. Type _apt install ros-kinetic-calibration-msgs_.
 
- `apt-get install ros-kinetic-calibration-msgs`
+ `apt install ros-kinetic-calibration-msgs`
 
  * The program will say it cannot install the package, and suggests that we must run the program as root.
  * Try pressing the _TAB_ key while typing the package name.
   * The system will try to automatically complete the package name, if possible.
   * Frequent use of the TAB key will help speed up entry of many typed commands.
 
-3. Type _sudo apt-get install ros-kinetic-calibration-msgs_.
+3. Type _sudo apt install ros-kinetic-calibration-msgs_.
 
- `sudo apt-get install ros-kinetic-calibration-msgs`
+ `sudo apt install ros-kinetic-calibration-msgs`
 
  * Note the use of the _sudo_ command to run a command with "root" (administrator) privileges.
  * Enter your password, and (if asked) confirm you wish to install the program.
@@ -58,9 +58,9 @@ Your goal is to have access to both of these packages' resources within your pac
 
  * This time, you will see the working directory change to _/opt/ros/kinetic/share/calibration_msgs_.
 
-6. Type _sudo apt-get remove ros-kinetic-calibration-msgs_ to remove the package.
+6. Type _sudo apt remove ros-kinetic-calibration-msgs_ to remove the package.
 
- `sudo apt-get remove ros-kinetic-calibration-msgs`
+ `sudo apt remove ros-kinetic-calibration-msgs`
 
  * _Don't worry. We won't be needing this package for any future exercises, so it's safe to remove._
 
