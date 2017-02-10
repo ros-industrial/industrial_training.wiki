@@ -86,7 +86,27 @@ group.setPoseTarget(srv.response.pose);
 group.move();
       ```
 
-3. Test the system!
+ 3. Test the system!
+    * Terminal 1:
+
+      ```
+roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch 
+      ```
+    * Terminal 2:
+
+      ```
+rosrun fake_ar_publisher fake_ar_blisher_node 
+      ```
+    * Terminal 3:
+
+      ```
+rosrun myworkcell_core vision_node
+      ```
+    * Terminal 4:
+
+      ```
+rosrun myworkcell_core myworkcellode
+      ```
 
 <center>
 
