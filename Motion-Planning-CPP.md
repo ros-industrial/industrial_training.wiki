@@ -2,25 +2,25 @@
 
 ***
 
-# Motivation
+## 1. Motivation
 Now that we’ve got a working MoveIt! configuration for your workcell and we’ve played a bit in RViz with the planning tools, let’s perform planning and motion in code. This exercise will introduce you to the basic C++ interface for interacting with the MoveIt! node in your own program. There are lots of ways to use MoveIt!, but for simple applications this is the most straight forward.
 
-# Reference Example
+## 2. Reference Example
 [MoveIt! planning interface tutorial](http://docs.ros.org/indigo/api/moveit_tutorials/html/doc/pr2_tutorials/planning/src/doc/move_group_interface_tutorial.html#setup)
 
-# Further Information and Resources
+## 3. Further Information and Resources
 [MoveIt! Tutorials](http://docs.ros.org/indigo/api/moveit_tutorials/html/)
 
 [MoveIt! home-page](http://moveit.ros.org/)
 
-# Scan-N-Plan Application: Problem Statement
+## 4. Scan-N-Plan Application: Problem Statement
 In this exercise, your goal is to modify the myworkcell_core node to:
 
  1. Move the robot’s tool frame to the center of the part location as reported by the service call to your vision node.
 
  2. This Z direction of the part-pose frame faces upward and the Z-direction of the robot’s tool frame points outward. For the robot to point downward at the target, you’ll need to flip the Z axis of the part frame by 180 degrees.
 
-# Scan-N-Plan Application: Guidance
+## 5. Scan-N-Plan Application: Guidance
 
  1. The simple MoveIt! planning interface is part of the moveit_ros_planning_interface package, so you’ll need to add this as a dependency to your myworkcell_core package. Modify your package.xml and CMakeLists.txt file accordingly.
 
