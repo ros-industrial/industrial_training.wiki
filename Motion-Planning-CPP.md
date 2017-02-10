@@ -22,9 +22,15 @@ In this exercise, your goal is to modify the myworkcell_core node to:
 
 ## 5. Scan-N-Plan Application: Guidance
 
- 1. The simple MoveIt! planning interface is part of the moveit_ros_planning_interface package, so you’ll need to add this as a dependency to your myworkcell_core package. Modify your package.xml and CMakeLists.txt file accordingly.
-
- ``` cmake
+ 1. The simple MoveIt! planning interface is part of the moveit_ros_planning_interface package, so you’ll need to add this as a dependency to your myworkcell_core package. Modify your CMakeLists.txt and package.xml file accordingly.
+ 
+   * File: CMakeLists.txt
+     * Addition
+     ```
+moveit_ros_planning_interface
+    ```
+     * Result
+     ``` cmake
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   message_generation
@@ -33,12 +39,14 @@ find_package(catkin REQUIRED COMPONENTS
   tf
   moveit_ros_planning_interface
 )
- ```
+    ```
 
- ``` xml
+   * File: package.xml
+     * Addition
+     ``` xml
 <build_depend>moveit_ros_planning_interface</build_depend>
 <run_depend>moveit_ros_planning_interface</run_depend>
- ```
+     ```
 
  2. Add an instance of a ```moveit::planning_interface::MoveGroup``` object to your coordinate node. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
 
