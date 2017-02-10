@@ -16,18 +16,7 @@ We have a good installation of ROS, and we need to take the first step to settin
 
 ## 5. Scan-N-Plan Application: Guidance
 
-### 5.1. Create a New Git Branch
-
-1. Work will be performed on the source files and we don't want to include them in the kinetic-devel branch. Therefore we will create a new branch for our training session. Also, this will allow us to revert to a correct version if we accidentally change the files. You may name this branch whatever you want.
-
- ```
-cd ~/
-git clone https://github.com/ros-industrial/industrial_training.git
-cd industrial_training
-git checkout -b kinetic-devel
- ```
-
-### 5.2. Create a Catkin Workspace
+### 5.1. Create a Catkin Workspace
 
 1. Create the root workspace directory (we'll use `catkin_ws`)
 
