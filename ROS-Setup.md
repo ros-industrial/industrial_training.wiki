@@ -51,7 +51,7 @@ This process allows you to install several ROS distributions (e.g. indigo and ki
  
  The logging node is named _/rosout_
 
-3. Press _Ctrl+C_ in the terminal to stop roscore
+3. Press _Ctrl+C_ in the first terminal window to stop roscore.  Ctrl-C is the typical method used to stop most ROS commands.
 
 <center>
 
