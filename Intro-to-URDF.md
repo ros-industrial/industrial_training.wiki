@@ -28,11 +28,11 @@ We have the software skeleton of our Scan-N-Plan application, so let’s take th
 Your goal is to describe a workcell that features:
  1.	An origin frame called `world`
  2.	A separate frame with “table” geometry (a flat rectangular prism)
- 3.	A frame (geometry optional) called `camera_frame` that is oriented such that it's Z axis is aligned with the X axis of `world`
+ 3.	A frame (geometry optional) called `camera_frame` that is oriented such that its Z axis is aligned with the X axis of `world`
 
 ## 5 Scan-N-Plan Application: Guidance
 
- 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDF’s typically go into their own subfolder ''urdf/''. See the <https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support> example of an ABB 2400 support package. Add a `urdf` sub-folder to your application support package.
+ 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDFs typically go into their own subfolder ''urdf/''. See the <https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support> example of an ABB 2400 support package. Add a `urdf` sub-folder to your application support package.
  3.	Create a new `workcell.urdf` file inside the `urdf/` folder and insert the following XML skeleton:
 
   ```
