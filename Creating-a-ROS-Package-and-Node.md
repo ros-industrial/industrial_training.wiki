@@ -160,7 +160,7 @@ int main(int argc, char* argv[])
 }
  ```
 
- _ROS_INFO_ is one of the many [logging methods](http://www.wiki.ros.org/roscpp/Overview/Logging).
+ _ROS_INFO_ is one of the many [logging methods](http://wiki.ros.org/roscpp/Overview/Logging).
 
   * It will print the message to the terminal output, and send it to the _/rosout_ topic for other nodes to monitor.
   * There are 5 levels of logging: _DEBUG, INFO, WARNING, ERROR, & FATAL._
