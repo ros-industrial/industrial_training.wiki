@@ -178,7 +178,7 @@ int main(int argc, char** argv)
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Creating-a-ROS-Package-and-Nodes) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Services) |
+| [[< Prev|Creating-a-ROS-Package-and-Nodes]] | [[Next >|Services]] |
 |:---  | ---:|
 
 </center>
