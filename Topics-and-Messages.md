@@ -32,38 +32,43 @@ Your goal is to create your first ROS subscriber:
   rospack find fake_ar_publisher
  ```
 
- 2. Edit your package's `CMakeLists.txt` file (`~/catkin_ws/src/myworkcell_core/CMakeLists.txt`) to tell cmake to find the fake_ar_publisher package:
+ 2. Edit your package's `CMakeLists.txt` file (`~/catkin_ws/src/myworkcell_core/CMakeLists.txt`).  Make the following changes in the matching sections of the existing template file, by uncommenting and/or editing existing rules.
 
- ``` cmake
-  ## Find catkin macros and libraries
-  ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
-  ## is used, also find other catkin packages
-  find_package(catkin REQUIRED COMPONENTS 
-    roscpp 
-    fake_ar_publisher
-  )
- ```
+   1. Tell cmake to find the fake_ar_publisher package:
 
- 3. Add The catkin runtime dependency for publisher in `CMakeLists.txt`. 
-
- ``` cmake
-  ## The catkin_package macro generates cmake config files for your package
-  ## Declare things to be passed to dependent projects
-  ## LIBRARIES: libraries you create in this project that dependent projects also need
-  ## CATKIN_DEPENDS: catkin_packages dependent projects also need
-  ## DEPENDS: system dependencies of this project that dependent projects also need
-  catkin_package(
-     INCLUDE_DIRS include
-   #  LIBRARIES lesson_simple_topic
-     CATKIN_DEPENDS 
+     ``` cmake
+     ## Find catkin macros and libraries
+     ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
+     ## is used, also find other catkin packages
+     find_package(catkin REQUIRED COMPONENTS 
        roscpp 
        fake_ar_publisher
-  #  DEPENDS system_lib
-  )
+     )
+     ```
 
+   2. Add The catkin runtime dependency for publisher.
 
-add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
- ```
+     ``` cmake
+     ## The catkin_package macro generates cmake config files for your package
+     ## Declare things to be passed to dependent projects
+     ## LIBRARIES: libraries you create in this project that dependent projects also need
+     ## CATKIN_DEPENDS: catkin_packages dependent projects also need
+     ## DEPENDS: system dependencies of this project that dependent projects also need
+     catkin_package(
+      #  INCLUDE_DIRS include
+      #  LIBRARIES lesson_simple_topic
+        CATKIN_DEPENDS 
+          roscpp 
+          fake_ar_publisher
+     #  DEPENDS system_lib
+     )
+     ```
+
+   3. Uncomment/edit the `add_dependencies` line __below__ your `add_executable` rule:
+     ``` cmake
+     add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+     ```
+
 
  3. add dependencies into your package's `package.xml`:
 
