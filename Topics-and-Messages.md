@@ -167,6 +167,8 @@ public:
 
  7. Start the publisher node again. The subscriber will continue to print messages as the new program runs.
 
+   * This is a key capability of ROS, to be able to restart individual nodes without affecting the overall system.
+
  8. In a new terminal, type `rqt_graph`. You should see a window similar to the one below:
 
  9. The rectangles in the the window show the topics currently available on the system.
