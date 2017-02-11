@@ -178,18 +178,13 @@ int main(int argc, char* argv[])
   * There are 5 levels of logging: _DEBUG, INFO, WARNING, ERROR, & FATAL._
   * To use a different logging level, replace INFO in _ROS_INFO_ or _ROS_INFO_STREAM_ with the appropriate level.
   * To use printf-style logging, use _ROS_INFO_.
-  
-9. Change into the catkin workspace for _vision_node_.
 
- `cd ~/catkin_ws`
+10. Build your program (node), by running `catkin build` in a terminal window
 
-10. Build your program/node
-
+ * _Remember that you must run `catkin build` from within your `catkin_ws` (or any subdirectory)_
  * This will build all of the programs, libraries, etc. in _myworkcell_core_
  * In this case, it's just a single ROS node _vision_node_
-```
-catkin build  --cmake-args -G 'CodeBlocks - Unix Makefiles'`
-```
+
 ### 5.3. Run a Node
 
 1. Open a terminal and start the ROS master.
