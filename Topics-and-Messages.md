@@ -24,7 +24,7 @@ Your goal is to create your first ROS subscriber:
  3.     Last you can write the c++ code which serves as the subscriber.
 
 ## 5. Scan-N-Plan Application: Guidance
-### 5.1. Access the Publisher Package and Identify Message Type
+### 5.1. Add the fake_ar_publisher Package as a Dependency
 
  1. Locate the `fake_ar_publisher` package you downloaded earlier.
 
