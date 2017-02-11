@@ -191,7 +191,7 @@ int main(int argc, char* argv[])
 
  `roscore`
 
- _The ROS Master must be running before any ROS nodes can function.
+ _The ROS Master must be running before any ROS nodes can function._
 
 2. Open a second terminal and source your setup. This will export the results of the build into your terminal session.
 
