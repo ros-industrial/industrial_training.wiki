@@ -120,9 +120,6 @@ Your goal is to create your first ROS subscriber:
  2. Include the message type as a header
 
  ``` c++
-#include <ros/ros.h>
-#include <std_msgs/String.h>
-#include <tf/transform_listener.h>
 #include <fake_ar_publisher/ARMarker.h>
  ```
 
@@ -149,18 +146,15 @@ public:
 };
  ```
 
- 3. Add the code that will connect the callback to the topic (within main)
+ 3. Add the code that will connect the callback to the topic (within `main()`)
 
  ``` c++
  int main(int argc, char** argv)
  {
-     ros::init(argc, argv, "vision_node");
-
-     ros::NodeHandle nh;
+     ...
      Localizer localizer (nh);
 
      ROS_INFO("Vision node starting");
-     ros::spin();
  }
  ```
  
