@@ -215,7 +215,7 @@ int main(int argc, char* argv[])
 
 5. Enter _rosnode kill /vision_node_. This will stop the node.
 
- _Ctrl+C is also commonly used to stop a running node in the current terminal window._
+ _Note: It is more common to use Ctrl+C to stop a running node in the current terminal window._
 
 ### 5.4. Challenge
 
