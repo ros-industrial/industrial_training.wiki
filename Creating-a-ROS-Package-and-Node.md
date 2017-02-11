@@ -193,9 +193,13 @@ int main(int argc, char* argv[])
 
  _The ROS Master must be running before any ROS nodes can function._
 
-2. Open a second terminal and source your setup. This will export the results of the build into your terminal session.
+2. Open a second terminal to run your node.
 
- `source devel/setup.bash`
+ * In a previous exercise, we added a line to our `.bashrc` to automatically source `devel/setup.bash` in new terminal windows
+ * This will automatically export the results of the build into your new terminal session.
+ * If you're reusing an existing terminal, you'll need to manually source the setup files (since we added a new node):
+
+   `source ~/catkin_ws/devel/setup.bash`
 
 3. Run your node.
 
