@@ -152,16 +152,16 @@ public:
  3. Add the code that will connect the callback to the topic (within main)
 
  ``` c++
-int main(int argc, char** argv)
-{
-    ros::init(argc, argv, "vision_node");
+ int main(int argc, char** argv)
+ {
+     ros::init(argc, argv, "vision_node");
 
-    ros::NodeHandle nh;
-    Localizer localizer (nh);
+     ros::NodeHandle nh;
+     Localizer localizer (nh);
 
-    ROS_INFO("Vision node starting");
-    ros::spin();
-}
+     ROS_INFO("Vision node starting");
+     ros::spin();
+ }
  ```
  
  4. Run `catkin build`, then `rosrun myworkcell_core vision_node`.
