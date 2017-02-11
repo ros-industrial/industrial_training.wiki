@@ -152,6 +152,7 @@ public:
  int main(int argc, char** argv)
  {
      ...
+     // The Localizer class provides this node's ROS interfaces
      Localizer localizer (nh);
 
      ROS_INFO("Vision node starting");
