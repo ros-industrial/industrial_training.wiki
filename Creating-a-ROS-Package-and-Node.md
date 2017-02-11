@@ -219,7 +219,7 @@ int main(int argc, char* argv[])
 
 ### 5.4. Challenge
 
-Goal: Modify the node so that it prints your name. This will require you to run through the build process again and source your environment.
+Goal: Modify the node so that it prints your name. This will require you to run through the build process again.
 
 
 <center>
