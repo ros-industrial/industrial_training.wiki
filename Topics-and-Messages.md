@@ -153,7 +153,7 @@ public:
  {
      ...
      // The Localizer class provides this node's ROS interfaces
-     Localizer localizer (nh);
+     Localizer localizer(nh);
 
      ROS_INFO("Vision node starting");
  }
