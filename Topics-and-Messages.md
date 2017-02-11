@@ -26,13 +26,13 @@ Your goal is to create your first ROS subscriber:
 ## 5. Scan-N-Plan Application: Guidance
 ### 5.1. Access the Publisher Package and Identify Message Type
 
- 1. Locate the `fake_ar_publisher` package in resources
+ 1. Locate the `fake_ar_publisher` package you downloaded earlier.
 
  ```
   rospack find fake_ar_publisher
  ```
 
- 2. Edit your package's `CMakeLists.txt` file (should live in catkin_ws/src/myworkcell_core/CMakeLists.txt or similar) to find the publisher package using find_package:
+ 2. Edit your package's `CMakeLists.txt` file (`~/catkin_ws/src/myworkcell_core/CMakeLists.txt`) to tell cmake to find the fake_ar_publisher package:
 
  ``` cmake
   ## Find catkin macros and libraries
