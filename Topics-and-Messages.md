@@ -83,13 +83,12 @@ Your goal is to create your first ROS subscriber:
   cd ~/catkin_ws
  ```
 
- 5. Build your package.
+ 5. Build your package and source the setup file to activate the changes in the current terminal.
 
  ```
-  catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'
+  catkin build
+  source ~/catkin_ws/devel/setup.bash
  ```
-
- 6. Run `source ./devel/setup.sh`
 
  7. In a terminal, enter `rosmsg list`.  You will notice that, included in the list, is `fake_ar_publisher/ARMarker`.  If you want to see only the messages in a package, type `rosmsg package <package_name>`
 
