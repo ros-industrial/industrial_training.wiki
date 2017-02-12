@@ -77,7 +77,11 @@ Your goal is to create a more intricate system of nodes:
      catkin_package(
      #  INCLUDE_DIRS include
      #  LIBRARIES myworkcell_node
-        CATKIN_DEPENDS roscpp fake_ar_publisher message_runtime geometry_msgs
+       CATKIN_DEPENDS
+        roscpp
+        fake_ar_publisher
+        message_runtime
+        geometry_msgs
      #  DEPENDS system_lib
      )
      ```
