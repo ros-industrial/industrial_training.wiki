@@ -56,68 +56,64 @@ Your goal is to create a more intricate system of nodes:
   geometry_msgs/Pose pose
  ```
 
-  5. Edit the package's `CMakeLists.txt` to find the message_generation package:
+  5. Edit the package's `CMakeLists.txt` and `package.xml` to add dependencies on key packages:
 
- ``` cmake
-find_package(catkin REQUIRED COMPONENTS
-  roscpp
-  fake_ar_publisher
-  geometry_msgs
-  message_generation
-)
- ```
+    * `message_generation` is required to build C++ code from the .srv file created in the previous step
+    * `message_runtime` provides runtime dependencies for new messages
+    * `geometry_msgs` provides the `Pose` message type used in our service definition
 
-  6. Edit the `CMakeLists.txt` to generate services in the srv folder:
+    1. Edit the package's `CMakeLists.txt` file to add the new **build-time** dependencies to the existing `find_package` rule:
+     ``` cmake
+     find_package(catkin REQUIRED COMPONENTS
+        roscpp
+        fake_ar_publisher
+        geometry_msgs
+        message_generation
+     )
+     ```
 
- ``` cmake
-## Generate services in the 'srv' folder
-add_service_files(
-  FILES
-  LocalizePart.srv
-)
- ```
+    2. Also in `CMakeLists.txt`, add the new **run-time** dependencies to the existing `catkin_package` rule:
+     ``` cmake
+     catkin_package(
+     #  INCLUDE_DIRS include
+     #  LIBRARIES myworkcell_node
+        CATKIN_DEPENDS roscpp fake_ar_publisher message_runtime geometry_msgs
+     #  DEPENDS system_lib
+     )
+     ```
 
-  7. Edit the `CMakeLists.txt` to enable generation of messages and services:
+    3. Edit the `package.xml` file to add the appropriate build/run dependencies:
+     ``` xml
+     <build_depend>message_generation</build_depend>
+     <run_depend>message_runtime</run_depend>
+     <build_depend>geometry_msgs</build_depend>
+     <run_depend>geometry_msgs</run_depend>
+     ```
 
- ``` cmake
-## Generate added messages and services with any dependencies listed here
-generate_messages(
-  DEPENDENCIES
-  geometry_msgs
-  std_msgs  # Or other packages containing msgs
-)
- ```
+  6. Edit the package's `CMakeLists.txt` to add rules to generate the new service files:
 
-  8. Edit the `CMakeLists.txt` to add a catkin dependency on message_runtime:
+    1. Uncomment/edit the following `CMakeLists.txt` rule to reference the `LocalizePart` service we defined earlier:
 
- ``` cmake
-catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES myworkcell_node
-  CATKIN_DEPENDS roscpp fake_ar_publisher message_runtime
-#  DEPENDS system_lib
-)
- ```
+     ``` cmake
+     ## Generate services in the 'srv' folder
+     add_service_files(
+        FILES
+        LocalizePart.srv
+     )
+     ```
 
-  9. Edit the `package.xml` file to add a build dependency on message_generation:
+    2. Uncomment/edit the following `CMakeLists.txt` rule to enable generation of messages and services:
+     ``` cmake
+     ## Generate added messages and services with any dependencies listed here
+     generate_messages(
+        DEPENDENCIES
+        geometry_msgs
+     )
+     ```
 
- ``` xml
-<build_depend>message_generation</build_depend>
-<build_depend>geometry_msgs</build_depend>
- ```
+  7. NOW! you have a service defined in you package and you can attempt to _Build_ the code to generate the service:
 
-  10. Edit the `package.xml` file to add a run dependency on message_generation:
-
- ``` xml
-<run_depend>message_runtime</run_depend>
-<run_depend>geometry_msgs</run_depend>
- ```
-
-  11. NOW! you have a service defined in you package and you can attempt to '''Build''' the code to generate the service:
-
-   1. `cd` into your catkin workspace
-
-   2. Run `catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'` (or use Qt!)
+   `catkin build`  (or use Qt!)
 
 ### 5.2. Service Server
 
