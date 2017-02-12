@@ -29,8 +29,8 @@ In this exercise, you will add a new node to your Scan-N-Plan application, based
  2. Produces a joint trajectory that commands the robot to trace the perimeter of the marker (as if it is dispensing adhesive).
 
 ## 5. Scan-N-Plan Application: Guidance
-In the interest of time, we've included a file, descartes_node_unfinished.cpp, that:
- 1.	Defines a new node & accompaying class for our cartesian path planning.
+In the interest of time, we've included a file, `descartes_node.cpp`, that:
+ 1.	Defines a new node & accompanying class for our Cartesian path planning.
  2.	Defines the actual service and initializes the Descartes library.
  3.	Provides the high level work flow (see planPath function).
 
@@ -39,14 +39,32 @@ Left to you are the details of:
  2.	Translating those paths into something Descartes can understand.
 
 To proceed:
- 1.	Copy and rename the descartes_node_unfinished.cpp into your core package's src/ folder.
- 2.	Add a new executable targeting this new file.
- 3.	Add dependencies in the Cmake & package files on:
- 1.	ur5_demo_descartes
- 2.	descartes_trajectory
- 3.	descartes_planner
- 4.	descartes_utilities
- 4.	Search for the TODO commands in the Descartes node file and expand on those areas.
+ 1.	Create a file called descartes_node.cpp in your core package's src/ folder.
+ 2.     Paste the following code into the file.
+ 3.	Add a new executable targeting this new file.
+ 4.	Add dependencies in the CMakeLists.txt & package.xml files:
+    * CMakeLists.txt:  
+     
+       ```cmake
+       ur5_demo_descartes
+       descartes_trajectory
+       descartes_planner
+       descartes_utilities
+       ```
+    * package.xml:
+       
+       ```xml
+       <build_depend>ur5_demo_descartes</build_depend>
+       <build_depend>descartes_trajectory</build_depend>
+       <build_depend>descartes_planner</build_depend>
+       <build_depend>descartes_utilities</build_depend>
+       <run_depend>ur5_demo_descartes</run_depend>
+       <run_depend>descartes_trajectory</run_depend>
+       <run_depend>descartes_planner</run_depend>
+       <run_depend>descartes_utilities</run_depend>
+       ```
+
+ 5.	Search for the TODO commands in the Descartes node file and expand on those areas.
 
 Hints:
  *	The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
