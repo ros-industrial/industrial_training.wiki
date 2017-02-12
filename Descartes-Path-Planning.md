@@ -79,7 +79,7 @@ To proceed:
        <run_depend>descartes_planner</run_depend>
        <run_depend>descartes_utilities</run_depend>
        ```
- 5. Add a new executable for descartes_node.cpp in the core CMakeLists.txt.
+ 5. Add a new executable for descartes_node.cpp in the core package's CMakeLists.txt.
      
      ```cmake
      add_executable(descartes_node src/descartes_node.cpp)
@@ -87,7 +87,25 @@ To proceed:
      target_link_libraries(descartes_node ${catkin_LIBRARIES})
      ```
 
- 6. Search for the TODO commands in the Descartes node file and expand on those areas.
+ 6. Next copy over the `PlanCartesianPath.srv` into the core package's srv/ directory.
+     
+     ```bash
+     cp /home/ros-industrial/industrial_training/exercises/4.1/srv/PlanCartesianPath.srv .
+     ```
+
+ 7. Add the service below to the `add_service_file()` in the core package's CMakeLists.txt file.
+
+     ```cmake
+     PlanCartesianPath.srv
+     ```
+     
+ 8. Add the dependency below to both the `find_package()` and `generate_messages()` in the core package's CMakeLists.txt file.
+
+     ```cmake
+     trajectory_msgs
+     ``` 
+
+ 9. Search for the TODO commands in the Descartes node file and expand on those areas.
 
 Hints:
  *	The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
