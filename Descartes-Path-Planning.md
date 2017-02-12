@@ -45,6 +45,12 @@ To proceed:
      git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
      ```
 
+
+ 2. Copy over the `ur5_demo_descartes` package into your workspace src/ directory.
+     ```bash
+     cp /home/ros-industrial/industrial_training/exercises/4.1/src/ur5_demo_descartes .
+     ```
+
  2. Create a file called descartes_node.cpp in your core package's src/ folder.
  3. Paste the following code into the file.
 
