@@ -11,11 +11,9 @@ The first type of ROS communication that we explored was a one-way interaction c
 
 ## 3. Further Information and Resources
 
-http://wiki.ros.org/ROS/Tutorials/CreatingMsgAndSrv
-
-http://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams
-
-http://wiki.ros.org/ROS/Tutorials/ExaminingServiceClient
+ * [Creating Messages & Services](http://wiki.ros.org/ROS/Tutorials/CreatingMsgAndSrv)
+ * [Understanding Services & Params](http://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams)
+ * [Examining Service Client](http://wiki.ros.org/ROS/Tutorials/ExaminingServiceClient)
 
 ## 4. Scan-N-Plan Application: Problem Statement
 We now have a base ROS node which is subscribing to some information and we want to build on this node. In addition we want this node to serve as a sub-function to another "main" node. The original vision node will now be responsible for subscribing to the AR information and responding to requests from the main workcell node. 
@@ -295,7 +293,7 @@ rossrv show myworkcell_core/LocalizePart
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Services) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Actions) |
+| [[< Prev|Topics-and-Messages]] | [[Next >|Actions]] |
 |:---  | ---:|
 
 </center>
