@@ -172,83 +172,81 @@ Your goal is to create a more intricate system of nodes:
 
 ### 5.3. Service Client
 
-  1. '''Create''' ''myworkcell_node.cpp''.
+  1. Create a new node, named `myworkcell_node.cpp`.  This will eventually be our main "application node", that controls the sequence of actions in our Scan & Plan task.  The first action we'll implement is to request the position of the AR target from the Vision Node's `LocalizePart` service we created above.
 
-  1. Be sure to include the standard ros header as well as the service header:
+  1. Be sure to include the standard ros header as well as the header for the `LocalizePart` service:
 
- ``` c++
-#include <ros/ros.h>
-#include <myworkcell_core/LocalizePart.h>
- ```
+  ``` c++
+  #include <ros/ros.h>
+  #include <myworkcell_core/LocalizePart.h>
+  ```
 
-  1. Create your main function (standard cpp main) and make sure to initialize your ROS node and create the node handle.
+  1. Create a standard C++ main function, with typical ROS node initialization:
 
- ``` c++
+  ``` c++
   ros::init(argc, argv, "myworkcell_node");
   ros::NodeHandle nh;
 
-  // Hello World
-  ROS_INFO("Hello, World! ScanNPlan node has been initialized");
+  ROS_INFO("ScanNPlan node has been initialized");
 
-  //make sure at the end of main to spin
   ros::spin();
- ```
+  ```
 
-  1. We will be using a cpp class. The class will be called ScanNPlan. Create a skeleton of this class with a ScanNPlan constructor which takes in a ros nodehandle. Also be sure to have a private area for some internal/private variables.
+  1. As in the `vision_node`, We will be using a cpp class "ScanNPlan" to contain most functionality of this node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
 
- ``` c++
-class ScanNPlan
-{
-public:
-  ScanNPlan(ros::NodeHandle& nh)
+  ``` c++
+  class ScanNPlan
   {
-
-  }
-
-private:
-  // Planning components
-
-};
- ```
-
-  1. Within your new ScanNPlan class, create a void function (named `start`) with no arguments. This function will call the service from the client and it will print the response. The client should be created as a ROS ServiceClient which is a private member of the class. Additionally your constructor should initialize the client to subscribe to the service as the client. 
-
- ``` c++
-class ScanNPlan
-{
-public:
-  ScanNPlan(ros::NodeHandle& nh)
-  {
-    vision_client_ = nh.serviceClient<myworkcell_core::LocalizePart>("localize_part");
-  }
-
-  void start()
-  {
-    ROS_INFO("Attempting to localize part");
-    // Localize the part
-    myworkcell_core::LocalizePart srv;
-    if (!vision_client_.call(srv))
+  public:
+    ScanNPlan(ros::NodeHandle& nh)
     {
-      ROS_ERROR("Could not localize part");
-      return;
+
     }
-    ROS_INFO_STREAM("part localized: " << srv.response);
-  }
 
-private:
-  // Planning components
-  ros::ServiceClient vision_client_;
-};
- ```
+  private:
+    // Planning components
 
-  1. Now back in your main function, instantiate the ScanNPlan class as `app` and call the start function.
+  };
+  ```
+
+  1. Within your new ScanNPlan class, define a ROS ServiceClient as a private member variable of the class.  Initialize the ServiceClient in the ScanNPlan constructor, using the same service name as defined earlier ("localize_part"). Create a void function within the ScanNPlan class named `start`, with no arguments. This will contain most of our application workflow.  For now, this function will call the `LocalizePart` service and print the response. 
+
+  ``` c++
+  class ScanNPlan
+  {
+  public:
+    ScanNPlan(ros::NodeHandle& nh)
+    {
+      vision_client_ = nh.serviceClient<myworkcell_core::LocalizePart>("localize_part");
+    }
+
+    void start()
+    {
+      ROS_INFO("Attempting to localize part");
+      // Localize the part
+      myworkcell_core::LocalizePart srv;
+      if (!vision_client_.call(srv))
+      {
+        ROS_ERROR("Could not localize part");
+        return;
+      }
+      ROS_INFO_STREAM("part localized: " << srv.response);
+    }
+
+  private:
+    // Planning components
+    ros::ServiceClient vision_client_;
+  };
+  ```
+
+  1. Now back in `myworkcell_node`'s `main` function, instantiate an object of the `ScanNPlan` class and call the object's `start` function.
  
- ``` c++
-  ScanNPlan app (nh);
+  ``` c++
+  ScanNPlan app(nh);
 
-  ros::Duration(.5).sleep();
+  ros::Duration(.5).sleep();  // wait for the class to initialize
   app.start();
- ```
+  ```
 
 ### 5.4. Build Service Client and Server Nodes
   1. Edit the `CMakeLists.txt` to add CMake target dependencies to ensure services are generated before the executables.
