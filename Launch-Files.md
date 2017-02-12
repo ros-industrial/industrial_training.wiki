@@ -1,0 +1,72 @@
+>In this exercise, we will explore starting groups of nodes at once with launch files.
+
+## 1. Motivation
+The ROS architecture encourages engineers to use ''nodes'' as a fundamental unit of organization in their systems, and applications can quickly grow to require many nodes to operate. Opening a new terminal and running each node individually quickly becomes unfeasible. It'd be nice to have a tool to bring up groups of nodes at once. ROS ''launch'' files are one such tool. It even handles bringing ```roscore``` up and down for you.
+
+## 2. Reference Example
+
+[Roslaunch Examples](http://wiki.ros.org/roslaunch/XML#Example_.launch_XML_Config_Files)
+
+## 3. Further Information and Resources
+
+[Roslaunch XML Specification](http://wiki.ros.org/roslaunch/XML)
+
+[Debugging and Launch Files](http://wiki.ros.org/roslaunch/Tutorials/Roslaunch%20Nodes%20in%20Valgrind%20or%20GDB)
+
+## 4. Scan-N-Plan Application: Problem Statement
+In this exercise, you will:
+ 1. Create a new package, `myworkcell_support`.
+ 2. Create a directory in this package called `launch`.
+ 3. Create a file inside this directory called `workcell.launch` that:
+   i. Launches `fake_ar_publisher`
+   ii. Launches `vision_node`
+
+You may also choose to launch `myworkcell_core` node with the others or keep it separate.
+
+## 5. Scan-N-Plan Application: Guidance
+
+ 1. In your workspace, create the new package `myworkcell_support` with a dependency on `myworkcell_core`:
+
+ ```
+  catkin create pkg myworkcell_support --catkin-deps myworkcell_core
+ ```
+
+ 2. Create a directory for launch files (inside the new `myworkcell_support` package):
+
+ ```
+  mkdir launch
+ ```
+
+ 3. Create a new file, `workcell.launch` (inside the `launch` directory) with the following XML skeleton:
+
+ ``` xml
+<launch>
+
+</launch>
+ ```
+
+ 4. Insert lines to bring up the nodes outlined in the problem statement. See the reference documentation for more information:
+
+ ``` xml
+  <node name="vision_node" pkg="myworkcell_core" type="vision_node" />
+
+  <node name="fake_ar_publisher" pkg="fake_ar_publisher" type="fake_ar_publisher_node" />
+ ```
+ 
+ 5. Test the launch file:
+
+ ```
+ roslaunch myworkcell_support workcell.launch
+ ```
+
+ 6. Launch files will suppress console output below the ```ERROR``` severity level by default. To undo this, add an extra tag to your launch files:
+
+ ``` xml
+ <node ... output="screen"/>
+ ```
+<center>
+
+| [[< Prev|Actions]] | [[Next >|Parameters]] |
+|:---  | ---:|
+
+</center>
