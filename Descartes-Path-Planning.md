@@ -39,7 +39,7 @@ Left to you are the details of:
  2. Translating those paths into something Descartes can understand.
 
 To proceed:
- 1. Clone Descartes Repository
+ 1. Clone Descartes repository into your workspace src/ directory.
      
      ```bash
      git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
