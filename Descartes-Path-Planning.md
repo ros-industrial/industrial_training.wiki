@@ -234,8 +234,7 @@ To proceed:
      }
      ```
 
- 3.	Add a new executable targeting this new file.
- 4.	Add dependencies in the CMakeLists.txt & package.xml files:
+ 3.	Add dependencies in the CMakeLists.txt & package.xml files:
     * CMakeLists.txt:  
      
        ```cmake
@@ -256,8 +255,15 @@ To proceed:
        <run_depend>descartes_planner</run_depend>
        <run_depend>descartes_utilities</run_depend>
        ```
+ 4. Add a new executable for descartes_node.cpp in the core CMakeLists.txt.
+     
+     ```cmake
+     add_executable(descartes_node src/descartes_node.cpp)
+     add_dependencies(descartes_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+     target_link_libraries(descartes_node ${catkin_LIBRARIES})
+     ```
 
- 5.	Search for the TODO commands in the Descartes node file and expand on those areas.
+ 5. Search for the TODO commands in the Descartes node file and expand on those areas.
 
 Hints:
  *	The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
