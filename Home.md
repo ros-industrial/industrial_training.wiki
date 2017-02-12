@@ -28,7 +28,7 @@
 * [Presentation Slides - Session 2](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%202.pdf)
 * [[Exercise 2.0|Services]] - Services
 * [[Exercise 2.1|Actions]] - Actions
-* [[Exercise 2.2|ROS-Launch-Files]] - ROS Launch Files
+* [[Exercise 2.2|Launch-Files]] - ROS Launch Files
 * [[Exercise 2.3|Parameters]] - Parameters
 
 ## Session 3 - Motion Control of Manipulators
