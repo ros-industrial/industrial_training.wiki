@@ -26,87 +26,90 @@ In this exercise, your goal is to modify the myworkcell_core node to:
  
    * File: CMakeLists.txt
      * Addition
-     ```
-moveit_ros_planning_interface
-    ```
+
+        ```cmake
+        moveit_ros_planning_interface
+        ```
      * Result
-     ``` cmake
-find_package(catkin REQUIRED COMPONENTS
-  roscpp
-  message_generation
-  fake_ar_publisher
-  std_msgs
-  geometry_msgs
-  tf
-  moveit_ros_planning_interface
-)
-    ```
+
+        ```cmake
+        find_package(catkin REQUIRED COMPONENTS
+          roscpp
+          message_generation
+          fake_ar_publisher
+          std_msgs
+          geometry_msgs
+          tf
+          moveit_ros_planning_interface
+        )
+        ```
 
    * File: package.xml
      * Addition
-     ``` xml
-<build_depend>moveit_ros_planning_interface</build_depend>
-<run_depend>moveit_ros_planning_interface</run_depend>
-     ```
+
+        ``` xml
+        <build_depend>moveit_ros_planning_interface</build_depend>
+        <run_depend>moveit_ros_planning_interface</run_depend>
+        ```
 
  2. Make the following modification to your `myworkcell_node.cpp`
     * Create a helper function “transformPose()” in the ScanNPlan class to flip the Z-axis of the part frame 180 degrees.
 
-      ``` c++
-geometry_msgs::Pose transformPose(const geometry_msgs::Pose& in) const
-{
-  tf::Transform in_world; 
-  tf::poseMsgToTF(in, in_world);
-  tf::Quaternion flip_z(tf::Vector3(1, 0, 0), M_PI);
-  tf::Transform flip (flip_z);
-  in_world = in_world * flip; 
-  geometry_msgs::Pose msg; 
-  tf::poseTFToMsg(in_world, msg);
-  return msg;
-}
-      ```
+        ```c++
+        geometry_msgs::Pose transformPose(const geometry_msgs::Pose& in) const
+        {
+          tf::Transform in_world; 
+          tf::poseMsgToTF(in, in_world);
+          tf::Quaternion flip_z(tf::Vector3(1, 0, 0), M_PI);
+          tf::Transform flip (flip_z);
+          in_world = in_world * flip; 
+          geometry_msgs::Pose msg; 
+          tf::poseTFToMsg(in_world, msg);
+          return msg;
+        }
+        ```
 
    * Add required include
       
-     ```
-#include <moveit/move_group_interface/move_group.h>
-     ``` 
+      ```c++
+      #include <moveit/move_group_interface/move_group.h>
+      ``` 
    * Create a `moveit::planning_interface::MoveGroup` object in the `start()` function at the end. It has a single constructor that takes the name of the move-group you defined during the wizard portion of the tutorial (“manipulator”).
 
-     ``` c++
-moveit::planning_interface::MoveGroup group("manipulator");
-     ```
+      ```c++
+      moveit::planning_interface::MoveGroup group("manipulator");
+      ```
 
     * Set the pose target of your robot using the MoveGroup object’s setPoseTarget() function. Execute motion using the group’s “move()” function.
 
-      ``` c++
-srv.response.pose = transformPose(srv.response.pose);
-// Plan for robot to move to part     
-group.setPoseTarget(srv.response.pose); 
-group.move();
-      ```
+       ```c++
+       srv.response.pose = transformPose(srv.response.pose);
+       // Plan for robot to move to part     
+       group.setPoseTarget(srv.response.pose); 
+       group.move();
+       ```
 
  3. Test the system!
     * Terminal 1:
 
-      ```
-roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch 
-      ```
+       ```bash
+       roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch 
+       ```
     * Terminal 2:
 
-      ```
-rosrun fake_ar_publisher fake_ar_blisher_node 
-      ```
+       ```bash
+       rosrun fake_ar_publisher fake_ar_blisher_node 
+       ```
     * Terminal 3:
 
-      ```
-rosrun myworkcell_core vision_node
-      ```
+       ```bash
+       rosrun myworkcell_core vision_node
+       ```
     * Terminal 4:
 
-      ```
-rosrun myworkcell_core myworkcellode
-      ```
+       ```bash
+       rosrun myworkcell_core myworkcellode
+       ```
 
 <center>
 
