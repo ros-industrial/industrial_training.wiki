@@ -106,8 +106,24 @@ To proceed:
      ``` 
 
  9. Search for the TODO commands in the Descartes node file and expand on those areas.
-
+   
 Hints:
+ * Add the rest of the Cartesian path
+       
+    ```c++
+    Eigen::Vector3d bot_right (-half_side, -half_side, 0);
+    Eigen::Vector3d top_right (half_side, -half_side, 0);
+    ```
+    ```c++
+    auto segment2 = makeLine(bot_left, bot_right, step_size);
+    auto segment3 = makeLine(bot_right, top_right, step_size);
+    auto segment4 = makeLine(top_right, top_left, step_size);
+    ```
+    ```c++
+    path.insert(path.end(), segment2.begin(), segment2.end());
+    path.insert(path.end(), segment3.begin(), segment3.end());
+    path.insert(path.end(), segment4.begin(), segment4.end());
+    ```
  *	The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
  *	In makeDescartesTrajectorty(...) we need to convert the relative tool poses into world coordinates using the “ref” pose.
  *	In makeTolerancedCartesianPoint(...) consider the following documentation for specific implementations of common joint trajectory points:
