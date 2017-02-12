@@ -42,7 +42,7 @@ To proceed:
  1. Clone Descartes Repository
      
      ```bash
-     git clone kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
+     git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
      ```
 
  2. Create a file called descartes_node.cpp in your core package's src/ folder.
