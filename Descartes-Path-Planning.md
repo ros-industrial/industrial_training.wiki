@@ -39,8 +39,14 @@ Left to you are the details of:
  2. Translating those paths into something Descartes can understand.
 
 To proceed:
- 1. Create a file called descartes_node.cpp in your core package's src/ folder.
- 2. Paste the following code into the file.
+ 1. Clone Descartes Repository
+     
+     ```bash
+     git clone kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
+     ```
+
+ 2. Create a file called descartes_node.cpp in your core package's src/ folder.
+ 3. Paste the following code into the file.
 
      ```c++
      #include <ros/ros.h>
@@ -234,7 +240,7 @@ To proceed:
      }
      ```
 
- 3.	Add dependencies in the CMakeLists.txt & package.xml files:
+ 4.	Add dependencies in the CMakeLists.txt & package.xml files:
     * CMakeLists.txt:  
      
        ```cmake
@@ -255,7 +261,7 @@ To proceed:
        <run_depend>descartes_planner</run_depend>
        <run_depend>descartes_utilities</run_depend>
        ```
- 4. Add a new executable for descartes_node.cpp in the core CMakeLists.txt.
+ 5. Add a new executable for descartes_node.cpp in the core CMakeLists.txt.
      
      ```cmake
      add_executable(descartes_node src/descartes_node.cpp)
@@ -263,7 +269,7 @@ To proceed:
      target_link_libraries(descartes_node ${catkin_LIBRARIES})
      ```
 
- 5. Search for the TODO commands in the Descartes node file and expand on those areas.
+ 6. Search for the TODO commands in the Descartes node file and expand on those areas.
 
 Hints:
  *	The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
