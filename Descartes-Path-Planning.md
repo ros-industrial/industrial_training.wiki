@@ -108,6 +108,12 @@ To proceed:
  9. Search for the TODO commands in the Descartes node file and expand on those areas.
    
 Hints:
+ * The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
+ * In makeDescartesTrajectorty(...) we need to convert the relative tool poses into world coordinates using the “ref” pose.
+ * In makeTolerancedCartesianPoint(...) consider the following documentation for specific implementations of common joint trajectory points:
+   * <http://docs.ros.org/indigo/api/descartes_trajectory/html/>
+
+Solutions:
  * Add the rest of the Cartesian path
        
     ```c++
@@ -124,10 +130,18 @@ Hints:
     path.insert(path.end(), segment3.begin(), segment3.end());
     path.insert(path.end(), segment4.begin(), segment4.end());
     ```
- *	The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
- *	In makeDescartesTrajectorty(...) we need to convert the relative tool poses into world coordinates using the “ref” pose.
- *	In makeTolerancedCartesianPoint(...) consider the following documentation for specific implementations of common joint trajectory points:
-◦	<http://docs.ros.org/indigo/api/descartes_trajectory/html/>
+
+ * Make a Descartes "Cartesian" point with some kind of constraints,
+
+    ```c++
+    descartes_core::TrajectoryPtPtr pt = makeTolerancedCartesianPoint(ref * point);
+    ```
+
+ * Specific point constructor here.
+   
+    ```c++
+    return TrajectoryPtPtr( new AxialSymmetricPt(pose, M_PI/2.0, AxialSymmetricPt::Z_AXIS) );
+    ```
 
 <center>
 
