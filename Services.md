@@ -123,25 +123,25 @@ Your goal is to create a more intricate system of nodes:
 
   1. Edit `vision_node.cpp`; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29) is a resource.
 
-  1. Add the header for the service we just created
+  2. Add the header for the service we just created
 
  ``` c++
   #include <myworkcell_core/LocalizePart.h>
  ```
 
-  2. Add a member variable (type: `ServiceServer`, name: `server_`), near the other `Localizer` class member variables:
+  3. Add a member variable (type: `ServiceServer`, name: `server_`), near the other `Localizer` class member variables:
 
  ``` c++
  ros::ServiceServer server_;
  ```
 
-  2. In the `Localizer` class constructor, advertise your service to the ROS master:
+  4. In the `Localizer` class constructor, advertise your service to the ROS master:
 
  ``` c++
  server_ = nh.advertiseService("localize_part", &Localizer::localizePart, this);
  ```
 
-  3. The `advertiseService` command above referenced a service callback named `localizePart`. Create an empty boolean function with this name in the `Localizer` class. Remember that your request and response types were defined in the `LocalizePart.srv` file. The arguments to the boolean function are the request and response type, with the general structure of `Package::ServiceName::Request` or `Package::ServiceName::Response`. 
+  5. The `advertiseService` command above referenced a service callback named `localizePart`. Create an empty boolean function with this name in the `Localizer` class. Remember that your request and response types were defined in the `LocalizePart.srv` file. The arguments to the boolean function are the request and response type, with the general structure of `Package::ServiceName::Request` or `Package::ServiceName::Response`. 
 
  ``` c++
   bool localizePart(myworkcell_core::LocalizePart::Request& req,
@@ -151,7 +151,7 @@ Your goal is to create a more intricate system of nodes:
   }
  ```
 
-  3. Now add code to the `localizePart` callback function to fill in the Service Response. Eventually, this callback will transform the pose received from the `fake_ar_publisher` (in `visionCallback`) into the frame specifed in the Service Request.  For now, we will skip the frame-transform, and just pass through the data received from `fake_ar_publisher`.  Copy the pose measurement received from `fake_ar_publisher` (saved to `last_msg_`) directly to the Service Response. 
+  6. Now add code to the `localizePart` callback function to fill in the Service Response. Eventually, this callback will transform the pose received from the `fake_ar_publisher` (in `visionCallback`) into the frame specifed in the Service Request.  For now, we will skip the frame-transform, and just pass through the data received from `fake_ar_publisher`.  Copy the pose measurement received from `fake_ar_publisher` (saved to `last_msg_`) directly to the Service Response. 
 
  ``` c++
   bool localizePart(myworkcell_core::LocalizePart::Request& req,
@@ -166,7 +166,9 @@ Your goal is to create a more intricate system of nodes:
   }
  ```
 
-  3. You should also comment out the `ROS_INFO_STREAM` call in your `visionCallback` function, to avoid cluttering the screen with useless info.
+  7. You should also comment out the `ROS_INFO_STREAM` call in your `visionCallback` function, to avoid cluttering the screen with useless info.
+
+  8. Build the updated `vision_node`, to make sure there are no compile errors.
 
 ### 5.3. Service Client
 
