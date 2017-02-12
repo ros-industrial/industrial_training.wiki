@@ -52,7 +52,7 @@ To proceed:
      cp -r /home/ros-industrial/industrial_training/exercises/4.1/src/ur5_demo_descartes .
      ```
 
- 3. Copy over the `descartes_node_unfinished.cpp` inTO your core package's src/ folder and rename it `descartes_node.cpp`.
+ 3. Copy over the `descartes_node_unfinished.cpp` into your core package's src/ folder and rename it `descartes_node.cpp`.
 
      ```bash
      cp /home/ros-industrial/industrial_training/exercises/4.1/src/descartes_node_unfinished.cpp descartes_node.cpp
