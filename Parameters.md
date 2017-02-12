@@ -82,7 +82,7 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/ROS-Launch-Files) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Intro-to-URDF) |
+| [[< Prev|Launch-Files]] | [[Next >|Intro-to-URDF]] |
 |:---  | ---:|
 
 </center>
