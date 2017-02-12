@@ -184,12 +184,15 @@ Your goal is to create a more intricate system of nodes:
   1. Create a standard C++ main function, with typical ROS node initialization:
 
   ``` c++
-  ros::init(argc, argv, "myworkcell_node");
-  ros::NodeHandle nh;
+  int main(int argc, char **argv)
+  {
+    ros::init(argc, argv, "myworkcell_node");
+    ros::NodeHandle nh;
 
-  ROS_INFO("ScanNPlan node has been initialized");
+    ROS_INFO("ScanNPlan node has been initialized");
 
-  ros::spin();
+    ros::spin();
+  }
   ```
 
   1. As in the `vision_node`, We will be using a cpp class "ScanNPlan" to contain most functionality of this node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
