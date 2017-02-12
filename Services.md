@@ -250,49 +250,30 @@ Your goal is to create a more intricate system of nodes:
   ros::Duration(.5).sleep();  // wait for the class to initialize
   app.start();
   ```
+  1. Edit the package's `CMakeLists.txt` to build the new node (executable), with its associated dependencies.  Add the following rules to the appropriate sections, directly under the matching rules for `vision_node`:
 
-### 5.4. Build Service Client and Server Nodes
-  1. Edit the `CMakeLists.txt` to add CMake target dependencies to ensure services are generated before the executables.
+    ``` cmake
+    add_executable(myworkcell_node src/myworkcell_node.cpp)
+    ...
+    add_dependencies(myworkcell_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+    ...
+    target_link_libraries(myworkcell_node ${catkin_LIBRARIES})
+    ``` 
 
- ``` cmake
-## Add cmake target dependencies of the executable
-## same as for the library above
-add_dependencies(myworkcell_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-add_dependencies(vision_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
- ```
+  5. Build the nodes to check for any compile-time errors:
 
-  1. Edit the `CMakeLists.txt` to add your myworkcell_node as an executable and link libraries to it.
-
- ``` cmake
-## Declare a C++ executable
-add_executable(vision_node src/vision_node.cpp)
-add_executable(myworkcell_node src/myworkcell_node.cpp)
-
-## Specify libraries to link a library or executable target against
-target_link_libraries(vision_node ${catkin_LIBRARIES})
-target_link_libraries(myworkcell_node ${catkin_LIBRARIES})
- ``` 
-
-  5. '''Build''' the nodes:
-   1. `cd` into your catkin workspace
-   1. Run `catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'` (or use Qt!)
+   `catkin build`   (or use Qt!)
 
 ### 5.5. Use New Service
 
   1. Enter each of these commands in their own terminal:
 
- ```
-roscore
-rosrun fake_ar_publisher fake_ar_publisher_node
-rosrun myworkcell_core vision_node
-rosrun myworkcell_core myworkcell_node
- ```
-
-### 5.6. Terminal commands for services
-
- ```
-rossrv show myworkcell_core/LocalizePart
- ```
+  ```
+  roscore
+  rosrun fake_ar_publisher fake_ar_publisher_node
+  rosrun myworkcell_core vision_node
+  rosrun myworkcell_core myworkcell_node
+  ```
 
 <center>
 
