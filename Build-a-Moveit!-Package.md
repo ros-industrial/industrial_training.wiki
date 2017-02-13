@@ -72,9 +72,9 @@ MoveIt!'s setup assistant generates a suite of files that, upon launch:
  * Starts a node `move_group` that offers a suite of ROS services & actions for doing kinematics, motion planning, and more.
  * An internal simulator that publishes the last planned path on a loop for other tools (like RViz) to visualize.
 
- Essentially, MoveIt can publish a ROS message that defines a trajectory (joint positions over time), but it doesn't know how to pass that trajectory to your hardware.
+Essentially, MoveIt can publish a ROS message that defines a trajectory (joint positions over time), but it doesn't know how to pass that trajectory to your hardware.
 
- To do this, we need to define a few extra files.
+To do this, we need to define a few extra files.
 
  1. Create a `controllers.yaml` file (`myworkcell_moveit_config/config/controllers.yaml`) with the following contents:
 
