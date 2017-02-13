@@ -45,7 +45,6 @@ roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
  4. Click _Execute_ to run the motion on the Industrial Robot Simulator
 
   * _observe that the multi-colored scene robot display updates to show that the robot has "moved" to the goal position_
-  * _if you use Plan and Execute instead, you can see the display update as the arm is moving into position_
 
  5. Repeat steps 2-5 a few more times
 
