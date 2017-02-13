@@ -1,9 +1,9 @@
 >In this exercise, we will look at ROS Parameters for configuring nodes||
 
 ## 1. Motivation
-By this point in these tutorials (or your career), you've probably typed the words ```int main(int argc, char** argv)``` more times than you can count. The arguments to ```main``` are the means by which a system outside scope and understanding of your program can configure your program to do a particular task. These are ''command line parameters''.
+By this point in these tutorials (or your career), you've probably typed the words `int main(int argc, char** argv)` more times than you can count. The arguments to `main` are the means by which a system outside scope and understanding of your program can configure your program to do a particular task. These are _command line parameters_.
 
-The ROS ecosystem has an analogous system for configuring entire groups of nodes. It's a fancy key-value storage program that gets brought up as part of ```roscore```. It's best used to pass configuration parameters to nodes individually (e.g. to identify which camera a node should subscribe to), but it can be used for much more complicated items.
+The ROS ecosystem has an analogous system for configuring entire groups of nodes. It's a fancy key-value storage program that gets brought up as part of `roscore`. It's best used to pass configuration parameters to nodes individually (e.g. to identify which camera a node should subscribe to), but it can be used for much more complicated items.
 
 ## 2. Reference Example
 [Understanding Parameters](http://www.ros.org/wiki/ROS/Tutorials/UnderstandingServicesParams#Using_rosparam)
@@ -38,13 +38,13 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
 
  1. Open up `myworkcell_node.cpp` for editing.
 
- 2. Add a new `ros::NodeHandle` object to the `main` function, and make it private through its parameters. For more guidance, see <http://www.ros.org/wiki/roscpp_tutorials/Tutorials/AccessingPrivateNamesWithNodeHandle> on this subject.
+ 2. Add a new `ros::NodeHandle` object to the `main` function, and make it private through its parameters. For more guidance, see the [ros wiki](http://www.ros.org/wiki/roscpp_tutorials/Tutorials/AccessingPrivateNamesWithNodeHandle) on this subject.
 
  ``` c++
  ros::NodeHandle private_node_handle ("~");
  ```
 
- 3. Create a temporary string object, `std::string base_frame;`, and then use the private node handle's [[API|http://docs.ros.org/indigo/api/roscpp/html/classros_1_1NodeHandle.html]] to load the parameter `"base_frame"`.
+ 3. Create a temporary string object, `std::string base_frame;`, and then use the private node handle's [API](http://docs.ros.org/indigo/api/roscpp/html/classros_1_1NodeHandle.html) to load the parameter `"base_frame"`.
 
  ``` c++
  private_node_handle.param<std::string>("base_frame", base_frame, "world"); // parameter name, string object reference, default value
