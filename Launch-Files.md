@@ -21,7 +21,10 @@ In this exercise, you will:
    i. Launches `fake_ar_publisher`
    ii. Launches `vision_node`
 
-You may also choose to launch `myworkcell_core` node with the others or keep it separate.
+You may also choose to launch `myworkcell_core` node with the others or keep it separate.  We often configure systems with two main launch files.  In this example, `fake_ar_publisher` and `vision_node` are "environment nodes", while `myworkcell_node` is an "application" node.
+
+  1. "Environment" Launch File - driver/planning nodes, config data, etc.
+  1. "Application" Launch File - executes a sequence of actions for a particular application.
 
 ## 5. Scan-N-Plan Application: Guidance
 
@@ -52,9 +55,8 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
  4. Insert lines to bring up the nodes outlined in the problem statement. See the reference documentation for more information:
 
  ``` xml
-  <node name="vision_node" pkg="myworkcell_core" type="vision_node" />
-
   <node name="fake_ar_publisher" pkg="fake_ar_publisher" type="fake_ar_publisher_node" />
+  <node name="vision_node" pkg="myworkcell_core" type="vision_node" />
  ```
  
  5. Test the launch file:
