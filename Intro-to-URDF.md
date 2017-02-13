@@ -32,7 +32,7 @@ Your goal is to describe a workcell that features:
  1.	It’s customary to put describing files that aren’t code into their own “support” package. URDFs typically go into their own subfolder ''urdf/''. See the [abb_irb2400_support](https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support) package. Add a `urdf` sub-folder to your application support package.
  3.	Create a new `workcell.urdf` file inside the `urdf/` folder and insert the following XML skeleton:
 
-  ```
+  ``` xml
   <?xml version="1.0" ?>
   <robot name="myworkcell" xmlns:xacro="http://ros.org/wiki/xacro">
   </robot>
@@ -47,13 +47,13 @@ Your goal is to describe a workcell that features:
 
  4.	Add the required links. See the [irb2400_macro.xacro](https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71) example from an ABB2400.
 
-   1. Add the `world` frame.
+   1. Add the `world` frame as a "virtual link" (no geometry).
 
      `<link name="world"/>`
 
    1. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
 
-     ```
+     ``` xml
      <link name="table">
        <visual>
          <geometry>
@@ -68,13 +68,13 @@ Your goal is to describe a workcell that features:
      </link>
      ```
 
-   1. Add the `camera_frame` frame. You'll need to specify an `rpy` tag inside the associated joint `origin` tag.
+   1. Add the `camera_frame` frame as another virtual link (no geometry).
 
      `<link name="camera_frame"/>`
 
-   5.	Connect your links with a fixed joint.
+   5.	Connect your links with a pair of fixed joints  Use an `rpy` tag in the `world_to_camera` joint to set its orientation as described in the introduction.
 
-     ```
+     ``` xml
      <joint name="world_to_table" type="fixed">
        <parent link="world"/>
        <child link="table"/>
