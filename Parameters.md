@@ -57,17 +57,10 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  ``` c++
   void start(const std::string& base_frame)
   {
-    ROS_INFO("Attempting to localize part");
-    // Localize the part
-    myworkcell_core::LocalizePart srv;
+    ...
     srv.request.base_frame = base_frame;
     ROS_INFO_STREAM("Requesting pose in base frame: " << base_frame);
-    if (!vision_client_.call(srv))
-    {
-      ROS_ERROR("Could not localize part");
-      return;
-    }
-    ROS_INFO_STREAM("part localized: " << srv.response);
+    ...
   }
  ```
 
