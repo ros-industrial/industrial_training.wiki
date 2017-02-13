@@ -25,16 +25,19 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
 
 ## 5. Scan-N-Plan Application: Guidance
 
- 1. In your workspace, create the new package `myworkcell_support` with a dependency on `myworkcell_core`:
+ 1. In your workspace, create the new package `myworkcell_support` with a dependency on `myworkcell_core`.  Rebuild and source the workspace so that ROS can find the new package:
 
  ```
   cd ~/catkin_ws/src
   catkin create pkg myworkcell_support --catkin-deps myworkcell_core
+  catkin build
+  source ~/catkin_ws/devel/setup.bash
  ```
 
  2. Create a directory for launch files (inside the new `myworkcell_support` package):
 
  ```
+  roscd myworkcell_support
   mkdir launch
  ```
 
