@@ -155,6 +155,16 @@ To do this, we need to define a few extra files.
    </launch>
    ```
 
+ 5. These additions use nodes present in the standard ROS-Industrial packages.  Since these aren't released yet for kinetic, we'll need to add the source files to our repository:
+
+   ```
+   cd ~/catkin_ws/src
+   git clone https://github.com/ros-industrial/industrial_core.git
+   catkin build
+   source ~/catkin_ws/devel/setup.bash
+   roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
+   ```
+
 <center>
 
 | [[< Prev|Coordinate-Transforms-using-TF]] | [[Next >|Motion-Planning-RVIZ]] |
