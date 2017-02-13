@@ -90,7 +90,6 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
     * Re-launch workcell.launch, and observe that the "request frame" has changed
          - The response frame doesn't change, because we haven't updated vision_node (yet) to handle the request frame.  Vision_node always returns the same frame (for now).
     * Set the base_frame back to "world"
-```
 
 <center>
 
