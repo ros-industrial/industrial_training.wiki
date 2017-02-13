@@ -21,4 +21,4 @@ An installation [shell script](https://github.com/AustinDeric/ros-industrial-env
 # Configuration Check 
 The following is a quick check to ensure that the appropriate packages have been installed and the the `industrial_training` git repository is current.  Enter the following into the terminal:
 
-`~/industrial_training/training/.check_training_config.bash`
+`~/industrial_training/.check_training_config.bash`
