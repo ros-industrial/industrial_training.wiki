@@ -62,35 +62,9 @@ roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
 
   * _the RRTkConfigDefault algorithm is often much faster_
 
- 2. Save/Restore Goal States
-
-  * _move the robot to an "interesting" pose_
-
-  * _select Context tab, then Connect to the Warehouse database_
-
-  * _select Stored States tab, then Save Goal State_
-
-  * _after moving the Goal State, try to restore the saved Goal State_
-
-  * _saved goals can be restored when the planning environment is restarted_
-
  3. Environment Obstacles
 
-  * Insert a known obstacle into the environment:
-
-    * select Scene Objects tab, then Import File, and browse to ~/industrial_training/training/work/3.5/src/I-Beam.dae.
-
-      * NOTE: On some systems, the import dialogue is broken. To fix this:
-
-      * Hide the robot visual display (uncheck all "Show Robot" checkboxes in the Display tree)
-
-      * Import File, as described above
-
-      * Re-check the displays after importing the obstacle.
-
-    * use the interactive marker to rotate the I-Beam vertical and place it near the robot
-
-  * Adjust the Goal State to move the robot into collision with the obstacle
+  * Adjust the Goal State to move the robot into collision with an obstacle (e.g. the table)
 
     * note the colliding links are colored red
 
@@ -104,13 +78,7 @@ roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
 
     * It may help to have "Collision-Aware IK" disabled when moving the Goal State
 
-    * Does the robot move through the obstacle during the plan?
-
-      * In rviz, you must push Publish Current Scene on the Context tab in order to "push" your scene to the planning environment
-
-    * Try planning the path both with and without an obstacle, to observe the differences
-
-    * If the plan still goes through the obstacle, check the error log and try repeating the plan request
+    * If the robot fails to plan, check the error log and try repeating the plan request
 
       * Because the default planners are sampling-based, they may produce different results on each execution
 
@@ -118,13 +86,9 @@ roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
 
       * Try different planning algorithms in this, more complex, planning task
 
-      * It also may help to reduce the planning attempts (e.g. to 1), for some reason
-
- <p align="center"><img src=http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/3.5?action=AttachFile&do=get&target=Obstacle.png /></p>
-
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-CPP) |
+| [[< Prev|Build-a-Moveit!-Package]] | [[Next >|Motion-Planning-CPP]] |
 |:---  | ---:|
 
 </center>
