@@ -48,6 +48,10 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
    1. Don't worry about adding end effectors/grippers or passive joints for this exercise.
 
+   1. Enter author / maintainer info.
+
+     _Yes, it's required, but doesn't have to be valid_
+
    1. Create a package and name it `myworkcell_moveit_config`.
 
  The outcome of these steps will be a new package that contains a large number of launch and configuration files. At this point, it's possible to do motion planning, but not to execute the plan on any robot.  To try out your new configuration:
