@@ -65,7 +65,9 @@ You may also choose to launch `myworkcell_core` node with the others or keep it 
  roslaunch myworkcell_support workcell.launch
  ```
 
- 6. Launch files will suppress console output below the ```ERROR``` severity level by default. To undo this, add an extra tag to your launch files:
+    Note that roscore and both nodes were automatically started.  Press _Ctrl+C_ to close all nodes started by the launch file. If no nodes are left running, roscore is also stopped.
+
+ 6. Notice that none of the usual messages were printed to the console window.  Launch files will suppress console output below the **ERROR** severity level by default. To restore normal text output, add an extra tag to each of the nodes in your launch files:
 
  ``` xml
  <node ... output="screen"/>
