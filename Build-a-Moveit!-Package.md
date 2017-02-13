@@ -44,9 +44,9 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
      a. Set the kinematics solver to `KDLKinematicsPlugin`
 
-   1. Don't worry about adding end effectors/grippers or passive joints for this exercise.
-
    1. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
+
+   1. Don't worry about adding end effectors/grippers or passive joints for this exercise.
 
    1. Create a package and name it `myworkcell_moveit_config`.
 
