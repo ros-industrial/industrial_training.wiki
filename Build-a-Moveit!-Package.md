@@ -26,7 +26,7 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
  `roslaunch moveit_setup_assistant setup_assistant.launch`
 
- 2. Select "Create New MoveIt Configuration Package", then "Load File", then select the `workcell.xacro` you created previously.
+ 2. Select "Create New MoveIt Configuration Package", select the `workcell.xacro` you created previously, then "Load File".
 
  3. Work your way through the tabs on the left from the top down.
 
