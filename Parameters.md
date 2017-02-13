@@ -52,7 +52,7 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  private_node_handle.param<std::string>("base_frame", base_frame, "world"); // parameter name, string object reference, default value
  ```
 
- 4. Add a parameter to your `myworkcell_node` "start" function that accepts the base_frame argument, and assign the value from the parameter into the service request. For example: 
+ 4. Add a parameter to your `myworkcell_node` "start" function that accepts the base_frame argument, and assign the value from the parameter into the service request. Make sure to update the `app.start` call in your `main()` routine to pass through the `base_frame` value you read from the parameter server:
 
  ``` c++
   void start(const std::string& base_frame)
@@ -62,10 +62,26 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
     ROS_INFO_STREAM("Requesting pose in base frame: " << base_frame);
     ...
   }
+
+  void main(...)
+  {
+    ...
+    app.start(base_frame);
+    ...
+  }
  ```
 
- 5. Try it out by running the system.
+ 5. Update your `workcell.launch` file to set the `base_frame` parameter to the desired reference frame.  We'd like the `vision_node` to return the position of the target relative to the world frame, for motion-planning purposes.  Even though that's the default value, we'll specify it in the launch-file anyway:
+
+ ``` xml
+  <node name="myworkcell_core" pkg="myworkcell_core" type="myworkcell_node">
+    <param name="base_frame" value="world"/>
+  </node>
  ```
+
+ 6. Try it out by running the system.
+ ```
+  catkin build
   roslaunch myworkcell_support workcell.launch
   rosrun myworkcell_core myworkcell_node
   <Ctrl-C> to kill myworkcell_node
