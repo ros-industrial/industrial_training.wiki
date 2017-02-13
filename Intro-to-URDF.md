@@ -46,7 +46,7 @@ Your goal is to describe a workcell that features:
 
    1. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
 
-     ``` xml
+   ``` xml
      <link name="table">
        <visual>
          <geometry>
@@ -59,7 +59,7 @@ Your goal is to describe a workcell that features:
          </geometry>
        </collision>
      </link>
-     ```
+   ```
 
    1. Add the `camera_frame` frame as another virtual link (no geometry).
 
@@ -67,7 +67,7 @@ Your goal is to describe a workcell that features:
 
    5.	Connect your links with a pair of fixed joints  Use an `rpy` tag in the `world_to_camera` joint to set its orientation as described in the introduction.
 
-     ``` xml
+   ``` xml
      <joint name="world_to_table" type="fixed">
        <parent link="world"/>
        <child link="table"/>
@@ -79,7 +79,7 @@ Your goal is to describe a workcell that features:
        <child link="camera_frame"/> 
        <origin xyz="0 0 1.0" rpy="0 1.571 0"/>
      </joint>
-     ```
+   ```
 
  6.	It helps to visualize your URDF as you add links, to verify things look as expected:
 
