@@ -9,7 +9,7 @@ MoveIt! is a free-space motion planning framework for ROS. It’s an incredibly 
 [Using MoveIt with ROS-I](http://wiki.ros.org/Industrial/Tutorials/Create_a_MoveIt_Pkg_for_an_Industrial_Robot)
 
 ## 3. Further Information and Resources
-[MoveIt’s Standard Wizard Guide](http://docs.ros.org/hydro/api/moveit_setup_assistant/html/doc/tutorial.html)
+[MoveIt’s Standard Wizard Guide](http://docs.ros.org/kinetic/api/moveit_tutorials/html/doc/setup_assistant/setup_assistant_tutorial.html)
 
 ## 4. Scan-N-Plan Application: Problem Statement
 In this exercise, you will generate a MoveIt package for the UR5 work-cell you built in a previous step. This process will mostly involve running the MoveIt! setup assistant. At the end of the exercise you should have the following:
@@ -151,7 +151,7 @@ controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, w
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Coordinate-Transforms-using-TF) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-RVIZ) |
+| [[< Prev|Coordinate-Transforms-using-TF]] | [[Next >|Motion-Planning-RVIZ]] |
 |:---  | ---:|
 
 </center>
