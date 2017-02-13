@@ -71,10 +71,10 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
   }
  ```
 
- 5. Update your `workcell.launch` file to set the `base_frame` parameter to the desired reference frame.  We'd like the `vision_node` to return the position of the target relative to the world frame, for motion-planning purposes.  Even though that's the default value, we'll specify it in the launch-file anyway:
+ 5. Now we'll add `myworkcell_node` to the existing `workcell.launch` file, so we can set the `base_frame` parameter from a launch file.  We'd like the `vision_node` to return the position of the target relative to the world frame, for motion-planning purposes.  Even though that's the default value, we'll specify it in the launch-file anyway:
 
  ``` xml
-  <node name="myworkcell_core" pkg="myworkcell_core" type="myworkcell_node">
+  <node name="myworkcell_node" pkg="myworkcell_core" type="myworkcell_node" output="screen">
     <param name="base_frame" value="world"/>
   </node>
  ```
@@ -83,12 +83,13 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  ```
   catkin build
   roslaunch myworkcell_support workcell.launch
-  rosrun myworkcell_core myworkcell_node
-  <Ctrl-C> to kill myworkcell_node
+ ```
 
-  rosparam set myworkcell_node/base_frame "test_frame"
-  rosrun myworkcell_core myworkcell_node
-    (observe message with new pose-request frame)
+    * Press _Ctrl+C_ to kill the running nodes
+    * Edit the launch file to change the base_frame parameter value (e.g. to "test2")
+    * Re-launch workcell.launch, and observe that the "request frame" has changed
+         - The response frame doesn't change, because we haven't updated vision_node (yet) to handle the request frame.  Vision_node always returns the same frame (for now).
+    * Set the base_frame back to "world"
 ```
 
 <center>
