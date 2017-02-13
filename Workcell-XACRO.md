@@ -70,7 +70,7 @@ Specifically, you will need to:
     </joint>
     ```
 
- 6. Create a new `urdf.launch` file to load the URDF model and (optionally) display it in rviz:
+ 6. Create a new `urdf.launch` file (in the `myworkcell_support` package) to load the URDF model and (optionally) display it in rviz:
 
     ``` xml
     <launch>
