@@ -57,6 +57,8 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
  The outcome of these steps will be a new package that contains a large number of launch and configuration files. At this point, it's possible to do motion planning, but not to execute the plan on any robot.  To try out your new configuration:
 
    ```
+   catkin build
+   source ~/catkin_ws/devel/setup.bash
    roslaunch myworkcell_moveit_config demo.launch
    ```
 
