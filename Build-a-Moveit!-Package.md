@@ -160,7 +160,7 @@ To do this, we need to define a few extra files.
    ```
    cd ~/catkin_ws/src
    git clone https://github.com/ros-industrial/industrial_core.git
-   catkin build
+   catkin build    (this will take several minutes)
    source ~/catkin_ws/devel/setup.bash
    roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
    ```
