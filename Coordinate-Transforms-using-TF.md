@@ -67,6 +67,7 @@ Specifically, edit the service callback inside the vision_node to transform the 
  4. Run the nodes to test the transforms:
 
      ```
+     catkin build
      roslaunch myworkcell_support urdf.launch
      roslaunch myworkcell_support workcell.launch
      ```
