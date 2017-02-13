@@ -38,6 +38,8 @@ Specifically, you will need to:
         ```
         cd ~/catkin_ws/src
         git clone https://github.com/ros-industrial/universal_robot.git
+        catkin build
+        source ~/catkin_ws/devel/setup.bash
         ```
 
 >It’s not uncommon for description packages to put each “module”, “part”, or “assembly” into its own file. In many cases, a package will also define extra files that define a complete cell with the given part so that we can easily visually inspect the result. The UR package defines such a file for the UR5 ([ur5_robot.urdf.xacro](https://github.com/ros-industrial/universal_robot/blob/indigo-devel/ur_description/urdf/ur5_robot.urdf.xacro)): It’s a great example for this module.
