@@ -35,7 +35,7 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
      ```
      name = 'FixedBase' (arbitrary)
-     child = 'base_link' (should match the URDF root link)
+     child = 'world' (should match the URDF root link)
      parent = 'world' (reference frame used for motion planning)
      type = 'fixed'
      ```
