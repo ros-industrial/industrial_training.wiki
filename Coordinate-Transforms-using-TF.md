@@ -35,7 +35,7 @@ Specifically, edit the service callback inside the vision_node to transform the 
   tf::TransformListener listener_;
   ```
 
- 3. Add code to the existing `vision_callback` method to convert the reported target pose from its reference frame ("camera_frame") to the service-request frame:
+ 3. Add code to the existing `localizePart` method to convert the reported target pose from its reference frame ("camera_frame") to the service-request frame:
 
    1. For better or worse, ROS uses lots of different math libraries. You’ll need to transform the over-the-wire format of `geometry_msgs::Pose` into a `tf::Transform object`:
 
