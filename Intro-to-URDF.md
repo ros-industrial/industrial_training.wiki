@@ -12,13 +12,10 @@ The Unified Robot Description Format (URDF) is the most popular of these formats
 
 ## 3. Further Information and Resources
 
-XML Specification: http://wiki.ros.org/urdf/XML
-
-ROS Tutorials: http://wiki.ros.org/urdf/Tutorials
-
-XACRO Extensions: http://wiki.ros.org/xacro
-
-SolidWorks to URDF Exporter: http://wiki.ros.org/sw_urdf_exporter
+ * [XML Specification](http://wiki.ros.org/urdf/XML)
+ * [ROS Tutorials](http://wiki.ros.org/urdf/Tutorials)
+ * [XACRO Extensions](http://wiki.ros.org/xacro)
+ * [SolidWorks to URDF Exporter](http://wiki.ros.org/sw_urdf_exporter)
 
 ## 4. Scan-N-Plan Application: Problem Statement
 We have the software skeleton of our Scan-N-Plan application, so let’s take the next step and add some physical context. The geometry we describe in this exercise will be used to:
@@ -32,7 +29,7 @@ Your goal is to describe a workcell that features:
 
 ## 5 Scan-N-Plan Application: Guidance
 
- 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDFs typically go into their own subfolder ''urdf/''. See the <https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support> example of an ABB 2400 support package. Add a `urdf` sub-folder to your application support package.
+ 1.	It’s customary to put describing files that aren’t code into their own “support” package. URDFs typically go into their own subfolder ''urdf/''. See the [abb_irb2400_support](https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support) package. Add a `urdf` sub-folder to your application support package.
  3.	Create a new `workcell.urdf` file inside the `urdf/` folder and insert the following XML skeleton:
 
   ```
@@ -48,7 +45,7 @@ Your goal is to describe a workcell that features:
   If nothing shows up in Rviz, you may need to change the base frame in RVIZ (left panel at top) to the name of one of the links in your model.  *Note: nothing will show until you add at least a pair of links and a joint between them.*
 
 
- 4.	Add the required links. See the <https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71> example from an ABB2400.
+ 4.	Add the required links. See the [irb2400_macro.xacro](https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71) example from an ABB2400.
 
    1. Add the `world` frame.
 
@@ -93,7 +90,7 @@ Your goal is to describe a workcell that features:
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Parameters) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) |
+| [[< Prev|Parameters]] | [[Next >|Workcell-XACRO]] |
 |:---  | ---:|
 
 </center>
