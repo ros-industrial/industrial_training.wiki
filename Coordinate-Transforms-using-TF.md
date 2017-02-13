@@ -11,74 +11,71 @@ TF is a fundamental tool that allows for the lookup the transformation between a
 [ROS TF Listener Tutorial](http://wiki.ros.org/tf/Tutorials/Writing%20a%20tf%20listener%20(C%2B%2B))
 
 ## 3. Further Information and Resources
-[Wiki Documentation](http://wiki.ros.org/tf)
-
-[TF Tutorials](http://wiki.ros.org/tf/Tutorials)
-
-[TF Listener API](http://docs.ros.org/indigo/api/tf/html/)
+ * [Wiki Documentation](http://wiki.ros.org/tf)
+ * [TF Tutorials](http://wiki.ros.org/tf/Tutorials)
+ * [TF Listener API](http://docs.ros.org/kinetic/api/tf/html/)
 
 ## 3. Scan-N-Plan Application: Problem Statement
-The part pose information returned by our (simulated) camera is given in the optical reference frame of the camera itself. For the robot to do something with this data, we need to transform the data into the robot’s base frame.
+The part pose information returned by our (simulated) camera is given in the optical reference frame of the camera itself. For the robot to do something with this data, we need to transform the data into the robot’s reference frame.
 
-Specifically, edit the service callback inside the vision_node to transform the last known part pose from `camera_frame` to the service call’s `target_frame` request field.
+Specifically, edit the service callback inside the vision_node to transform the last known part pose from `camera_frame` to the service call’s `base_frame` request field.
 
 
 ## 4. Scan-N-Plan Application: Guidance
 
- 1. Locate the service callback inside the vision_node file.
- 
- 2. Specify `tf` as a dependency of your core package.
+ 1. Specify `tf` as a dependency of your core package.
 
-      * Edit `package.xml` and `CMakeLists.txt` as in previous exercises
+      * Edit `package.xml` (2 lines) and `CMakeLists.txt` (3 lines) as in previous exercises
 
- 3. Add a `tf::TransformListener` object to the vision node (as a class member variable). 
+ 2. Add a `tf::TransformListener` object to the vision node (as a class member variable). 
 
   ``` c++
-#include <tf/transform_listener.h>
-...
-tf::TransformListener listener_;
+  #include <tf/transform_listener.h>
+  ...
+  tf::TransformListener listener_;
   ```
 
- 4. For better or worse, ROS uses lots of different math libraries. You’ll need to transform the over-the-wire format of `geometry_msgs::Pose` into a `tf::Transform object`:
+ 3. Add code to the existing `vision_callback` method to convert the reported target pose from its reference frame ("camera_frame") to the service-request frame:
 
- ``` c++
-tf::Transform cam_to_target;
-tf::poseMsgToTF(p->pose.pose, cam_to_target);
- ```
+   1. For better or worse, ROS uses lots of different math libraries. You’ll need to transform the over-the-wire format of `geometry_msgs::Pose` into a `tf::Transform object`:
 
- 5. Use the listener object to perform a lookup between the request.target_frame and the camera_frame from the pose message.
+     ``` c++
+     tf::Transform cam_to_target;
+     tf::poseMsgToTF(p->pose.pose, cam_to_target);
+     ```
 
- ``` c++
-tf::StampedTransform req_to_cam;
-listener_.lookupTransform(req.base_frame, p->header.frame_id, ros::Time(0), req_to_cam);
- ```
+   1. Use the listener object to lookup the latest transform between the `request.base_frame` and the reference frame from the `ARMarker` message (which should be "camera_frame"):
 
- 6.	Using the above information, transform the object pose into the target frame.
+     ``` c++
+     tf::StampedTransform req_to_cam;
+     listener_.lookupTransform(req.base_frame, p->header.frame_id, ros::Time(0), req_to_cam);
+     ```
 
- ``` c++
-tf::Transform req_to_target;
-req_to_target = req_to_cam * cam_to_target;
- ```
+   1. Using the above information, transform the object pose into the target frame.
 
- 7.	Return the transformed pose in the service response. 
+     ``` c++
+     tf::Transform req_to_target;
+     req_to_target = req_to_cam * cam_to_target;
+     ```
 
- ``` c++
-tf::poseTFToMsg(req_to_target, res.pose);
- ```
+   1. Return the transformed pose in the service response. 
 
- 8. Run the nodes to test the transforms:
-   ```
-   roslaunch myworkcell_support workcell.launch
-   rosrun myworkcell_core myworkcell_node
-   <Ctrl-C> to exit
+     ``` c++
+     tf::poseTFToMsg(req_to_target, res.pose);
+     ```
 
-   rosparam set myworkcell_node/base_frame "table"
-   rosrun myworkcell_core myworkcell_node
-   (note different frame and pose result)
-   ```
+ 4. Run the nodes to test the transforms:
+
+     ```
+     roslaunch myworkcell_support urdf.launch
+     roslaunch myworkcell_support workcell.launch
+     ```
+
+ 5. Change the "base_frame" parameter in `workcell.launch` (e.g. to "table"), relaunch the `workcell.launch` file, and note the different pose result.  Change the "base_frame" parameter back to "world" when you're done.
+
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Workcell-XACRO) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Build-a-Moveit!-Package) |
+| [[< Prev|Workcell-XACRO]] | [[Next >|Build-a-Moveit!-Package]] |
 |:---  | ---:|
 
 </center>
