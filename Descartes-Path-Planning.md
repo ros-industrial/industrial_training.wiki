@@ -102,29 +102,27 @@ We will create a Service interface to execute the Descartes planning algorithm.
 
 ### 5.3 Update Workcell Node
 
- 10. When the Descartes node is complete, we now want to invoke its logic by adding a new `ServiceClient` to the primary workcell node. The result of this service is a joint trajectory that we must then execute on the robot. This can be accomplished in many ways; here we will use a ROS action.
+With the Descartes node completed, we now want to invoke its logic by adding a new `ServiceClient` to the primary workcell node. The result of this service is a joint trajectory that we must then execute on the robot. This can be accomplished in many ways; here we will call the `JointTrajectoryAction` directly.
 
- 11. In `myworkcell_node.cpp`, add include statements for `actionlib/client/simple_action_client.h` and `control_msgs/FollowJointTrajectoryAction.h>` and `myworkcell_core/PlanCartesianPath.h`. You do not need to add new dependencies because they are pulled in transitively from moveit:
-
+ 1. In `myworkcell_node.cpp`, add include statements for the following headers:
      ```c++
      #include <actionlib/client/simple_action_client.h>
      #include <control_msgs/FollowJointTrajectoryAction.h>
      #include <myworkcell_core/PlanCartesianPath.h>
      ```
 
-12. In your ScanNPlan application, add a new ServiceClient implementing the `PlanCartesianPath` service and an action server implementing `FollowJointTrajectoryAction`:
+  _You do not need to add new dependenies for these libraries/messages, because they are pulled in transitively from moveit._
+
+ 2. In your ScanNPlan class, add new member variables: a ServiceClient for the `PlanCartesianPath` service and an action client for `FollowJointTrajectoryAction`:
     ```c++
-     // rest of class code ...
-     private:
      ros::ServiceServer vision_client_;
      actionlib::SimpleActionClient<control_msgs::FollowJointTrajectoryAction> ac_;
     ```
 
-13. Initialize these new objects in your constructor. Note that action client has to be initialized in what is called the `initializer list`.
+ 3. Initialize these new objects in your constructor. Note that action client has to be initialized in what is called the `initializer list`.
     ```c++
     ScanNPlan(ros::NodeHandle& nh_in) 
-    : group_("manipulator") // This list of constructor calls beginning with a colon (:) and separated by commas...
-    , ac_("joint_trajectory_action", true) // ...is the initializer list!
+    : ac_("joint_trajectory_action", true) // this is the initializer list!
     {
       // ... code
       cartesian_client_ = nh.serviceClient<myworkcell_core::PlanCartesianPath>("plan_path");
