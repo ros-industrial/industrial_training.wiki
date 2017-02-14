@@ -35,6 +35,767 @@ So it seems that a lot has been done! Should be easy to finish up... All you nee
 ## 2. Primary Task: Filling in the blanks
 The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task page, but all steps  should be completed in order to consider Exercise 4.5 complete.
 
+### 2.1 Sub-Task 1 Implement Voxel Filter
+ 1. Step 1 Change code: <<BR>>
+ The first step in most point cloud processing pipelines is the voxel filter. This filter not only helps to downsample your points, but also eliminates any NAN values so that any further filtering or processing is done on real values. See [[http://pointclouds.org/documentation/tutorials/voxel_grid.php#voxelgrid|PCL Voxel Filter Tutorial]] for hints, otherwise you can copy the below code snippet.<<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * Fill Code: VOXEL GRID
+   * ========================================*/
+```
+
+  Copy and paste the following beneath that banner.
+
+```
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cloud_ptr (new pcl::PointCloud<pcl::PointXYZ> (cloud));
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cloud_voxel_filtered (new pcl::PointCloud<pcl::PointXYZ> ());
+  pcl::VoxelGrid<pcl::PointXYZ> voxel_filter;
+  voxel_filter.setInputCloud (cloud_ptr);
+  voxel_filter.setLeafSize (float(0.002), float(0.002), float(0.002));
+  voxel_filter.filter (*cloud_voxel_filtered);
+```
+
+ 1. Step 2 Update Publisher Within perception_node.cpp, find section
+```
+  /* ========================================
+   * CONVERT POINTCLOUD PCL->ROS
+   * PUBLISH CLOUD
+   * Fill Code: UPDATE AS NECESSARY
+   * ========================================*/
+```
+  Change
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
+  //pcl::toROSMsg(*cloud_ptr, *pc2_cloud);
+```
+  to:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
+  pcl::toROSMsg(*cloud_voxel_filtered, *pc2_cloud);
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
+#### 2.1.1 Sub-Task 1a Viewing Results ==
+ 1. Open multiple terminals <<BR>>
+  Either open three more tabs within your terminal (CTRL-SHIFT-T) or open three more windows (CTRL-SHIFT-N). These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.<<BR>>
+  In terminal 4:
+```
+roscore
+```
+  In terminal 3:
+```
+rosbag play -l PointCloud_Training_Data.bag
+```
+  In terminal 2:
+```
+rosrun rviz rviz
+```
+  In terminal 1:
+```
+rosrun lesson_perception perception_node 
+```
+ 1. View results
+  Within Rviz, add a pointcloud2 and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.5 and saved a new default config or saved a config for that excercise).
+
+ 1. When you are done viewing the results you can go back and change the 0.002 value to a different leave size 
+```
+voxel_filter.setLeafSize (float(0.002), float(0.002), float(0.002));
+```
+  and view the results again. <<BR>>
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. All other terminals can remain open and do not need to be shut down.  
+
+ 1. When you are satisfied with the voxel filter, go to terminal 1 and CRTL-C to kill the node. 
+'''[[../4.5b|Continue Coding Perception Pipeline]]'''
+
+### 2.2 Sub-Task 2 Implement Passthrough Filters 
+ 1. Step 1 Change code: <<BR>>
+  The next set of useful filtering to get the region of interest, is a series of passthrough filters. These filters crop you point cloud down to a volume of space (if you use x y and z filter). At this point you should apply a series of passhthrough filters, one for each the x, y, and z directions. See [[http://pointclouds.org/documentation/tutorials/passthrough.php#passthrough|PCL Passthrough Filter Tutorial]] for hints, or use code below<<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * Fill Code: PASSTHROUGH FILTER(S)
+   * ========================================*/
+```
+
+  Copy and paste the following beneath that banner.
+
+```
+   pcl::PointCloud<pcl::PointXYZ> xf_cloud, yf_cloud, zf_cloud;
+   pcl::PassThrough<pcl::PointXYZ> pass_x;
+   pass_x.setInputCloud(cloud_voxel_filtered);
+   pass_x.setFilterFieldName("x");
+   pass_x.setFilterLimits(-1.0,1.0);
+   pass_x.filter(xf_cloud);
+
+   pcl::PointCloud<pcl::PointXYZ>::Ptr xf_cloud_ptr(new pcl::PointCloud<pcl::PointXYZ>(xf_cloud));
+   pcl::PassThrough<pcl::PointXYZ> pass_y;
+   pass_y.setInputCloud(xf_cloud_ptr);
+   pass_y.setFilterFieldName("y");
+   pass_y.setFilterLimits(-1.0, 1.0);
+   pass_y.filter(yf_cloud);
+
+   pcl::PointCloud<pcl::PointXYZ>::Ptr yf_cloud_ptr(new pcl::PointCloud<pcl::PointXYZ>(yf_cloud));
+   pcl::PassThrough<pcl::PointXYZ> pass_z;
+   pass_z.setInputCloud(yf_cloud_ptr);
+   pass_z.setFilterFieldName("z");
+   pass_z.setFilterLimits(-1.0, 1.0);
+   pass_z.filter(zf_cloud);
+```
+
+ 1. Step 2 Update Publisher Within perception_node.cpp, find section
+```
+  /* ========================================
+   * CONVERT POINTCLOUD PCL->ROS
+   * PUBLISH CLOUD
+   * Fill Code: UPDATE AS NECESSARY
+   * ========================================*/
+```
+  Change
+  {{{
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
+  pcl::toROSMsg(*cloud_voxel_filter, *pc2_cloud);
+```
+  to:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
+  pcl::toROSMsg(zf_cloud, *pc2_cloud);
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+'''Note:''' If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
+#### 2.2.1 Sub-Task 2a Viewing Result
+ 1. Open multiple terminals <<BR>>
+  See [[../4.6a| SubTask 1a Step 1]] to start up the necessary terminals from scratch.
+
+ 1. View results
+  Within Rviz, add a pointcloud2 and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.5 and saved a new default config or saved a config for that exercise).
+
+ 1. When you are done viewing the results you can go back and change the -1.0 and 1.0 values to a different min and max value. 
+```
+  pass_x.setFilterLimits(-1.0, 1.0);
+  ...
+   pass_y.setFilterLimits(-1.0, 1.0);
+   ...
+   pass_z.setFilterLimits(-1.0, 1.0);
+```
+  and view the results again. <<BR>>
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. 
+
+ 1. When you are satisf3ed with the passthrough filter results, go to terminal 1 and CRTL-C to kill the node. There is no need to close or kill the other terminals/nodes. 
+'''[[../4.5c|Continue Coding Perception Pipeline]]'''
+
+### 2.3 Sub-Task 3 Plane Segmentation
+ 1. Step 1 Change code: <<BR>>
+  This method is one of the most useful for any application where the object is on a flat surface. In order to isolate the objects on a table, you perform a plane fit to the points, which finds the points which comprise the table, and then subtract those points so that you are left with only points corresponding to the object(s) above the table. This is the most complicated PCL method we will be using and it is actually a combination of two: the RANSAC segmentation model, and the extract indices tool. An in depth example can be found on the [[http://pointclouds.org/documentation/tutorials/planar_segmentation.php#planar-segmentation|PCL Plane Model Segmentation Tutorial]]; otherwise you can copy the below code snippet.<<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * Fill Code: PLANE SEGEMENTATION
+   * ========================================*/
+```
+
+  Copy and paste the following beneath that banner.
+
+```
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cropped_cloud(new pcl::PointCloud<pcl::PointXYZ>(zf_cloud));
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cloud_f (new pcl::PointCloud<pcl::PointXYZ>);
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cloud_filtered (new pcl::PointCloud<pcl::PointXYZ>);
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cloud_plane (new pcl::PointCloud<pcl::PointXYZ> ());
+  // Create the segmentation object for the planar model and set all the parameters
+  pcl::SACSegmentation<pcl::PointXYZ> seg;
+  pcl::PointIndices::Ptr inliers (new pcl::PointIndices);
+  pcl::ModelCoefficients::Ptr coefficients (new pcl::ModelCoefficients);
+  seg.setOptimizeCoefficients (true);
+  seg.setModelType (pcl::SACMODEL_PLANE);
+  seg.setMethodType (pcl::SAC_RANSAC);
+  seg.setMaxIterations (200);
+  seg.setDistanceThreshold (0.004);
+  // Segment the largest planar component from the cropped cloud
+  seg.setInputCloud (cropped_cloud);
+  seg.segment (*inliers, *coefficients);
+  if (inliers->indices.size () == 0)
+  {
+    ROS_WARN_STREAM ("Could not estimate a planar model for the given dataset.") ;
+    //break;
+  }
+```
+
+  Once you have the inliers (points which fit the plane model), then you can extract the indices within the pointcloud data structure of the points which make up the plane.
+
+```
+  // Extract the planar inliers from the input cloud
+  pcl::ExtractIndices<pcl::PointXYZ> extract;
+  extract.setInputCloud (cropped_cloud);
+  extract.setIndices(inliers);
+  extract.setNegative (false);
+
+  // Get the points associated with the planar surface
+  extract.filter (*cloud_plane);
+  ROS_INFO_STREAM("PointCloud representing the planar component: " << cloud_plane->points.size () << " data points." );
+```
+
+  Then of course you can subtract or filter out these points from the cloud to get only points above the plane.
+
+```
+  // Remove the planar inliers, extract the rest
+  extract.setNegative (true);
+  extract.filter (*cloud_f);
+```
+
+ 1. Step 2 Update Publisher Within perception_node.cpp, find section
+```
+  /* ========================================
+   * CONVERT POINTCLOUD PCL->ROS
+   * PUBLISH CLOUD
+   * Fill Code: UPDATE AS NECESSARY
+   * ========================================*/
+```
+  Change
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
+  pcl::toROSMsg(zf_cloud, *pc2_cloud);
+```
+  to:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
+  pcl::toROSMsg(*cloud_f, *pc2_cloud);
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
+#### 2.3.1 Sub-Task 3a Viewing Results
+ 1. Open multiple terminals <<BR>>
+  See [[../4.6a| SubTask 1a Step 1]] to start up the necessary terminals from scratch.
+
+ 1. View results
+  Within Rviz, add a pointcloud2 and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.5 and saved a new default config or saved a config for that excercise).
+
+ 1. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values 
+```
+  seg.setMaxIterations (100);
+  seg.setDistanceThreshold (0.010);
+```
+  and view the results again. <<BR>>
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. 
+
+ 1. When you are satisfied with the plane segmentation results, go to terminal 1 and CRTL-C to kill the node. There is no need to close or kill the other terminals/nodes.  
+'''[[../4.5d|Continue Coding Perception Pipeline]]'''
+
+
+### 2.4 Sub-Task 4 Euclidean Cluster Extraction (optional, but recommended)
+ 1. Step 1 Change code: <<BR>>
+  This method is useful for any application where there are multiple objects. This is also a complicated PCL method. An in depth example can be found on the [[http://pointclouds.org/documentation/tutorials/cluster_extraction.php#cluster-extraction|PCL Euclidean Cluster Extration Tutorial]].<<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * Fill Code: EUCLIDEAN CLUSTER EXTRACTION (OPTIONAL/RECOMMENDED)
+   * ========================================*/
+```
+
+  Follow along with the PCL tutorial, insert code in this section.
+
+/*  Copy and paste the following beneath that banner. */
+
+```
+  // Creating the KdTree object for the search method of the extraction<<BR>>
+  pcl::search::KdTree<pcl::PointXYZ>::Ptr tree (new pcl::search::KdTree<pcl::PointXYZ>);<<BR>>
+  &#42;cloud_filtered = *cloud_f;<<BR>>
+  tree->setInputCloud (cloud_filtered);<<BR>>
+
+  std::vector<pcl::PointIndices> cluster_indices;<<BR>>
+  pcl::EuclideanClusterExtraction<pcl::PointXYZ> ec;<<BR>>
+  ec.setClusterTolerance (0.02); // 2cm<<BR>>
+  ec.setMinClusterSize (300);<<BR>>
+  ec.setMaxClusterSize (10000);<<BR>>
+  ec.setSearchMethod (tree);<<BR>>
+  ec.setInputCloud (cloud_filtered);<<BR>>
+  ec.extract (cluster_indices);<<BR>>
+
+  std::vector<sensor_msgs::PointCloud2::Ptr> pc2_clusters;<<BR>>
+  std::vector<pcl::PointCloud<pcl::PointXYZ>::Ptr > clusters;<<BR>>
+  for (std::vector<pcl::PointIndices>::const_iterator it = cluster_indices.begin (); it != cluster_indices.end (); ++it)<<BR>>
+  {<<BR>>
+    pcl::PointCloud<pcl::PointXYZ>::Ptr cloud_cluster (new pcl::PointCloud<pcl::PointXYZ>);<<BR>>
+    for (std::vector<int>::const_iterator pit = it->indices.begin (); pit != it->indices.end (); pit++)<<BR>>
+      cloud_cluster->points.push_back(cloud_filtered->points[*pit]); <<BR>>
+    cloud_cluster->width = cloud_cluster->points.size ();<<BR>>
+    cloud_cluster->height = 1;<<BR>>
+    cloud_cluster->is_dense = true;<<BR>>
+    std::cout << "Cluster has " << cloud_cluster->points.size() << " points.\n";<<BR>>
+    clusters.push_back(cloud_cluster);<<BR>>
+    sensor_msgs::PointCloud2::Ptr tempROSMsg(new sensor_msgs::PointCloud2);<<BR>>
+    pcl::toROSMsg(*cloud_cluster, *tempROSMsg);<<BR>>
+    pc2_clusters.push_back(tempROSMsg);<<BR>>
+  }
+```
+
+ 1. Step 2 Update Publisher within perception_node.cpp, find section
+```
+  /* ========================================
+   * CONVERT POINTCLOUD PCL->ROS
+   * PUBLISH CLOUD
+   * Fill Code: UPDATE AS NECESSARY
+   * ========================================*/
+```
+  
+  Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. Hint: If following the PCL tutorial, you will have a vector of sensor_msgs::PointCloud2; you can just publish the first one.<<BR>>
+Change:
+```
+  object_pub.publish(pc2_cloud);
+```
+to:
+```
+  object_pub.publish(pc2_clusters.at(0));
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
+#### 2.4.1 Sub-Task 4a Viewing Results ==
+ 1. Open multiple terminals <<BR>>
+  See [[../4.6a| SubTask 1a Step 1]] to start up the necessary terminals from scratch.
+
+ 1. View results
+  Within Rviz, add a pointcloud2 and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.5 and saved a new default config or saved a config for that excercise).
+
+ 1. When you are done viewing the results you can go back and change the"setClusterTolerance", "setMinClusterSize" and "setMaxClusterSize" values 
+```
+  ec.setClusterTolerance (0.02); // 2cm
+  ec.setMinClusterSize (300);
+  ec.setMaxClusterSize (10000);
+```
+  and view the results again. <<BR>>
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. 
+
+ 1. When you are satisfied with the cluster extraction results, go to terminal 1 and CRTL-C to kill the node. There is no need to close or kill the other terminals/nodes. 
+'''[[../4.5e|Continue Coding Perception Pipeline]]'''
+
+
+
+
+
+### 2.5 Sub-Task 5 Other Filters/Options (optional)
+#### 2.5.1 Create a CropBox Filter
+
+ 1. Step 1 Change code: <<BR>>
+  This method is similar to the passthrough filter from Sub-Task 2, but instead of using three passthrough filters in series, you can use one CropBox filter. Documentation on the CropBox filter can be found [[http://docs.pointclouds.org/trunk/a00244.html#a8fe11bc1a3cde83535ef702d42eacf3a|here]].<<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * Fill Code: CROPBOX (OPTIONAL)
+   * Instead of three passthrough filters, the cropbox filter can be used
+   * The user should choose one or the other method
+   * ========================================*/
+```
+   This CropBox filter should replace your passthrough filters, you may delete or comment the passthrough filters.  Follow along with the general PCL filter usage from exercises 4.5a-4.5d. There is not PCL tutorial to guide you only the PCL documentation at the link above. The general setup will be the same (set the output, declare instance of filter, set input, set parameters, and filter).
+
+Set the output cloud:
+```
+  pcl::PointCloud<pcl::PointXYZ> xyz_filtered_cloud;
+```
+Declare instance of filter:
+
+```
+  pcl::CropBox<pcl::PointXYZ> crop;
+```
+Set input:
+```
+  crop.setInputCloud(cloud_voxel_filtered);
+```
+Set parameters - looking at documentation, CropBox takes an Eigen Vector4f as inputs for max and min values:
+```
+  Eigen::Vector4f min_point = Eigen::Vector4f(x_filter_min, y_filter_min, z_filter_min, 0);<<BR>>
+  Eigen::Vector4f max_point = Eigen::Vector4f(x_filter_max, y_filter_max, z_filter_max, 0);<<BR>>
+  crop.setMin(min_point);<<BR>>
+  crop.setMax(max_point);<<BR>>
+```
+Filter:
+```
+  crop.filter(xyz_filtered_cloud);
+```
+
+ If you delete or comment the passthrough filters and have already written the plane segmentation code, then make sure you update the name of the cloud you are passing into the plane segmentation. Replace zf_cloud with xyz_filtered_cloud:
+```
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cropped_cloud(new pcl::PointCloud<pcl::PointXYZ>(xyz_filtered_cloud));
+```
+
+ 1. Step 2 Update Publisher within perception_node.cpp, find section
+```
+  /* ========================================
+   * CONVERT POINTCLOUD PCL->ROS
+   * PUBLISH CLOUD
+   * Fill Code: UPDATE AS NECESSARY
+   * ========================================*/
+```
+  
+  Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. <<BR>>
+Change:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+  pcl::toROSMsg(zf_cloud, *pc2_cloud);
+```
+to:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>
+  pcl::toROSMsg(xyz_filtered_cloud, *pc2_cloud);
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
+#### 2.5.2 Create a Statistical Outlier Removal
+
+ 1. Step 1 Change code: <<BR>>
+  This method does not necessarily add complexity or information to our end result, but it is often useful. A tutorial can be found [[http://pointclouds.org/documentation/tutorials/statistical_outlier.php#statistical-outlier-removal|here]].<<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * Fill Code: STATISTICAL OUTLIER REMOVAL (OPTIONAL)
+   * ========================================*/
+```
+  Follow along with the general PCL filter usage from exercises 4.5a-4.5d. The general setup will be the same (set the output, declare instance of filter, set input, set parameters, and filter).
+
+Set the output cloud:
+
+```
+  pcl::PointCloud<pcl::PointXYZ>::Ptr cluster_cloud_ptr= clusters.at(0);<<BR>>
+  pcl::PointCloud<pcl::PointXYZ>::Ptr sor_cloud_filtered(new pcl::PointCloud<pcl::PointXYZ>);
+```
+Declare instance of filter:
+
+```
+  pcl::StatisticalOutlierRemoval<pcl::PointXYZ> sor;
+```
+Set input:
+```
+  sor.setInputCloud (cluster_cloud_ptr);
+```
+Set parameters - looking at documentation, CropBox takes an Eigen Vector4f as inputs for max and min values:
+```
+  sor.setMeanK (50);<<BR>>
+  sor.setStddevMulThresh (1.0);
+```
+Filter:
+```
+  sor.filter (*sor_cloud_filtered);
+```
+
+ 1. Step 2 Update Publisher within perception_node.cpp, find section
+```
+  /* ========================================
+   * CONVERT POINTCLOUD PCL->ROS
+   * PUBLISH CLOUD
+   * Fill Code: UPDATE AS NECESSARY
+   * ========================================*/
+```
+  
+  Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. <<BR>>
+Change:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+  pcl::toROSMsg(*cloud_f, *pc2_cloud);
+```
+to:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+  pcl::toROSMsg(*sor_cloud_filtered, *pc2_cloud);
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
+
+#### 2.5.3 Create a Broadcast Transform
+
+While this is not a filter method, it is directly related to the final project (the capstone project during the training class), so if you have the time, you should implement this to get a better understanding of how the demo works. 
+ 1. Step 1 Change/Insert code: <<BR>>
+  Transforms are used to convey relations between two frames of reference or coordinate systems. In our demo, the AR tag detection software pipeline broadcasts a transform based on the position and orientation of the AR tag. A separate node then listens for that transform in order to identify the position/orientation of the box for grasping. <<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * BROADCAST TRANSFORM (OPTIONAL)
+   * ========================================*/
+```
+
+  Follow along with the [[http://wiki.ros.org/tf/Tutorials/Writing%20a%20tf%20broadcaster%20%28C%2B%2B%29|ROS tutorial]]. The important modifications to make are within the setting of the position and orientation information (setOrigin( tf::Vector3(msg->x, msg->y, 0.0) ), and setRotation(q) ). Click the Comments link for help.Create a transform:
+```
+
+  static tf::TransformBroadcaster br;<<BR>>
+  tf::Transform part_transform;<<BR>>
+  //Here in the tf::Vector3(x,y,z) x,y, and z should be calculated based on the pointcloud filtering results<<BR>>
+  part_transform.setOrigin( tf::Vector3(sor_cloud_filtered->at(1).x, sor_cloud_filtered->at(1).y, sor_cloud_filtered->at(1).z) );<<BR>>
+  tf::Quaternion q;<<BR>>
+  q.setRPY(0, 0, 0);<<BR>>
+  part_transform.setRotation(q);
+```
+Remember that when you set the origin or set the rpy, this is where you should use the results from all the filters you've applied. At this point the origin is set arbitrarily to the first point within. Broadcast that transform:
+```
+  br.sendTransform(tf::StampedTransform(part_transform, ros::Time::now(), world_frame, "part"));
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+#### 2.5.4 Create a Polygonal Segmentation
+This method was included primarily to have something that ties in directly to the demo that you will be programming in session 5. This demo uses AR tag perception, but also collision avoidance. The collision avoidance uses a pointcloud to actively determine where the obstacles are. However, becuase the part itself is within the scene, we must subtract the points that comprise the part in order to remove these points from becoming a collision object (which will then make a grasp impossible due to the object colliding with itself).
+
+ 1. Step 1 Change code: <<BR>>
+
+  This method is similar to the plane segmentation from Sub-Task 3, but instead of segmenting out a plane, you can segment and remove a prism. Documentation on the PCL Polygonal Segmentation can be found [[http://docs.pointclouds.org/trunk/a00358.html|here]]. The goal in using this filter for this demo is to remove the points that correspond to the object of interest (because the collision/path planning requires it). So this particular filter is applied to the entire point cloud, but only after we know the position/orientation of the box. <<BR>>
+  Within perception_node.cpp, find section
+```
+  /* ========================================
+   * Fill Code: POLYGONAL SEGMENTATION (OPTIONAL)
+   * ========================================*/
+```
+
+Set the input cloud:
+
+```
+  pcl::PointCloud<pcl::PointXYZ>::Ptr sensor_cloud_ptr (new pcl::PointCloud<pcl::PointXYZ>(cloud));
+```
+Declare instance of filter:
+
+```
+  pcl::ExtractPolygonalPrismData<pcl::PointXYZ> prism;
+```
+Set input and output:
+```
+  prism.setInputCloud(sensor_cloud_ptr);
+  pcl::PointIndices::Ptr pt_inliers (new pcl::PointIndices());
+```
+Set parameters - looking at documentation, ExtractPolygonalPrismData takes a polygon pointcloud as input */
+```
+  // create prism surface
+  double box_length=0.25;
+  double box_width=0.25;
+  pick_surface_cloud_ptr->width = 5;
+  pick_surface_cloud_ptr->height = 1;
+  pick_surface_cloud_ptr->points.resize(5);
+
+  pick_surface_cloud_ptr->points[0].x = 0.5f*box_length;
+  pick_surface_cloud_ptr->points[0].y = 0.5f*box_width;
+  pick_surface_cloud_ptr->points[0].z = 0;
+
+  pick_surface_cloud_ptr->points[1].x = -0.5f*box_length;
+  pick_surface_cloud_ptr->points[1].y = 0.5f*box_width;
+  pick_surface_cloud_ptr->points[1].z = 0;
+
+  pick_surface_cloud_ptr->points[2].x = -0.5f*box_length;
+  pick_surface_cloud_ptr->points[2].y = -0.5f*box_width;
+  pick_surface_cloud_ptr->points[2].z = 0;
+
+  pick_surface_cloud_ptr->points[3].x = 0.5f*box_length;
+  pick_surface_cloud_ptr->points[3].y = -0.5f*box_width;
+  pick_surface_cloud_ptr->points[3].z = 0;
+
+  pick_surface_cloud_ptr->points[4].x = 0.5f*box_length;
+  pick_surface_cloud_ptr->points[4].y = 0.5f*box_width;
+  pick_surface_cloud_ptr->points[4].z = 0;
+
+  Eigen::Affine3d eigen3d;
+  tf::transformTFToEigen(part_transform,eigen3d);
+  pcl::transformPointCloud(*pick_surface_cloud_ptr,*pick_surface_cloud_ptr,Eigen::Affine3f(eigen3d));
+
+  prism.setInputPlanarHull( pick_surface_cloud_ptr);
+```
+Segment:
+```
+  prism.segment(*pt_inliers);
+```
+
+  Remember that after you use the segmentation algorithme that you either want to include or exclude the segmented points using an index extraction. 
+
+
+Set the output cloud:
+```
+  pcl::PointCloud<pcl::PointXYZ>::Ptr prism_filtered_cloud (new pcl::PointCloud<pcl::PointXYZ>);
+```
+Declare instance of filter:
+
+```
+  pcl::ExtractIndices<pcl::PointXYZ> extract_ind;
+```
+Set input:
+```
+  extract_ind.setInputCloud(sensor_cloud_ptr);<<BR>>
+  extract_ind.setIndices(pt_inliers);
+```
+Set parameters - looking at documentation, ExtractPolygonalPrismData takes a polygon pointcloud as input:
+```
+  extract_ind.setNegative(true);
+```
+Filter:
+```
+  extract_ind.filter(*prism_filtered_cloud);;
+```
+
+
+ 1. Step 2 Update Publisher within perception_node.cpp, find section
+```
+  /* ========================================
+   * CONVERT POINTCLOUD PCL->ROS
+   * PUBLISH CLOUD
+   * Fill Code: UPDATE AS NECESSARY
+   * ========================================*/
+```
+  
+  Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. Hint: If following the PCL tutorial, you will have a vector of sensor_msgs::PointCloud2; you can just publish the first one.<<BR>>
+Change:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+  pcl::toROSMsg(*sor_cloud_filtered, *pc2_cloud);
+```
+to:
+```
+  sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+  pcl::toROSMsg(*prism_filtered_cloud, *pc2_cloud);
+```
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
+#### 2.5.5 Write a launch file
+
+While this is not a filter method, it is useful when using PCL or other perception methods because of the number of parameters used in the differend methods.  
+ 1. Step 1 Change/Insert code: <<BR>>
+  If you are really awesome and read the Task 1 write-up thouroughly, you will note that it was suggested that you put your parameters in one place. <<BR>>
+  Within perception_node.cpp, find section
+```
+  /*
+   * SET UP PARAMETERS (COULD TO BE INPUT FROM LAUNCH FILE/TERMINAL)
+   */
+```
+
+  Ideally, as the given parameter examples showed, you would declare a parameter of a certain type (std::string frame;), then assign a value for that parameter (frame="some_name";).  Below is an example of some of the parameters you could have set.
+```
+  world_frame="camera_depth_optical_frame";
+  camera_frame="kinect_link";
+  cloud_topic="camera/depth_registered/points";
+  voxel_leaf_size=0.001f;
+  x_filter_min=-2.5;
+  x_filter_max=2.5;
+  y_filter_min=-2.5;
+  y_filter_max=2.5;
+  z_filter_min=-2.5;
+  z_filter_max=1.0;
+  plane_max_iter=50;
+  plane_dist_thresh=0.05;
+  cluster_tol=0.02;
+  cluster_min_size=100;
+  cluster_max_size=50000;
+```
+
+  If you took this step, you will be in great shape to convert what you have into something that can be input from a launch file, or yaml file. You will want to use the "getParam" method as described in this [[http://wiki.ros.org/roscpp_tutorials/Tutorials/Parameters|tutorial]]. Get params from ros parameter server/launch file:
+```
+  priv_nh_.getParam("cloud_topic", cloud_topic);
+  priv_nh_.getParam("world_frame", world_frame);
+  priv_nh_.getParam("camera_frame", camera_frame);
+  priv_nh_.getParam("voxel_leaf_size", voxel_leaf_size);
+  priv_nh_.getParam("x_filter_min", x_filter_min);
+  priv_nh_.getParam("x_filter_max", x_filter_max);
+  priv_nh_.getParam("y_filter_min", y_filter_min);
+  priv_nh_.getParam("y_filter_max", y_filter_max);
+  priv_nh_.getParam("z_filter_min", z_filter_min);
+  priv_nh_.getParam("z_filter_max", z_filter_max);
+  priv_nh_.getParamCached("plane_max_iterations", plane_max_iter);
+  priv_nh_.getParamCached("plane_distance_threshold", plane_dist_thresh);
+  priv_nh_.getParam("cluster_tolerance", cluster_tol);
+  priv_nh_.getParam("cluster_min_size", cluster_min_size);
+  priv_nh_.getParam("cluster_max_size", cluster_max_size);
+```
+  Once you've done this, you can either delete or comment out your hard-coded values. 
+
+ 1. Step 3 Compile: Presumably you are in the 4.5 directory. Run
+```
+catkin build
+```
+
+ 1. Step 4 Write launch file.
+  Using gedit or some other text editor, make a new file (processing_node.launch) and put the following in it. 
+```
+<launch>
+  <node name="processing_node" pkg="lesson_perception" type="perception_node" output="screen">  
+    <rosparam>
+      cloud_topic: "kinect/depth_registered/points"
+      world_frame: "world_frame"
+      camera_frame: "kinect_link"
+      voxel_leaf_size: 0.001 <!-- mm -->
+      x_filter_min: -2.5 <!-- m -->
+      x_filter_max: 2.5 <!-- m -->
+      y_filter_min: -2.5 <!-- m -->
+      y_filter_max: 2.5 <!-- m -->
+      z_filter_min: -2.5 <!-- m -->
+      z_filter_max: 2.5 <!-- m -->
+      plane_max_iterations: 100
+      plane_distance_threshold: 0.03
+      cluster_tolerance: 0.02
+      cluster_min_size: 250
+      cluster_max_size: 500000
+    </rosparam>
+  </node>
+</launch>
+```
+
+##### 2.5.5.1 Sub-Task 5a Viewing Results
+ 1. Follow your normal process with multiple terminals <<BR>>
+  See [[../4.6a| SubTask 1a Step 1]] to start up the necessary terminals from scratch.
+
+ 1. OR run $training_ref 4.5 for each terminal (and use the provided rviz config file and launch file)
+  In terminal 4:
+```
+roscore
+```
+  In terminal 3:
+```
+rosbag play -l PointCloud_Training_Data.bag
+```
+  In terminal 2:
+```
+rosrun rviz rviz -d `rospack find lesson_perception`/launch/lesson_perception.rviz 
+```
+  In terminal 1:
+```
+roslaunch lesson_perception processing_node.launch
+```
+
+ 1. When you are satisfied with the results, go to each terminal and CTRL-C. We're all done! So it's best to make sure everything is wrapped up and closed. 
+
 <center>
 
 | [< Prev](Introduction-to-Perception) | [Home](ROS-Industrial-(Kinetic)-Training-Exercises) |
