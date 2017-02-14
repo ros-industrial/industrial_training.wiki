@@ -149,7 +149,26 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
     ac_.waitForResult();
     ROS_INFO("Done");
    ```
-15. To test your new code, add the Descartes node to the setup launch file and then run your main workcell node.   
+
+### 5.4 Test Full Application
+
+1. Create a new `setup.launch` file (in `workcell_support` package) that brings up everything except your workcell_node:
+
+   ``` xml
+   <include file="$(find myworkcell_moveit_config)/launch/myworkcell_planning_execution.launch"/>
+   <node name="fake_ar_publisher" pkg="myworkcell_core" type="fake_ar_publisher" />
+   <node name="vision_node" type="vision_node" pkg="myworkcell_core" output="screen"/>
+   <node name="descartes_node" type="descartes_node" pkg="myworkcell_core" output="screen"/>
+   ```
+
+1. Run the new setup file, then your main workcell node:
+
+   ``` bash
+   roslaunch myworkcell_support setup.launch
+   rosrun myworkcell_core myworkcell_node
+   ```
+
+### 5.5 Hints and Help
 
 Hints:
  * The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
