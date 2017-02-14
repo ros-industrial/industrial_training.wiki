@@ -36,9 +36,10 @@ Left to you are the details of:
  2. Translating those paths into something Descartes can understand.
 
 To proceed:
- 1. Clone Descartes repository into your workspace src/ directory.
+ 1. Clone the Descartes repository into your workspace src/ directory.
      
      ```bash
+     cd ~/catkin_ws/src
      git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
      ```
 
@@ -46,7 +47,7 @@ To proceed:
  2. Copy over the `ur5_demo_descartes` package into your workspace src/ directory.
 
      ```bash
-     cp -r /home/ros-industrial/industrial_training/exercises/4.1/src/ur5_demo_descartes .
+     cp -r ~/industrial_training/exercises/4.1/src/ur5_demo_descartes .
      ```
 
  3. Copy over the `descartes_node_unfinished.cpp` into your core package's src/ folder and rename it `descartes_node.cpp`.
