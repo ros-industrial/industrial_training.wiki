@@ -54,7 +54,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
    1. Add the appropriate "include" reference to allow use of the `MoveGroupInterface`:
       
       ```c++
-      #include <moveit/move_group_interface/move_group.h>
+      #include <moveit/move_group_interface/move_group_interface.h>
       ``` 
 
    1. Create a `moveit::planning_interface::MoveGroupInterface` object in the `ScanNPlan` class's `start()` method. It has a single constructor that takes the name of the planning group you defined when creating the workcell moveit package (“manipulator”).
