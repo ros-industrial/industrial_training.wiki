@@ -156,7 +156,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
 
    ``` xml
    <include file="$(find myworkcell_moveit_config)/launch/myworkcell_planning_execution.launch"/>
-   <node name="fake_ar_publisher" pkg="myworkcell_core" type="fake_ar_publisher" />
+   <node name="fake_ar_publisher" pkg="fake_ar_publisher" type="fake_ar_publisher" />
    <node name="vision_node" type="vision_node" pkg="myworkcell_core" output="screen"/>
    <node name="descartes_node" type="descartes_node" pkg="myworkcell_core" output="screen"/>
    ```
