@@ -414,8 +414,9 @@ The task of filling in the middle section containing the perception algorithms i
      * ========================================*/
     ```
   
-    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. Hint: If following the PCL tutorial, you will have a vector of sensor_msgs::PointCloud2; you can just publish the first one.<<BR>>
-Change:
+    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. Hint: If following the PCL tutorial, you will have a vector of sensor_msgs::PointCloud2; you can just publish the first one.
+    
+    Change:
     ```c++
     object_pub.publish(pc2_cloud);
     ```
@@ -498,10 +499,10 @@ Change:
     ```
     Set parameters - looking at documentation, CropBox takes an Eigen Vector4f as inputs for max and min values:
     ```c++
-    Eigen::Vector4f min_point = Eigen::Vector4f(x_filter_min, y_filter_min, z_filter_min, 0);<<BR>>
-    Eigen::Vector4f max_point = Eigen::Vector4f(x_filter_max, y_filter_max, z_filter_max, 0);<<BR>>
-    crop.setMin(min_point);<<BR>>
-    crop.setMax(max_point);<<BR>>
+    Eigen::Vector4f min_point = Eigen::Vector4f(x_filter_min, y_filter_min, z_filter_min, 0);
+    Eigen::Vector4f max_point = Eigen::Vector4f(x_filter_max, y_filter_max, z_filter_max, 0);
+    crop.setMin(min_point);
+    crop.setMax(max_point);
     ```
     Filter:
     ```c++
@@ -522,15 +523,16 @@ Change:
      * ========================================*/
     ```
   
-    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. <<BR>>
-Change:
+    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2.
+    
+    Change:
     ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(zf_cloud, *pc2_cloud);
     ```
     to:
     ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>
+    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(xyz_filtered_cloud, *pc2_cloud);
     ```
 
@@ -555,7 +557,7 @@ Change:
 
     Set the output cloud:
     ```c++
-    pcl::PointCloud<pcl::PointXYZ>::Ptr cluster_cloud_ptr= clusters.at(0);<<BR>>
+    pcl::PointCloud<pcl::PointXYZ>::Ptr cluster_cloud_ptr= clusters.at(0);
     pcl::PointCloud<pcl::PointXYZ>::Ptr sor_cloud_filtered(new pcl::PointCloud<pcl::PointXYZ>);
     ```
     Declare instance of filter:
@@ -568,7 +570,7 @@ Change:
     ```
     Set parameters - looking at documentation, CropBox takes an Eigen Vector4f as inputs for max and min values:
     ```c++
-    sor.setMeanK (50);<<BR>>
+    sor.setMeanK (50);
     sor.setStddevMulThresh (1.0);
     ```
     Filter:
@@ -585,15 +587,16 @@ Change:
      * ========================================*/
     ```
   
-    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. <<BR>>
-Change:
+    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2.
+    
+    Change:
     ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(*cloud_f, *pc2_cloud);
     ```
     to:
     ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(*sor_cloud_filtered, *pc2_cloud);
     ```
 
@@ -609,7 +612,8 @@ Change:
 
 While this is not a filter method, it is directly related to the final project (the capstone project during the training class), so if you have the time, you should implement this to get a better understanding of how the demo works. 
  1. Change/Insert code
-    Transforms are used to convey relations between two frames of reference or coordinate systems. In our demo, the AR tag detection software pipeline broadcasts a transform based on the position and orientation of the AR tag. A separate node then listens for that transform in order to identify the position/orientation of the box for grasping. <<BR>>
+    Transforms are used to convey relations between two frames of reference or coordinate systems. In our demo, the AR tag detection software pipeline broadcasts a transform based on the position and orientation of the AR tag. A separate node then listens for that transform in order to identify the position/orientation of the box for grasping.
+
     Within perception_node.cpp, find section
     ```c++
     /* ========================================
@@ -619,12 +623,12 @@ While this is not a filter method, it is directly related to the final project (
 
     Follow along with the [ROS tutorial](http://wiki.ros.org/tf/Tutorials/Writing%20a%20tf%20broadcaster%20%28C%2B%2B%29). The important modifications to make are within the setting of the position and orientation information (setOrigin( tf::Vector3(msg->x, msg->y, 0.0) ), and setRotation(q) ). Create a transform:
     ```c++
-    static tf::TransformBroadcaster br;<<BR>>
-    tf::Transform part_transform;<<BR>>
+    static tf::TransformBroadcaster br;
+    tf::Transform part_transform;
     //Here in the tf::Vector3(x,y,z) x,y, and z should be calculated based on the pointcloud filtering results
     // part_transform.setOrigin( tf::Vector3(sor_cloud_filtered->at(1).x, sor_cloud_filtered->at(1).y, sor_cloud_filteredat(1).z) );
-    tf::Quaternion q;<<BR>>
-    q.setRPY(0, 0, 0);<<BR>>
+    tf::Quaternion q;
+    q.setRPY(0, 0, 0);
     part_transform.setRotation(q);
     ```
     Remember that when you set the origin or set the rpy, this is where you should use the results from all the filters you've applied. At this point the origin is set arbitrarily to the first point within. Broadcast that transform:
@@ -642,7 +646,8 @@ This method was included primarily to have something that ties in directly to th
 
  1. Change code
 
-    This method is similar to the plane segmentation from Sub-Task 3, but instead of segmenting out a plane, you can segment and remove a prism. Documentation on the PCL Polygonal Segmentation can be found [|here](http://docs.pointclouds.org/trunk/a00358.html). The goal in using this filter for this demo is to remove the points that correspond to the object of interest (because the collision/path planning requires it). So this particular filter is applied to the entire point cloud, but only after we know the position/orientation of the box. <<BR>>
+    This method is similar to the plane segmentation from Sub-Task 3, but instead of segmenting out a plane, you can segment and remove a prism. Documentation on the PCL Polygonal Segmentation can be found [|here](http://docs.pointclouds.org/trunk/a00358.html). The goal in using this filter for this demo is to remove the points that correspond to the object of interest (because the collision/path planning requires it). So this particular filter is applied to the entire point cloud, but only after we know the position/orientation of the box.
+
     Within perception_node.cpp, find section
     ```c++
     /* ========================================
@@ -716,7 +721,7 @@ This method was included primarily to have something that ties in directly to th
     ```
     Set input:
     ```c++
-    extract_ind.setInputCloud(sensor_cloud_ptr);<<BR>>
+    extract_ind.setInputCloud(sensor_cloud_ptr);
     extract_ind.setIndices(pt_inliers);
     ```
     Set parameters - looking at documentation, ExtractPolygonalPrismData takes a polygon pointcloud as input:
@@ -737,15 +742,15 @@ This method was included primarily to have something that ties in directly to th
      * ========================================*/
     ```
   
-    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. Hint: If following the PCL tutorial, you will have a vector of sensor_msgs::PointCloud2; you can just publish the first one.<<BR>>
+    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. Hint: If following the PCL tutorial, you will have a vector of sensor_msgs::PointCloud2; you can just publish the first one.
 Change:
     ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(*sor_cloud_filtered, *pc2_cloud);
     ```
     to:
     ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);<<BR>>
+    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(*prism_filtered_cloud, *pc2_cloud);
     ```
 
@@ -760,7 +765,8 @@ Change:
 
 While this is not a filter method, it is useful when using PCL or other perception methods because of the number of parameters used in the different methods.  
  1. Change/Insert code
-    If you are really awesome and read the Task 1 write-up thoroughly, you will note that it was suggested that you put your parameters in one place. <<BR>>
+    If you are really awesome and read the Task 1 write-up thoroughly, you will note that it was suggested that you put your parameters in one place.
+
     Within perception_node.cpp, find section
     ```c++
     /*
