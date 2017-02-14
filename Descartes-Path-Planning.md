@@ -35,7 +35,7 @@ Left to you are the details of:
  1. Defining a series of Cartesian poses that comprise a robot “path”.
  2. Translating those paths into something Descartes can understand.
 
-To proceed:
+### 5.1 Setup workspace
  1. Clone the Descartes repository into your workspace src/ directory.
      
      ```bash
@@ -53,31 +53,16 @@ To proceed:
  3. Copy over the `descartes_node_unfinished.cpp` into your core package's src/ folder and rename it `descartes_node.cpp`.
 
      ```bash
-     cp /home/ros-industrial/industrial_training/exercises/4.1/src/descartes_node_unfinished.cpp descartes_node.cpp
+     cp ~/industrial_training/exercises/4.1/src/descartes_node_unfinished.cpp myworkcell_core/src/descartes_node.cpp
      ```
 
- 4.	Add dependencies in the CMakeLists.txt & package.xml files:
-    * CMakeLists.txt:  
-     
-       ```cmake
-       ur5_demo_descartes
-       descartes_trajectory
-       descartes_planner
-       descartes_utilities
-       ```
-    * package.xml:
-       
-       ```xml
-       <build_depend>ur5_demo_descartes</build_depend>
-       <build_depend>descartes_trajectory</build_depend>
-       <build_depend>descartes_planner</build_depend>
-       <build_depend>descartes_utilities</build_depend>
-       <run_depend>ur5_demo_descartes</run_depend>
-       <run_depend>descartes_trajectory</run_depend>
-       <run_depend>descartes_planner</run_depend>
-       <run_depend>descartes_utilities</run_depend>
-       ```
- 5. Add a new executable for descartes_node.cpp in the core package's CMakeLists.txt.
+ 4. Add dependencies for the following packages in the `CMakeLists.txt` & `package.xml` files.  As in previous exercises, there are typically 2 lines to add to each file for each dependency package.
+    * `ur5_demo_descartes`
+    * `descartes_trajectory`
+    * `descartes_planner`
+    * `descartes_utilities`
+
+ 5. Create rules in the `workcell_core` package's `CMakeLists.txt` to build a new node called `descartes_node`.  As in previous exercises, add these lines near similar lines in the template file (not as a block as shown below).
      
      ```cmake
      add_executable(descartes_node src/descartes_node.cpp)
@@ -85,25 +70,29 @@ To proceed:
      target_link_libraries(descartes_node ${catkin_LIBRARIES})
      ```
 
- 6. Next copy over the `PlanCartesianPath.srv` into the core package's srv/ directory.
-     
-     ```bash
-     cp /home/ros-industrial/industrial_training/exercises/4.1/srv/PlanCartesianPath.srv .
+### 5.2 Complete Descartes Node
+
+We will create a Service interface to execute the Descartes planning algorithm.
+
+ 1. Define a new service named `PlanCartesianPath.srv` in the `workcell_core` package's `srv/` directory.  This service takes the central target position and computes a joint trajectory to trace the target edges.
+
+     ```
+     # request
+     geometry_msgs/Pose pose
+
+     ---
+
+     # response
+     trajectory_msgs/JointTrajectory trajectory
      ```
 
- 7. Add the service below to the `add_service_file()` in the core package's CMakeLists.txt file.
-
-     ```cmake
-     PlanCartesianPath.srv
-     ```
+ 2. Add the newly-created service file to the `add_service_file()` rule in the package's `CMakeLists.txt`.
      
- 8. Add the dependency below to both the `find_package()` and `generate_messages()` in the core package's CMakeLists.txt file.
+ 3. Since our new service references a message type from another package, we'll need to add that other package as a dependency in the `workcell_core` `CMakeLists.txt` (3 lines) and `package.xml` (2 lines) files.  
 
-     ```cmake
-     trajectory_msgs
-     ``` 
+ 4. Search for the TODO commands in the Descartes node file and expand on those areas.
 
- 9. Search for the TODO commands in the Descartes node file and expand on those areas.
+### 5.3 Update Workcell Node
 
  10. When the Descartes node is complete, we now want to invoke its logic by adding a new `ServiceClient` to the primary workcell node. The result of this service is a joint trajectory that we must then execute on the robot. This can be accomplished in many ways; here we will use a ROS action.
 
