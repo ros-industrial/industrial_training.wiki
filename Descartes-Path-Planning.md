@@ -90,7 +90,15 @@ We will create a Service interface to execute the Descartes planning algorithm.
      
  3. Since our new service references a message type from another package, we'll need to add that other package (`trajectory_msgs`) as a dependency in the `workcell_core` `CMakeLists.txt` (3 lines) and `package.xml` (2 lines) files.  
 
- 4. Search for the TODO commands in the Descartes node file and expand on those areas.
+ 4. Review `descartes_node.cpp` to understand the code structure.  In particular, the `planPath` method outlines the main sequence of steps.
+
+ 5. Search for the TODO commands in the Descartes node file and expand on those areas.
+   1. In `makeToolPoses`, generate the remaining 3 sides of a path tracing the outside of our "AR Marker" target part.
+   1. In `makeDescartesTrajectory`, convert the path you created into a Descartes Trajectory, one point at a time.
+     _Don't forget to transform each nominal point by the specified reference pose: `ref * point`_
+   1. In `makeTolerancedCartesianPoint`, create a `new AxialSymmetricPt` from the given pose.
+     * See [here](http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html) for more documentation on this point type
+     * Allow the point to be symmetric about the Z-axis (`AxialSymmetricPt::Z_AXIS`), with an increment of 90 degrees (PI/2 radians)
 
 ### 5.3 Update Workcell Node
 
