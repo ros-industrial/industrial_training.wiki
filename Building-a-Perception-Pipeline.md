@@ -967,7 +967,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
 
     In terminal 2:
     ```bash
-    rosrun rviz rviz
+    rosrun rviz rviz -d `rospack find lesson_perception`/launch/lesson_perception.rviz
     ```
 
     In terminal 1:
