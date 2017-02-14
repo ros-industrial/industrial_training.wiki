@@ -158,7 +158,7 @@ voxel_filter.setLeafSize (float(0.002), float(0.002), float(0.002));
    * ========================================*/
 ```
   Change
-  {{{
+```
   sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
   pcl::toROSMsg(*cloud_voxel_filter, *pc2_cloud);
 ```
