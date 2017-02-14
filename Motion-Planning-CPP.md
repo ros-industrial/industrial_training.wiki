@@ -79,6 +79,13 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
     roslaunch myworkcell_core workcell.launch
     ```
 
+ 4. More to explore...
+    * Add a "Marker" display of topic "/ar_pose_visual" to confirm that the final robot position matches the position published by `fake_ar_publisher`
+    * Try repeating the motion planning sequence:
+      1. Use the MoveIt rviz interface to move the arm back to the "allZeros" position
+      1. Ctrl+C the `workcell.launch` file, then rerun
+    * Try updating the `workcell_node`'s `start` method to automatically move back to the `allZeros` position after moving to the AR_target position.  See [here](http://docs.ros.org/kinetic/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html) for a list of `move_group`'s available methods.
+    * Try moving to an "approach position" located a few inches away from the target position, prior to the final move-to-target.
 <center>
 
 | [[< Prev|Motion-Planning-RVIZ]] | [[Next >|Descartes-Path-Planning]] |
