@@ -626,7 +626,7 @@ While this is not a filter method, it is directly related to the final project (
     static tf::TransformBroadcaster br;
     tf::Transform part_transform;
     //Here in the tf::Vector3(x,y,z) x,y, and z should be calculated based on the pointcloud filtering results
-    // part_transform.setOrigin( tf::Vector3(sor_cloud_filtered->at(1).x, sor_cloud_filtered->at(1).y, sor_cloud_filteredat(1).z) );
+    part_transform.setOrigin( tf::Vector3(sor_cloud_filtered->at(1).x, sor_cloud_filtered->at(1).y, sor_cloud_filteredat(1).z) );
     tf::Quaternion q;
     q.setRPY(0, 0, 0);
     part_transform.setRotation(q);
