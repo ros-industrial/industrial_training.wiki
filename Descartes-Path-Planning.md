@@ -139,7 +139,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
     }
     ```
 
- 5. Continue adding the following lines, to execute that path with the action server:
+ 5. Continue adding the following lines, to execute that path by sending an action directly to the action server (bypassing MoveIt):
     ```c++
     // Execute path
     ROS_INFO("Got cart path, executing");
