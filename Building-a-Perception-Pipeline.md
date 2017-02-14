@@ -5,6 +5,12 @@
 ## 1. Intro
 Most of the infrastructure for a ros node has already been completed for you; the focus of this exercise is the perception algorithms/pipleline. The CMakelists.txt and package.xml are complete and an executable has been provided. You could run the executable as is, but you would get errors. At this time we will explore the source code that has been provided - browse the provided perception_node.cpp file. The following are highlights of what is included.
 
+Setup your new Perception Pipeline workspace:
+```
+cp -r ~/industrial_training/exercises/perception_ws ~
+cd ~/perception_ws/
+```
+
  1. Headers:
 
  1. int main():
@@ -34,12 +40,6 @@ So it seems that a lot has been done! Should be easy to finish up... All you nee
 
 ## 2. Primary Task: Filling in the blanks
 The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task page, but all steps  should be completed in order to consider Exercise 4.5 complete.
-
-Setup your new Perception Pipeline workspace:
-```
-cp -r ~/industrial_training/exercises/perception_ws ~
-cd ~/perception_ws
-```
 
 ### 2.1 Sub-Task 1 Implement Voxel Filter
  1. Step 1 Change code: <<BR>>
@@ -552,7 +552,7 @@ While this is not a filter method, it is directly related to the final project (
    * ========================================*/
 ```
 
-  Follow along with the [[http://wiki.ros.org/tf/Tutorials/Writing%20a%20tf%20broadcaster%20%28C%2B%2B%29|ROS tutorial]]. The important modifications to make are within the setting of the position and orientation information (setOrigin( tf::Vector3(msg->x, msg->y, 0.0) ), and setRotation(q) ). Click the Comments link for help.Create a transform:
+  Follow along with the [[http://wiki.ros.org/tf/Tutorials/Writing%20a%20tf%20broadcaster%20%28C%2B%2B%29|ROS tutorial]]. The important modifications to make are within the setting of the position and orientation information (setOrigin( tf::Vector3(msg->x, msg->y, 0.0) ), and setRotation(q) ). Create a transform:
 ```
 
   static tf::TransformBroadcaster br;<<BR>>
