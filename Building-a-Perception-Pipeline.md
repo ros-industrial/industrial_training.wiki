@@ -37,7 +37,7 @@ The task of filling in the middle section containing the perception algorithms i
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-Perception) | [Home](https://github.com/ros-industrial/industrial_training/wiki/ROS-Industrial-(Kinetic)-Training-Exercises) |
+| [< Prev](Introduction-to-Perception) | [Home](ROS-Industrial-(Kinetic)-Training-Exercises) |
 |:---  | ---:|
 
 </center> 
