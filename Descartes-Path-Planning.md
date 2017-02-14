@@ -141,7 +141,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
 
  5. Continue adding the following lines, to execute that path with the action server:
     ```c++
-    //     Execute path
+    // Execute path
     ROS_INFO("Got cart path, executing");
     control_msgs::FollowJointTrajectoryGoal goal;
     goal.trajectory = cartesian_srv.response.trajectory;
