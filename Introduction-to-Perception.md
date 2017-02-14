@@ -18,7 +18,7 @@ If using virtual machine, or otherwise don't have access to hardware, you will h
     rosbag play -l ~/PointCloud_Training_Data_compressed.bag
 ```
 
-If using OpenNI (Kinect or Asus) device, launch openni driver nodes.
+If using OpenNI (Kinect or Asus) device, launch openni driver nodes. (Optional)
 ```
     roslaunch openni_launch openni.launch
 ```
