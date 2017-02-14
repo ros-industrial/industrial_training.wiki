@@ -27,31 +27,26 @@ If using OpenNI (Kinect or Asus) device, launch openni driver nodes. (Optional)
     rosrun rviz rviz
 ```
 ## 4. Set the Frame
-Set the fixed frame 
-```
-    click the text box next to the fixed frame label
-    select any camera frame
-```
-If using bag file, set fixed frame to any existing frame (world_frame is the parent frame). If using hardware, set frame to to any existing camera frame (/camera_link). 
+If using bag file, set the **Fixed Frame** to any existing frame (*world_frame* is the parent frame). If using hardware, set the frame to to any existing camera frame (*/camera_link*). 
+#### Hint:
+To change the **Fixed Frame**, click the text box to the right of the the *Fixed Frame* label in the (Top Left).
 
 ## 5. Add a Point Cloud
-Add a point cloud 2 display item and set the desired topic. 
-```
-    Select ADD at the bottom of the Displays panel
+Add a **PointCloud2** display item and set the desired topic.
 
-    Select !PointCloud2
-
-    Expand !PointCloud2, and select topic from topic drop down.
-```
-If using bag file, the desired topic is /kinect/depth_registered/points. Hardware usually defaults to /camera/depth_registered/points.
+1. Select **Add** at the bottom of the Displays panel
+2. Select **PointCloud2**
+3. Expand **PointCloud2** in the display tree, and select a topic from topic drop down.
+#### Hint:
+If using bag file, the desired topic is */kinect/depth_registered/points*. Hardware usually defaults to */camera/depth_registered/points*.
 
 ## 6. Experiment with the Various Displays for a Point Cloud
-Note: If you are going to move on to exercise 4.5, you should save over the default Rviz config, or save your new configuration.
+Note: If you are going to move on to exercise 4.3, you should save over the default Rviz config, or save your new configuration.
 
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Descartes-Path-Planning) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Building-a-Perception-Pipeline) |
+| [< Prev](Descartes-Path-Planning) | [Next >](Building-a-Perception-Pipeline) |
 |:---  | ---:|
 
 </center>
