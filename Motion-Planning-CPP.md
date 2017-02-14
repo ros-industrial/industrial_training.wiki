@@ -35,7 +35,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
           tf::Transform in_tf; 
           tf::poseMsgToTF(in, in_tf);
           tf::Quaternion flip_rot(tf::Vector3(1, 0, 0), M_PI);
-          tf::Transform flipped = in_tf * cv::Transform(flip_rot); 
+          tf::Transform flipped = in_tf * tf::Transform(flip_rot); 
           geometry_msgs::Pose out; 
           tf::poseTFToMsg(flipped, out);
           return out;
