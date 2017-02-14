@@ -76,7 +76,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
     ``` bash
     catkin build
     roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
-    roslaunch myworkcell_core workcell.launch
+    roslaunch myworkcell_support workcell.launch
     ```
 
  4. More to explore...
