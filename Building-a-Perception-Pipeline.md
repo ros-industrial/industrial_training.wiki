@@ -839,21 +839,27 @@ While this is not a filter method, it is useful when using PCL or other percepti
     ```
 
 ##### 2.5.5.1 Viewing Results
- 1. Open terminals
-    ```
+ 1. Open multiple terminals
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+
+    In terminal 4:
+    ```bash
     roscore
     ```
+
     In terminal 3:
-    ```
+    ```bash
     rosbag play -l PointCloud_Training_Data.bag
     ```
+
     In terminal 2:
+    ```bash
+    rosrun rviz rviz
     ```
-    rosrun rviz rviz -d `rospack find lesson_perception`/launch/lesson_perception.rviz 
-    ```
+
     In terminal 1:
-    ```
-    roslaunch lesson_perception processing_node.launch
+    ```bash
+    rosrun lesson_perception perception_node 
     ```
 
     When you are satisfied with the results, go to each terminal and CTRL-C.
