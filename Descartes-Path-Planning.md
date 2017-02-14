@@ -95,7 +95,7 @@ We will create a Service interface to execute the Descartes planning algorithm.
  5. Search for the TODO commands in the Descartes node file and expand on those areas.
    1. In `makeToolPoses`, generate the remaining 3 sides of a path tracing the outside of our "AR Marker" target part.
    1. In `makeDescartesTrajectory`, convert the path you created into a Descartes Trajectory, one point at a time.
-     _Don't forget to transform each nominal point by the specified reference pose: `ref * point`_
+     * _Don't forget to transform each nominal point by the specified reference pose: `ref * point`_
    1. In `makeTolerancedCartesianPoint`, create a `new AxialSymmetricPt` from the given pose.
      * See [here](http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html) for more documentation on this point type
      * Allow the point to be symmetric about the Z-axis (`AxialSymmetricPt::Z_AXIS`), with an increment of 90 degrees (PI/2 radians)
