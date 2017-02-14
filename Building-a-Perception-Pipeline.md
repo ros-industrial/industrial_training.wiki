@@ -109,7 +109,7 @@ rosrun lesson_perception perception_node
 voxel_filter.setLeafSize (float(0.002), float(0.002), float(0.002));
 ```
   and view the results again. <<BR>>
-  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. All other terminals can remain open and do not need to be shut down.  
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin build to re-compile, then rosrun lesson_perception perception_node again. All other terminals can remain open and do not need to be shut down.  
 
  1. When you are satisfied with the voxel filter, go to terminal 1 and CRTL-C to kill the node. 
 '''[[../4.5b|Continue Coding Perception Pipeline]]'''
@@ -191,7 +191,7 @@ catkin build
    pass_z.setFilterLimits(-1.0, 1.0);
 ```
   and view the results again. <<BR>>
-  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. 
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin build to re-compile, then rosrun lesson_perception perception_node again. 
 
  1. When you are satisf3ed with the passthrough filter results, go to terminal 1 and CRTL-C to kill the node. There is no need to close or kill the other terminals/nodes. 
 '''[[../4.5c|Continue Coding Perception Pipeline]]'''
@@ -293,7 +293,7 @@ If you have the time/patience, I would suggest creating a ros publisher for each
   seg.setDistanceThreshold (0.010);
 ```
   and view the results again. <<BR>>
-  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. 
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin build to re-compile, then rosrun lesson_perception perception_node again. 
 
  1. When you are satisfied with the plane segmentation results, go to terminal 1 and CRTL-C to kill the node. There is no need to close or kill the other terminals/nodes.  
 '''[[../4.5d|Continue Coding Perception Pipeline]]'''
@@ -386,7 +386,7 @@ If you have the time/patience, I would suggest creating a ros publisher for each
   ec.setMaxClusterSize (10000);
 ```
   and view the results again. <<BR>>
-  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin_make to re-compile, then rosrun lesson_perception perception_node again. 
+  This requires you to go to terminal 1, CRTL-C to kill the node, and catkin build to re-compile, then rosrun lesson_perception perception_node again. 
 
  1. When you are satisfied with the cluster extraction results, go to terminal 1 and CRTL-C to kill the node. There is no need to close or kill the other terminals/nodes. 
 '''[[../4.5e|Continue Coding Perception Pipeline]]'''
