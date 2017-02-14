@@ -119,10 +119,9 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
      actionlib::SimpleActionClient<control_msgs::FollowJointTrajectoryAction> ac_;
     ```
 
- 3. Initialize these new objects in your constructor. Note that action client has to be initialized in what is called the `initializer list`.
+ 3. Initialize these new objects in your constructor. Note that the action client has to be initialized in what is called the `initializer list`.
     ```c++
-    ScanNPlan(ros::NodeHandle& nh_in) 
-    : ac_("joint_trajectory_action", true) // this is the initializer list!
+    ScanNPlan(ros::NodeHandle& nh) : ac_("joint_trajectory_action", true)
     {
       // ... code
       cartesian_client_ = nh.serviceClient<myworkcell_core::PlanCartesianPath>("plan_path");
