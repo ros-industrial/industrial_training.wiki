@@ -794,7 +794,9 @@ rosrun rviz rviz -d `rospack find lesson_perception`/launch/lesson_perception.rv
 roslaunch lesson_perception processing_node.launch
 ```
 
- 1. When you are satisfied with the results, go to each terminal and CTRL-C. We're all done! So it's best to make sure everything is wrapped up and closed. 
+When you are satisfied with the results, go to each terminal and CTRL-C.
+
+We're all done! So it's best to make sure everything is wrapped up and closed. 
 
 <center>
 
