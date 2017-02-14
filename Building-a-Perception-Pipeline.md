@@ -134,6 +134,7 @@ The task of filling in the middle section containing the perception algorithms i
 ### 2.2 Implement Pass-through Filters 
  1. Change code:
     The next set of useful filtering to get the region of interest, is a series of pass-through filters. These filters crop your point cloud down to a volume of space (if you use x y and z filter). At this point you should apply a series of pass-through filters, one for each the x, y, and z directions. See [PCL Pass-Through Filter Tutorial](http://pointclouds.org/documentation/tutorials/passthrough.php#passthrough) for hints, or use code below.
+    
     Within perception_node.cpp, find section
     ```c++
     /* ========================================
@@ -294,7 +295,7 @@ The task of filling in the middle section containing the perception algorithms i
     extract.filter (*cloud_f);
     ```
 
- 1. Update Publisher Within perception_node.cpp, find section
+ 2. Update Publisher Within perception_node.cpp, find section
     ```c++
     /* ========================================
      * CONVERT POINTCLOUD PCL->ROS
@@ -313,7 +314,7 @@ The task of filling in the middle section containing the perception algorithms i
     pcl::toROSMsg(*cloud_f, *pc2_cloud);
     ```
 
- 1. Compile
+ 3. Compile
     ```
     catkin build
     ```
@@ -370,7 +371,7 @@ The task of filling in the middle section containing the perception algorithms i
 
     Follow along with the PCL tutorial, insert code in this section.
 
-    Copy and paste the following:
+    Copy and paste the following beneath the banner.
 
     ```c++
     // Creating the KdTree object for the search method of the extraction
@@ -475,6 +476,7 @@ The task of filling in the middle section containing the perception algorithms i
 
  1. Change code
     This method is similar to the pass-through filter from Sub-Task 2, but instead of using three pass-through filters in series, you can use one CropBox filter. Documentation on the CropBox filter can be found [here](http://docs.pointclouds.org/trunk/a00244.html#a8fe11bc1a3cde83535ef702d42eacf3a).
+
     Within perception_node.cpp, find section
     ```c++
     /* ========================================
@@ -483,7 +485,7 @@ The task of filling in the middle section containing the perception algorithms i
      * The user should choose one or the other method
      * ========================================*/
     ```
-    This CropBox filter should replace your passthrough filters, you may delete or comment the passthrough filters.  Follow along with the general PCL filter usage from exercises 4.5a-4.5d. There is not PCL tutorial to guide you only the PCL documentation at the link above. The general setup will be the same (set the output, declare instance of filter, set input, set parameters, and filter).
+    This CropBox filter should replace your passthrough filters, you may delete or comment the passthrough filters. There is not PCL tutorial to guide you, only the PCL documentation at the link above. The general setup will be the same (set the output, declare instance of filter, set input, set parameters, and filter).
 
     Set the output cloud:
     ```c++
@@ -543,17 +545,45 @@ The task of filling in the middle section containing the perception algorithms i
 
     **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
+##### 2.5.1.1 Viewing Result
+ 1. Open multiple terminals
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+
+    In terminal 4:
+    ```bash
+    roscore
+    ```
+
+    In terminal 3:
+    ```bash
+    rosbag play -l PointCloud_Training_Data.bag
+    ```
+
+    In terminal 2:
+    ```bash
+    rosrun rviz rviz
+    ```
+
+    In terminal 1:
+    ```bash
+    rosrun lesson_perception perception_node 
+    ```
+ 2. View results
+    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
+
 #### 2.5.2 Create a Statistical Outlier Removal
 
  1. Change code
     This method does not necessarily add complexity or information to our end result, but it is often useful. A tutorial can be found [here](http://pointclouds.org/documentation/tutorials/statistical_outlier.php#statistical-outlier-removal).
+    
     Within perception_node.cpp, find section
     ```c++
     /* ========================================
      * Fill Code: STATISTICAL OUTLIER REMOVAL (OPTIONAL)
      * ========================================*/
     ```
-    Follow along with the general PCL filter usage from exercises 4.5a-4.5d. The general setup will be the same (set the output, declare instance of filter, set input, set parameters, and filter).
+    
+    The general setup will be the same (set the output, declare instance of filter, set input, set parameters, and filter).
 
     Set the output cloud:
     ```c++
@@ -607,10 +637,36 @@ The task of filling in the middle section containing the perception algorithms i
 
     **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
+##### 2.5.2.1 Viewing Result
+ 1. Open multiple terminals
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+
+    In terminal 4:
+    ```bash
+    roscore
+    ```
+
+    In terminal 3:
+    ```bash
+    rosbag play -l PointCloud_Training_Data.bag
+    ```
+
+    In terminal 2:
+    ```bash
+    rosrun rviz rviz
+    ```
+
+    In terminal 1:
+    ```bash
+    rosrun lesson_perception perception_node 
+    ```
+ 2. View results
+    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
 
 #### 2.5.3 Create a Broadcast Transform
 
 While this is not a filter method, it is directly related to the final project (the capstone project during the training class), so if you have the time, you should implement this to get a better understanding of how the demo works. 
+
  1. Change/Insert code
     Transforms are used to convey relations between two frames of reference or coordinate systems. In our demo, the AR tag detection software pipeline broadcasts a transform based on the position and orientation of the AR tag. A separate node then listens for that transform in order to identify the position/orientation of the box for grasping.
 
@@ -640,13 +696,38 @@ While this is not a filter method, it is directly related to the final project (
     ```
     catkin build
     ```
+##### 2.5.3.1 Viewing Result
+ 1. Open multiple terminals
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+
+    In terminal 4:
+    ```bash
+    roscore
+    ```
+
+    In terminal 3:
+    ```bash
+    rosbag play -l PointCloud_Training_Data.bag
+    ```
+
+    In terminal 2:
+    ```bash
+    rosrun rviz rviz
+    ```
+
+    In terminal 1:
+    ```bash
+    rosrun lesson_perception perception_node 
+    ```
+ 2. View results
+    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
 
 #### 2.5.4 Create a Polygonal Segmentation
 This method was included primarily to have something that ties in directly to the demo that you will be programming in session 5. This demo uses AR tag perception, but also collision avoidance. The collision avoidance uses a pointcloud to actively determine where the obstacles are. However, becuase the part itself is within the scene, we must subtract the points that comprise the part in order to remove these points from becoming a collision object (which will then make a grasp impossible due to the object colliding with itself).
 
  1. Change code
 
-    This method is similar to the plane segmentation from Sub-Task 3, but instead of segmenting out a plane, you can segment and remove a prism. Documentation on the PCL Polygonal Segmentation can be found [|here](http://docs.pointclouds.org/trunk/a00358.html). The goal in using this filter for this demo is to remove the points that correspond to the object of interest (because the collision/path planning requires it). So this particular filter is applied to the entire point cloud, but only after we know the position/orientation of the box.
+    This method is similar to the plane segmentation from Sub-Task 3, but instead of segmenting out a plane, you can segment and remove a prism. Documentation on the PCL Polygonal Segmentation can be found [here](http://docs.pointclouds.org/trunk/a00358.html). The goal in using this filter for this demo is to remove the points that correspond to the object of interest (because the collision/path planning requires it). So this particular filter is applied to the entire point cloud, but only after we know the position/orientation of the box.
 
     Within perception_node.cpp, find section
     ```c++
@@ -761,6 +842,32 @@ Change:
 
     **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
+##### 2.5.4.1 Viewing Result
+ 1. Open multiple terminals
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+
+    In terminal 4:
+    ```bash
+    roscore
+    ```
+
+    In terminal 3:
+    ```bash
+    rosbag play -l PointCloud_Training_Data.bag
+    ```
+
+    In terminal 2:
+    ```bash
+    rosrun rviz rviz
+    ```
+
+    In terminal 1:
+    ```bash
+    rosrun lesson_perception perception_node 
+    ```
+ 2. View results
+    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
+
 #### 2.5.5 Write a launch file
 
 While this is not a filter method, it is useful when using PCL or other perception methods because of the number of parameters used in the different methods.  
@@ -865,7 +972,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
 
     In terminal 1:
     ```bash
-    rosrun lesson_perception perception_node 
+    roslaunch lesson_perception processing_node.launch
     ```
 
     When you are satisfied with the results, go to each terminal and CTRL-C.
