@@ -88,7 +88,7 @@ We will create a Service interface to execute the Descartes planning algorithm.
 
  2. Add the newly-created service file to the `add_service_file()` rule in the package's `CMakeLists.txt`.
      
- 3. Since our new service references a message type from another package, we'll need to add that other package as a dependency in the `workcell_core` `CMakeLists.txt` (3 lines) and `package.xml` (2 lines) files.  
+ 3. Since our new service references a message type from another package, we'll need to add that other package (`trajectory_msgs`) as a dependency in the `workcell_core` `CMakeLists.txt` (3 lines) and `package.xml` (2 lines) files.  
 
  4. Search for the TODO commands in the Descartes node file and expand on those areas.
 
