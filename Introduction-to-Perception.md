@@ -43,6 +43,10 @@ If using bag file, the desired topic is */kinect/depth_registered/points*. Hardw
 ## 6. Experiment with the Various Displays for a Point Cloud
 Note: If you are going to move on to exercise 4.3, you should save over the default Rviz config, or save your new configuration.
 
+## 7. Setup Your Perception Pipeline Package
+```
+cp ~/industrial_training/exercises/perception_ws ~
+
 
 <center>
 
