@@ -975,7 +975,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
     roslaunch lesson_perception processing_node.launch
     ```
 
-    When you are satisfied with the results, go to each terminal and CTRL-C.
+    When you are satisfied with the results, go to each terminal and *CTRL-C*.
 
     We're all done! So it's best to make sure everything is wrapped up and closed. 
 
