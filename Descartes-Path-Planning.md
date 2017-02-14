@@ -16,12 +16,9 @@ This tutorial introduces you to Descartes, a ''Cartesian'' motion planner meant 
 [Descartes Wiki](http://wiki.ros.org/descartes)
 
 APIs:
-
-[descartes_core::!PathPlannerBase](http://docs.ros.org/indigo/api/descartes_core/html/classdescartes__core_1_1PathPlannerBase.html)
-
-[descartes_planner::!DensePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1DensePlanner.html)
-
-[descartes_planner::!SparsePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1SparsePlanner.html)
+ * [descartes_core::PathPlannerBase](http://docs.ros.org/indigo/api/descartes_core/html/classdescartes__core_1_1PathPlannerBase.html)
+ * [descartes_planner::DensePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1DensePlanner.html)
+ * [descartes_planner::SparsePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1SparsePlanner.html)
 
 ## 4. Scan-N-Plan Application: Problem Statement
 In this exercise, you will add a new node to your Scan-N-Plan application, based on a reference template, that:
@@ -197,7 +194,7 @@ Solutions:
 
 <center>
 
-| [< Prev](https://github.com/ros-industrial/industrial_training/wiki/Motion-Planning-CPP) | [Next >](https://github.com/ros-industrial/industrial_training/wiki/Introduction-to-Perceptiong) |
+| [[< Prev|Motion-Planning-CPP]] | [[Next >|Introduction-to-Perception]] |
 |:---  | ---:|
 
 </center>
