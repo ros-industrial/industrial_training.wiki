@@ -127,7 +127,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
       cartesian_client_ = nh.serviceClient<myworkcell_core::PlanCartesianPath>("plan_path");
     }
     ```
-13. In the `start()` function, create a new Cartesian service and make the service request:
+ 4. At the end of the `start()` function, create a new Cartesian service and make the service request:
     ```c++
     // Plan cartesian path
     myworkcell_core::PlanCartesianPath cartesian_srv;
@@ -139,7 +139,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
     }
     ```
 
-14. Finally, execute that path with the action server:
+ 5. Finally, execute that path with the action server:
     ```c++
     //     Execute path
     ROS_INFO("Got cart path, executing");
