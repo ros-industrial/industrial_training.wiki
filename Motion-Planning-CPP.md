@@ -79,6 +79,25 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
     roslaunch myworkcell_support workcell.launch
     ```
 
+  ---
+
+  > **NOTE: There are some issues with how previous packages are configured that cause the motion to be not what is expected.  Please make the updates below to place the "box" tag in the expected position (on the table)
+
+  1. Edit `workcell.xacro` and change the `world_to_camera` orientation to use a rotation of 3.14159 (instead of 1.57).
+
+    _This points the camera down (at the table), rather than sideways_
+
+  1. Edit `fake_ar_publisher.cpp` and change lines 70-72 to use an offset of (-0.5, 0.0, 0.5), not (0,0,0.5).
+
+    _This points the box offset from the camera centerline_
+
+  1. Edit `myworkcell_node.cpp`, in the `main()` routine:
+    1. Add below private node-handle definition: `ros::AsyncSpinner async_spinner(1);`
+    1. Add above `app.start(base_frame)`: `async_spinner.start();`
+    1. replace `ros::spin()` with `ros::waitForShutdown();`
+
+  ---
+
  4. More to explore...
     * Add a "Marker" display of topic "/ar_pose_visual" to confirm that the final robot position matches the position published by `fake_ar_publisher`
     * Try repeating the motion planning sequence:
