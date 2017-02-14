@@ -131,7 +131,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
     ```c++
     // Plan cartesian path
     myworkcell_core::PlanCartesianPath cartesian_srv;
-    cartesian_srv.request.pose = srv.response.pose;
+    cartesian_srv.request.pose = move_target;
     if (!cartesian_client_.call(cartesian_srv))
     {
       ROS_ERROR("Could not plan for path");
