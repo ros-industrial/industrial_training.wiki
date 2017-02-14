@@ -115,7 +115,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
 
  2. In your ScanNPlan class, add new member variables: a ServiceClient for the `PlanCartesianPath` service and an action client for `FollowJointTrajectoryAction`:
     ```c++
-     ros::ServiceServer cartesian_client_;
+     ros::ServiceClient cartesian_client_;
      actionlib::SimpleActionClient<control_msgs::FollowJointTrajectoryAction> ac_;
     ```
 
