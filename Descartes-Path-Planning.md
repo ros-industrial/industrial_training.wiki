@@ -168,6 +168,8 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
    rosrun myworkcell_core myworkcell_node
    ```
 
+  It's difficult to see what's happening with the rviz planning-loop always running.  Disable this loop animation in rviz (Displays -> Planned Path -> Loop Animation), then rerun `myworkcell_node`.
+
 ### 5.5 Hints and Help
 
 Hints:
