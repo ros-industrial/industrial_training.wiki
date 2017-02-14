@@ -106,7 +106,59 @@ To proceed:
      ``` 
 
  9. Search for the TODO commands in the Descartes node file and expand on those areas.
-   
+
+ 10. When the Descartes node is complete, we now want to invoke its logic by adding a new `ServiceClient` to the primary workcell node. The result of this service is a joint trajectory that we must then execute on the robot. This can be accomplished in many ways; here we will use a ROS action.
+
+ 11. In `myworkcell_node.cpp`, add include statements for `actionlib/client/simple_action_client.h` and `control_msgs/FollowJointTrajectoryAction.h>` and `myworkcell_core/PlanCartesianPath.h`. You do not need to add new dependencies because they are pulled in transitively from moveit:
+
+     ```c++
+     #include <actionlib/client/simple_action_client.h>
+     #include <control_msgs/FollowJointTrajectoryAction.h>
+     #include <myworkcell_core/PlanCartesianPath.h>
+     ```
+
+12. In your ScanNPlan application, add a new ServiceClient implementing the `PlanCartesianPath` service and an action server implementing `FollowJointTrajectoryAction`:
+    ```c++
+     // rest of class code ...
+     private:
+     ros::ServiceServer vision_client_;
+     actionlib::SimpleActionClient<control_msgs::FollowJointTrajectoryAction> ac_;
+    ```
+
+13. Initialize these new objects in your constructor. Note that action client has to be initialized in what is called the `initializer list`.
+    ```c++
+    ScanNPlan(ros::NodeHandle& nh_in) 
+    : group_("manipulator") // This list of constructor calls beginning with a colon (:) and separated by commas...
+    , ac_("joint_trajectory_action", true) // ...is the initializer list!
+    {
+      // ... code
+      cartesian_client_ = nh.serviceClient<myworkcell_core::PlanCartesianPath>("plan_path");
+    }
+    ```
+13. In the `start()` function, create a new Cartesian service and make the service request:
+    ```c++
+    // Plan cartesian path
+    myworkcell_core::PlanCartesianPath cartesian_srv;
+    cartesian_srv.request.pose = srv.response.pose;
+    if (!cartesian_client_.call(cartesian_srv))
+    {
+      ROS_ERROR("Could not plan for path");
+      return;
+    }
+    ```
+
+14. Finally, execute that path with the action server:
+    ```c++
+    //     Execute path
+    ROS_INFO("Got cart path, executing");
+    control_msgs::FollowJointTrajectoryGoal goal;
+    goal.trajectory = cartesian_srv.response.trajectory;
+    ac_.sendGoal(goal);
+    ac_.waitForResult();
+    ROS_INFO("Done");
+   ```
+15. To test your new code, add the Descartes node to the setup launch file and then run your main workcell node.   
+
 Hints:
  * The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
  * In makeDescartesTrajectorty(...) we need to convert the relative tool poses into world coordinates using the “ref” pose.
