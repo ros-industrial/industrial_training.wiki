@@ -35,9 +35,10 @@ So it seems that a lot has been done! Should be easy to finish up... All you nee
 ## 2. Primary Task: Filling in the blanks
 The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task page, but all steps  should be completed in order to consider Exercise 4.5 complete.
 
-Setup Your Perception Pipeline Package:
+Setup your new Perception Pipeline workspace:
 ```
 cp -r ~/industrial_training/exercises/perception_ws ~
+cd ~/perception_ws
 ```
 
 ### 2.1 Sub-Task 1 Implement Voxel Filter
