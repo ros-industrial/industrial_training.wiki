@@ -252,5 +252,5 @@ protected:
 
 <center>
 
-| [[Home|Descartes-Planning-and-Execution---Introduction]] | [[Next >|Descartes-Planning-and-Execution-General-Instructions]] |
+| [[< Prev|Descartes-Planning-and-Execution---Introduction]] | [[Next >|Descartes-Planning-and-Execution-General-Instructions]] |
 |:---  | ---:|
