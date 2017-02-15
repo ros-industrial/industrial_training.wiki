@@ -22,6 +22,7 @@ source ./devel/setup.bash
 ```
  * Then run the application launch file:
 ```
+roslaunch plan_and_run demo_setup.launch
 roslaunch plan_and_run demo_run.launch
 ```
 
