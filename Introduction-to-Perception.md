@@ -9,13 +9,13 @@ This task will step you through the process of connecting to and displaying kine
 ```
 rosbag decompress ~/PointCloud_Training_Data_compressed.bag
 ```
-The new PointCloud_Training_Data_compressed.bag should be ~1.3 GB large. 
+The new PointCloud_Training_Data_compressed.bag should be ~1.3 GB large.  Rename the file to `PointCloud_Training_Data.bag`
 
 ## 2 Launch Point Cloud Generating Nodes
 If using virtual machine, or otherwise don't have access to hardware, you will have to play the provided bag of data.
 ```
     roscore
-    rosbag play -l ~/PointCloud_Training_Data_compressed.bag
+    rosbag play -l ~/PointCloud_Training_Data.bag
 ```
 
 If using OpenNI (Kinect or Asus) device, launch openni driver nodes. (Optional)
