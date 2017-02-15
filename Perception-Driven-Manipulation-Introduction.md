@@ -11,5 +11,5 @@
 
 <center>
 
-| [[Home|ROS-Industrial-"Kinetic"-Training-Exercises]] | [[Next >|Inspect-the-"pick_and_place_exercise"-package]] |
+| [[Home|ROS-Industrial-(Kinetic)-Training-Exercises]] | [[Next >|Inspect-the-"pick_and_place_exercise"-package]] |
 |:---  | ---:|
