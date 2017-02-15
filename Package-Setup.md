@@ -20,5 +20,5 @@ File -> New -> Import ROS Project ->
 
 <center>
 
-| [[< Prev|Package-Setup]] | [[Next >|Bring-up-ROS-system-in-simulation-mode]] |
+| [[< Prev|Inspect-the-%22pick_and_place_exercise%22-package]] | [[Next >|Bring-up-ROS-system-in-simulation-mode]] |
 |:---  | ---:|
