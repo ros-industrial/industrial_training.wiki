@@ -2,34 +2,45 @@
 
 ***
 
-## 1. Intro
-Most of the infrastructure for a ros node has already been completed for you; the focus of this exercise is the perception algorithms/pipleline. The CMakelists.txt and package.xml are complete and an executable has been provided. You could run the executable as is, but you would get errors. At this time we will explore the source code that has been provided - browse the provided perception_node.cpp file. The following are highlights of what is included.
+## 1. Prepare New Workspace:
+We will create a new catkin workspace, since this exercise does not overlap with the previous PlanNScan exercises.
 
-Setup your new Perception Pipeline workspace:
-```
-cp -r ~/industrial_training/exercises/perception_ws ~
-cd ~/perception_ws/
-```
+  1. Copy the template workspace layout and files:
+    ``` bash
+    cp -r ~/industrial_training/exercises/perception_ws ~
+    cd ~/perception_ws/
+    ```
+
+  1. Disable automatic sourcing of your previous catkin workspace:
+    1. `gedit ~/.bashrc`
+    1. comment out (`#`) the last line, sourcing your `~/catkin_ws/devel/setup.bash`
+    1. _Note that this means you'll need to manually source the setup file from your new catkin workspace in each new terminal window._
+      `source ~/perception_ws/devel/setup.bash`
+
+## 2. Intro (Review Existing Code)
+Most of the infrastructure for a ros node has already been completed for you; the focus of this exercise is the perception algorithms/pipleline. The `CMakelists.txt` and `package.xml` are complete and an executable has been provided. You could run the executable as is, but you would get errors. At this time we will explore the source code that has been provided - browse the provided `perception_node.cpp` file. The following are highlights of what is included.
+
 
  1. Headers:
+   _**Note** - You will have to uncomment the PCL related headers as you go 
 
  1. int main():
-The main function has been provided along with a while loop within the main function
+The `main` function has been provided along with a while loop within the main function
 
  1. ROS initialization:
-Both ros::init and ros::NodeHandle have been called/initialized. Additionally there is a private nodehandle to use if you want to get parameters from a launch file within the node's namespace.
+Both `ros::init` and `ros::NodeHandle` have been called/initialized. Additionally there is a private nodehandle to use if you need to get parameters from a launch file within the node's namespace.
 
  1. Set up parameters:
-Currently there are three parameters included in the example and they are strings which represent the world frame, the camera frame and the topic being published by the camera. It would be easy to write up a few nh.getParam lines which would read these parameters in from a launch file. If you have the time, you should set this up because there will be many parameters for the pcl methods that would be better adjusted via a launch file that hardcoded.
+Currently there are three string parameters included in the example: the world frame, the camera frame and the topic being published by the camera. It would be easy to write up a few `nh.getParam` lines which would read these parameters in from a launch file. If you have the time, you should set this up because there will be many parameters for the pcl methods that would be better adjusted via a launch file than hardcoded.
 
  1. Set up publishers:
 Two publishers have been set up to publish ros messages for point clouds. It is often useful to visualize your results when working with image or point cloud processing.
 
  1. Listen for PointCloud2 (within while loop):
-Typically one would listen for a ros message using the ros subscribe method with a callback function, as done <http://wiki.ros.org/pcl/Tutorials>. However it is often useful to do this outside of a callback function, so we show an example of listening for a message using ros::topic::waitForMessage.
+Typically one would listen for a ros message using the ros subscribe method with a callback function, as done [here](http://wiki.ros.org/pcl/Tutorials). However it is often useful to do this outside of a callback function, so we show an example of listening for a message using `ros::topic::waitForMessage`.
 
  1. Transform PointCloud2 (within while loop):
-While we could work in the camera frame, things are more understandable/useful if we looking at the points of a point cloud in an xyz space that makes more sense with our environment. In this case we are transforming the points from the camera frame to a world frame. 
+While we could work in the camera frame, things are more understandable/useful if we are looking at the points of a point cloud in an xyz space that makes more sense with our environment. In this case we are transforming the points from the camera frame to a world frame. 
 
  1. Convert PointCloud2 (ROS to PCL) (within while loop)
 
@@ -38,14 +49,14 @@ This step is not necessary, but visualizing point cloud processing results is of
 
 So it seems that a lot has been done! Should be easy to finish up... All you need to do is fill in the middle section.
 
-## 2. Primary Task: Filling in the blanks
-The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task page, but all steps  should be completed in order to consider Exercise 4.5 complete.
+## 3. Primary Task: Filling in the blanks
+The task of filling in the middle section containing the perception algorithms is an iterative process, so each step has been broken up into its own sub-task.
 
-### 2.1 Implement Voxel Filter
+### 3.1 Implement Voxel Filter
  1. Change code:
     The first step in most point cloud processing pipelines is the voxel filter. This filter not only helps to downsample your points, but also eliminates any NAN values so that any further filtering or processing is done on real values. See [PCL Voxel Filter Tutorial](http://pointclouds.org/documentation/tutorials/voxel_grid.php#voxelgrid) for hints, otherwise you can copy the below code snippet.
   
-    Within perception_node.cpp, find section
+    Within `perception_node.cpp`, find section
     ```c++
     /* ========================================
      * Fill Code: VOXEL GRID
@@ -63,7 +74,7 @@ The task of filling in the middle section containing the perception algorithms i
     voxel_filter.filter (*cloud_voxel_filtered);
     ```
 
- 2. Update Publisher Within perception_node.cpp, find section
+ 2. Update Publisher Within `perception_node.cpp`, find section
     ```c++
     /* ========================================
      * CONVERT POINTCLOUD PCL->ROS
@@ -71,16 +82,7 @@ The task of filling in the middle section containing the perception algorithms i
      * Fill Code: UPDATE AS NECESSARY
      * ========================================*/
     ```
-    Change
-    ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
-    //pcl::toROSMsg(*cloud_ptr, *pc2_cloud);
-    ```
-    to:
-    ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
-    pcl::toROSMsg(*cloud_voxel_filtered, *pc2_cloud);
-    ```
+    Uncomment `pcl::toROSMsg`, and replace `*cloud_ptr` with `*cloud_voxel_filtered`
 
  3. Compile
     ```bash
@@ -89,46 +91,25 @@ The task of filling in the middle section containing the perception algorithms i
 
     **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
-#### 2.1.1 Viewing Results
- 1. Open multiple terminals
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
-
-    In terminal 4:
+#### 3.1.1 Viewing Results
+ 1. Run the (currently small) perception pipeline:
     ```bash
     roscore
-    ```
-
-    In terminal 3:
-    ```bash
     rosbag play -l PointCloud_Training_Data.bag
-    ```
-
-    In terminal 2:
-    ```bash
     rosrun rviz rviz
-    ```
-
-    In terminal 1:
-    ```bash
     rosrun lesson_perception perception_node 
     ```
 
  2. View results
-    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed section 1 and saved a new default config or saved a config for that exercise).
+    Within Rviz, add a *PointCloud2* Display subscribed to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.2 and saved a new default config or saved a config for that exercise).
 
- 3. When you are done viewing the results you can go back and change the 0.002 value to a different leave size and view the results again.
+ 3. When you are done viewing the results, try changing the voxel filter size from 0.002 to 0.010 and view the results again.
     ```
-    voxel_filter.setLeafSize (float(0.002), float(0.002), float(0.002));
-     ```
-
-    This requires you to go to terminal 1, *CRTL-C* to kill the node, and catkin build to re-compile, then re-execute the command below:
+    voxel_filter.setLeafSize (float(0.010), float(0.010), float(0.010));
     ```
-    rosrun lesson_perception perception_node again. 
-    ```
+    To see the results of this change, use Ctrl+C to kill the perception node, re-build, and re-run the perception node.  _Note: You do not need to stop any of the other nodes (rviz, rosbag, etc)._
    
-    **Note:** All other terminals can remain open and do not need to be shut down.  
-
- 4. When you are satisfied with the voxel filter, go to terminal 1 and CRTL-C to kill the node. 
+ 4. When you are satisfied with the voxel filter, use Ctrl+C to stop the perception node. 
 
 
 ### 2.2 Implement Pass-through Filters 
