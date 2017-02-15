@@ -47,7 +47,7 @@ catkin build --pkg collision_avoidance_pick_and_place
 roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 ```
   
-  * If the task succeeds you will see something like the following in the terminal (below). The robot will not move, only gripper I/O is triggered:<<BR>>
+  * If the task succeeds you will see something like the following in the terminal (below). The robot will not move, only gripper I/O is triggered:
 ```
 [ INFO] [1400553290.464877904]: Move wait Succeeded
 [ INFO] [1400553290.720864559]: Gripper opened
