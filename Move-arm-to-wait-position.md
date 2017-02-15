@@ -53,3 +53,6 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 [setNamedTarget()](http://docs.ros.org/hydro/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#af6850334bb1b4f12e457257550d5f92c)
 
 [move()](http://docs.ros.org/hydro/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#a4c63625e2e9eb5c342d1fc6732bd8cf7)
+
+| [[< Prev|Inspect-initialization-and-global-variables]] | [[Next >|Open-gripper]] |
+|:---  | ---:|
