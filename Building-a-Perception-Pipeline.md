@@ -88,12 +88,14 @@ The task of filling in the middle section containing the perception algorithms i
     ```
     Uncomment `pcl::toROSMsg`, and replace `*cloud_ptr` with `*cloud_voxel_filtered`
 
+      * _After each new update, we'll be swapping out which point-cloud is published for rviz viewing_
+      * **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+
  3. Compile
     ```bash
     catkin build
     ```
 
-    **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
 #### 3.1.1 Viewing Results
  1. Run the (currently small) perception pipeline:
@@ -150,73 +152,20 @@ The task of filling in the middle section containing the perception algorithms i
     pass_z.filter(zf_cloud);
     ```
 
- 2. Update Publisher Within perception_node.cpp, find section
-    ```c++
-    /* ========================================
-     * CONVERT POINTCLOUD PCL->ROS
-     * PUBLISH CLOUD
-     * Fill Code: UPDATE AS NECESSARY
-     * ========================================*/
-    ```
-    Change
-    ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
-    pcl::toROSMsg(*cloud_voxel_filter, *pc2_cloud);
-    ```
-    to:
-    ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
-    pcl::toROSMsg(zf_cloud, *pc2_cloud);
-    ```
+ 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_voxel_filter`) with the final Passthrough Filter result (`zf_cloud`).
 
- 3. Compile
+ 3. Compile and run
     ```
     catkin build
-    ```
-
-    **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
-
-#### 2.2.1 Viewing Result
- 1. Open multiple terminals
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
-
-    In terminal 4:
-    ```bash
-    roscore
-    ```
-
-    In terminal 3:
-    ```bash
-    rosbag play -l PointCloud_Training_Data.bag
-    ```
-
-    In terminal 2:
-    ```bash
-    rosrun rviz rviz
-    ```
-
-    In terminal 1:
-    ```bash
     rosrun lesson_perception perception_node 
     ```
+
  2. View results
-    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
+    Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Part of the original point cloud has been "clipped" out of the latest processing result.
 
- 3. When you are done viewing the results you can go back and change the -1.0 and 1.0 values to a different min and max value and view the results again.
-    ```c++
-    pass_x.setFilterLimits(-1.0, 1.0);
-    ...
-    pass_y.setFilterLimits(-1.0, 1.0);
-    ...
-    pass_z.setFilterLimits(-1.0, 1.0);
-    ```
-  
-    This requires you to go to terminal 1, *CRTL-C* to kill the node, and catkin build to re-compile, then re-execute the command below:
-    ```
-    rosrun lesson_perception perception_node again. 
-    ```
+    Try modifying the X/Y/Z FilterLimits (e.g. +/- 0.5), re-build, and re-run.  Observe the effects in rviz.  When complete, reset the limite to +/- 1.0.
 
- 1. When you are satisfied with the pass-through filter results, go to terminal 1 and CRTL-C to kill the node. There is no need to close or kill the other terminals/nodes. 
+ 1. When you are satisfied with the pass-through filter results, press Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes. 
 
 ### 2.3 Plane Segmentation
  1. Change code
