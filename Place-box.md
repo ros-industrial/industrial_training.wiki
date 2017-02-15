@@ -41,3 +41,6 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 # API References
 
 [Useful " MoveGroup " Methods](http://ros.org/rosdoclite/groovy/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html)
+
+| [[< Prev|Create-place-moves]] | [[Home|https://github.com/ros-industrial/industrial_training/wiki/Create-place-moves]] |
+|:---  | ---:|
