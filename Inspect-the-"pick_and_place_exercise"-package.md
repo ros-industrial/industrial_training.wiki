@@ -51,5 +51,5 @@ utilities:
 
 <center>
 
-| [[< Prev|Inspect-the-"pick_and_place_exercise"-package]] | [[Next >|Package-Setup]] |
+| [[< Prev|..]] | [[Next >|Package-Setup]] |
 |:---  | ---:|
