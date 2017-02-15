@@ -227,68 +227,17 @@ The task of filling in the middle section containing the perception algorithms i
     extract.filter (*cloud_f);
     ```
 
- 2. Update Publisher Within perception_node.cpp, find section
-    ```c++
-    /* ========================================
-     * CONVERT POINTCLOUD PCL->ROS
-     * PUBLISH CLOUD
-     * Fill Code: UPDATE AS NECESSARY
-     * ========================================*/
-    ```
-    Change
-    ```
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
-    pcl::toROSMsg(zf_cloud, *pc2_cloud);
-    ```
-    to:
-    ```c++
-    sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
-    pcl::toROSMsg(*cloud_f, *pc2_cloud);
-    ```
+ 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`zf_cloud`) with the plane-fit outliers result (`*cloud_f`).
 
- 3. Compile
-    ```
-    catkin build
-    ```
+ 3. Compile and run, as in previous steps.
 
-    **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+ 4. Evaluate Results
 
-#### 2.3.1 Viewing Results
- 1. Open multiple terminals
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+   Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Only points lying above the table plane remain in the latest processing result.
 
-    In terminal 4:
-    ```bash
-    roscore
-    ```
+ 3. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values to control how tightly the plane-fit classifies data as inliers/outliers, and view the results again.
 
-    In terminal 3:
-    ```bash
-    rosbag play -l PointCloud_Training_Data.bag
-    ```
-
-    In terminal 2:
-    ```bash
-    rosrun rviz rviz
-    ```
-
-    In terminal 1:
-    ```bash
-    rosrun lesson_perception perception_node 
-    ```
-
- 2. View results
-    Within Rviz, add a pointcloud2 and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
-
- 3. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values and view the results again.
-    ```c++
-    seg.setMaxIterations (100);
-    seg.setDistanceThreshold (0.010);
-    ```
-
-    This requires you to go to terminal 1, *CRTL-C* to kill the node, and catkin build to re-compile, then rosrun lesson_perception perception_node again. 
-
- 1. When you are satisfied with the plane segmentation results, go to terminal 1 and *CRTL-C* to kill the node. There is no need to close or kill the other terminals/nodes. 
+ 1. When you are satisfied with the plane segmentation results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes. 
 
 
 ### 2.4 Euclidean Cluster Extraction (optional, but recommended)
