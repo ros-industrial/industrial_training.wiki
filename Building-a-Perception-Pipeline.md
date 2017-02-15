@@ -108,9 +108,7 @@ The task of filling in the middle section containing the perception algorithms i
     Within Rviz, add a *PointCloud2* Display subscribed to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.2 and saved a new default config or saved a config for that exercise).
 
  3. When you are done viewing the results, try changing the voxel filter size from 0.002 to 0.100 and view the results again.  Reset the filter to 0.002 when done.
-    ```
-    voxel_filter.setLeafSize (float(0.010), float(0.010), float(0.010));
-    ```
+
     To see the results of this change, use Ctrl+C to kill the perception node, re-build, and re-run the perception node.  _Note: You do not need to stop any of the other nodes (rviz, rosbag, etc)._
    
  4. When you are satisfied with the voxel filter, use Ctrl+C to stop the perception node. 
