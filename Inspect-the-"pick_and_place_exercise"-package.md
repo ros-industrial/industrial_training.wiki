@@ -51,5 +51,5 @@ utilities:
 
 <center>
 
-| [[< Prev|..]] | [[Next >|Package-Setup]] |
+| [[< Prev|Perception-Driven-Manipulation-Introduction]] | [[Next >|Package-Setup]] |
 |:---  | ---:|
