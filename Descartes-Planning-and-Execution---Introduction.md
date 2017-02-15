@@ -8,3 +8,8 @@
  * Plan a robot path with a Descartes Planner.
  * Convert a Descartes Path into a MoveIt! message for execution.
  * Executing the path on the robot.
+
+<center>
+
+| [[Home|ROS-Industrial-(Kinetic)-Training-Exercises]] | [[Next >|Descartes-Planning-and-Execution----Application-Structure]] |
+|:---  | ---:|
