@@ -57,3 +57,6 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 # API References ==
 
 [sendGoal()](http://ros.org/doc/hydro/api/actionlib/html/classactionlib_1_1SimpleActionClient.html)
+
+| [[< Prev|Move-arm-to-wait-position]] | [[Next >|Detect-box-pick-point]] |
+|:---  | ---:|
