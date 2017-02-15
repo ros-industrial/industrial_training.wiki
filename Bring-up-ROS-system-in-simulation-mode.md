@@ -27,5 +27,5 @@ roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false r
 
 <center>
 
-| [[< Prev|Bring-up-ROS-system-in-simulation-mode]] | [[Next >|Inspect-initialization-and-global-variables]] |
+| [[< Prev|Package-Setup]] | [[Next >|Inspect-initialization-and-global-variables]] |
 |:---  | ---:|
