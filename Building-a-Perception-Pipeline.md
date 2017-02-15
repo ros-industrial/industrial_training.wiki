@@ -116,7 +116,7 @@ The task of filling in the middle section containing the perception algorithms i
  4. When you are satisfied with the voxel filter, use Ctrl+C to stop the perception node. 
 
 
-### 2.2 Implement Pass-through Filters 
+### 3.2 Implement Pass-through Filters 
  1. Change code:
     The next set of useful filtering to get the region of interest, is a series of pass-through filters. These filters crop your point cloud down to a volume of space (if you use x y and z filter). At this point you should apply a series of pass-through filters, one for each the x, y, and z directions. See [PCL Pass-Through Filter Tutorial](http://pointclouds.org/documentation/tutorials/passthrough.php#passthrough) for hints, or use code below.
     
@@ -167,7 +167,7 @@ The task of filling in the middle section containing the perception algorithms i
 
  1. When you are satisfied with the pass-through filter results, press Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes. 
 
-### 2.3 Plane Segmentation
+### 3.3 Plane Segmentation
  1. Change code
 
     This method is one of the most useful for any application where the object is on a flat surface. In order to isolate the objects on a table, you perform a plane fit to the points, which finds the points which comprise the table, and then subtract those points so that you are left with only points corresponding to the object(s) above the table. This is the most complicated PCL method we will be using and it is actually a combination of two: the RANSAC segmentation model, and the extract indices tool. An in depth example can be found on the [PCL Plane Model Segmentation Tutorial](http://pointclouds.org/documentation/tutorials/planar_segmentation.php#planar-segmentation); otherwise you can copy the below code snippet.
@@ -240,7 +240,7 @@ The task of filling in the middle section containing the perception algorithms i
  1. When you are satisfied with the plane segmentation results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes. 
 
 
-### 2.4 Euclidean Cluster Extraction (optional, but recommended)
+### 3.4 Euclidean Cluster Extraction (optional, but recommended)
  1. Change code
     This method is useful for any application where there are multiple objects. This is also a complicated PCL method. An in depth example can be found on the [PCL Euclidean Cluster Extration Tutorial](http://pointclouds.org/documentation/tutorials/cluster_extraction.php#cluster-extraction).
     Within perception_node.cpp, find section
@@ -287,72 +287,15 @@ The task of filling in the middle section containing the perception algorithms i
     }
     ```
 
- 2. Update Publisher within perception_node.cpp, find section
-    ```c++
-    /* ========================================
-     * CONVERT POINTCLOUD PCL->ROS
-     * PUBLISH CLOUD
-     * Fill Code: UPDATE AS NECESSARY
-     * ========================================*/
-    ```
-  
-    Change the "toROSMsg" line to convert from your newly processed cloud into a ROS sensor_msgs::PointCloud2. Hint: If following the PCL tutorial, you will have a vector of sensor_msgs::PointCloud2; you can just publish the first one.
-    
-    Change:
-    ```c++
-    object_pub.publish(pc2_cloud);
-    ```
-    to:
-    ```c++
-    object_pub.publish(pc2_clusters.at(0));
-    ```
+ 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_f`) with the largest cluster (`pc2_cluster.at(0)`).
 
- 3. Compile
-    ```
-    catkin build
-    ```
+ 3. Compile and run, as in previous steps.
 
-    **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+ 2. View results in rviz.  Experiment with `setClusterTolerance`, `setMinClusterSize`, and `setMaxClusterSize` parameters, observing their effects in rviz.
 
-#### 2.4.1 Viewing Results
- 1. Open multiple terminals
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+ 4. When you are satisfied with the cluster extraction results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes.
 
-    In terminal 4:
-    ```bash
-    roscore
-    ```
-
-    In terminal 3:
-    ```bash
-    rosbag play -l PointCloud_Training_Data.bag
-    ```
-
-    In terminal 2:
-    ```bash
-    rosrun rviz rviz
-    ```
-
-    In terminal 1:
-    ```bash
-    rosrun lesson_perception perception_node 
-    ```
-
- 2. View results
-    Within Rviz, add a pointcloud2 and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
-
- 3. When you are done viewing the results you can go back and change the"setClusterTolerance", "setMinClusterSize" and "setMaxClusterSize" values and view the results again.
-    ```c++
-    ec.setClusterTolerance (0.02); // 2cm
-    ec.setMinClusterSize (300);
-    ec.setMaxClusterSize (10000);
-    ```
-
-    This requires you to go to terminal 1, *CRTL-C* to kill the node, and catkin build to re-compile, then rosrun lesson_perception perception_node again. 
-
- 4. When you are satisfied with the cluster extraction results, go to terminal 1 and *CRTL-C* to kill the node. There is no need to close or kill the other terminals/nodes.
-
-### 2.5 Other Filters/Options (optional)
+### 3.5 Other Filters/Options (optional)
 #### 2.5.1 Create a CropBox Filter
 
  1. Change code
