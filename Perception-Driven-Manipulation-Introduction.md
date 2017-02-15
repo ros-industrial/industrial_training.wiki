@@ -8,3 +8,8 @@
  * Leverage perception capabilities including AR tag recognition and PCL.
  * Plan collision-free paths for a pick and place task.
  * Control robot peripherals such as a gripper.
+
+<center>
+
+| [[Home|..]] | [[Next >|Inspect-the-"pick_and_place_exercise"-package]] |
+|:---  | ---:|
