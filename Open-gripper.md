@@ -39,7 +39,7 @@ Project -> Build Project
 
   * Alternatively, in a terminal cd into the '''demo_manipulation''' directory and do the following
 ```
-catkin build --pkg collision_avoidance_pick_and_place
+catkin build collision_avoidance_pick_and_place
 ```
 
   * Run your node with the launch file:
