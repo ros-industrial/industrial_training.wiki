@@ -14,8 +14,12 @@ We will create a new catkin workspace, since this exercise does not overlap with
   1. Disable automatic sourcing of your previous catkin workspace:
     1. `gedit ~/.bashrc`
     1. comment out (`#`) the last line, sourcing your `~/catkin_ws/devel/setup.bash`
-    1. _Note that this means you'll need to manually source the setup file from your new catkin workspace in each new terminal window._
+       _Note that this means you'll need to manually source the setup file from your new catkin workspace in each new terminal window._
+    1. Build and source this new workspace.
       `source ~/perception_ws/devel/setup.bash`
+
+   1. Import the new workspace into your QTCreator IDE:
+     * In QTCreator: File -> New Project -> Import -> Import ROS Workspace -> ~/perception_ws
 
 ## 2. Intro (Review Existing Code)
 Most of the infrastructure for a ros node has already been completed for you; the focus of this exercise is the perception algorithms/pipleline. The `CMakelists.txt` and `package.xml` are complete and an executable has been provided. You could run the executable as is, but you would get errors. At this time we will explore the source code that has been provided - browse the provided `perception_node.cpp` file. The following are highlights of what is included.
