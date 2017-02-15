@@ -2,7 +2,11 @@
 
 ## 1. Application Variables
 
-  In QT, open the "''[Source directory]/include/collision_avoidance_pick_and_place/pick_and_place_utilities.h''" file.  The c++ class '''pick_and_place_config''' defines public global variables used in various parts of the program. 
+  In QT, open
+```
+[Source directory]/include/collision_avoidance_pick_and_place/pick_and_place_utilities.h
+``
+The c++ class '''pick_and_place_config''' defines public global variables used in various parts of the program. 
   These variables 
 ```
     ARM_GROUP_NAME  = "manipulator";
