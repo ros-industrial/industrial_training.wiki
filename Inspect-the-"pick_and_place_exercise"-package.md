@@ -1,4 +1,5 @@
 >In this exercise, we will get familiar with all the files that you'll be interacting with throughout these exercises. 
+
 ## 1. Setup dependencies
 ```
 cd ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws/src/
@@ -46,3 +47,9 @@ tasks: Source files with incomplete function definitions.  You will fill with co
 utilities:  
  - pick_and_place_utilities.cpp : Contains support functions that will help you complete the exercise.
 ```
+
+
+<center>
+
+| [[< Prev|Inspect-the-"pick_and_place_exercise"-package]] | [[Next >|Package-Setup]] |
+|:---  | ---:|
