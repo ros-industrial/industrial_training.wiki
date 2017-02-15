@@ -12,15 +12,14 @@ your system is ready.  However no motion will take place until we run the pick a
 
 # Setup for real sensor and simulated robot
 ```
-roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_sensor:=false (Don't run this)
+roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_sensor:=false
 ```
 
 # Setup for real robot and simulated sensor data
 ```
-roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false robot_ip:= [robot ip] (Don't run this)
+roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false robot_ip:= [robot ip]
 ```
 
-# Setup for real robot and sensor
+# Setup for real robot and real sensor
 ```
-roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false robot_ip:= [robot ip] sim_sensor:=false (Don't run this)
-```
+roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false robot_ip:= [robot ip] sim_sensor:=false sim_gripper:=false ```
