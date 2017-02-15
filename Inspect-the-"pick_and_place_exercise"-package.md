@@ -1,17 +1,21 @@
 >In this exercise, we will get familiar with all the files that you'll be interacting with throughout these exercises. 
-
-## 1. Locate and navigate into the package
+## 1. Setup dependencies
 ```
-roscd collision_avoidance_pick_and_place
+cd ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws/src/
+wstool update
+```
+## 2. Locate and navigate into the package
+```
+cd ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws/src/collision_avoidance_pick_and_place/
 ```
 
-## 2. Look into each file in the launch directory
+## 3. Look into each file in the launch directory
 ```
 ur5_setup.launch     : Brings up the entire ROS system (MoveIt!, rviz, perception, ROS-I drivers, robot I/O peripherals)
 ur5_pick_and_place.launch   : Runs your pick and place node.
 ```
 
-## 3. Look into the config directory
+## 4. Look into the config directory
 
 ```
 ur5/
@@ -22,7 +26,7 @@ ur5/
  - collision_obstacles.txt   : Description of each obstacle blob added to the simulated sensor data (simulated sensor mode only)
 ```
 
-## 4. Look into the src directory
+## 5. Look into the src directory
 
 ```
 nodes:
