@@ -235,7 +235,7 @@ The task of filling in the middle section containing the perception algorithms i
 
    Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Only points lying above the table plane remain in the latest processing result.
 
- 3. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values to control how tightly the plane-fit classifies data as inliers/outliers, and view the results again.
+ 3. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values to control how tightly the plane-fit classifies data as inliers/outliers, and view the results again.  Try using values of `MaxIterations=100` and `DistanceThreshold=0.010`
 
  1. When you are satisfied with the plane segmentation results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes. 
 
