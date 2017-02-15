@@ -52,3 +52,6 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 # API References
 
 [call()](http://docs.ros.org/hydro/api/roscpp/html/classros_1_1ServiceClient.html#a8a0c9be49046998a830df625babd396f)
+
+| [[< Prev|Open-gripper]] | [[Next >|Create-pick-moves]] |
+|:---  | ---:|
