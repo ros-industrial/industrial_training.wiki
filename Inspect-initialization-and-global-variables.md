@@ -106,3 +106,6 @@ int main(int argc,char** argv)
 		  new GraspActionClient(application.cfg.GRASP_ACTION_NAME,true));
 
 ```
+
+| [[< Prev|Bring-up-ROS-system-in-simulation-mode]] | [[Next >|Move-arm-to-wait-position]] |
+|:---  | ---:|
