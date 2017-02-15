@@ -1,6 +1,6 @@
 >In this exercise, we will start a ROS system that is ready to move the robot in simulation mode.
 
-## Run Setup Launch File in simulation mode (simulated robot and sensor)
+## Run setup launch file in simulation mode (simulated robot and sensor)
 
 In a terminal
 ```
