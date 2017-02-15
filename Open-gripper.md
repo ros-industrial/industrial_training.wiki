@@ -54,7 +54,7 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 [ERROR] [1400553290.720985315]: detect_box_pick is not implemented yet.  Aborting.
 ```
 
-# API References ==
+# API References
 
 [sendGoal()](http://ros.org/doc/hydro/api/actionlib/html/classactionlib_1_1SimpleActionClient.html)
 
