@@ -22,4 +22,5 @@ roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false r
 
 # Setup for real robot and real sensor
 ```
-roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false robot_ip:= [robot ip] sim_sensor:=false sim_gripper:=false ```
+roslaunch collision_avoidance_pick_and_place ur5_setup.launch sim_robot:=false robot_ip:= [robot ip] sim_sensor:=false sim_gripper:=false
+```
