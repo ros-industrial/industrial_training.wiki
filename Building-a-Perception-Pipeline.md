@@ -287,7 +287,7 @@ The task of filling in the middle section containing the perception algorithms i
     }
     ```
 
- 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_f`) with the largest cluster (`pc2_cluster.at(0)`).
+ 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_f`) with the largest cluster (`*(clusters.at(0))`).
 
  3. Compile and run, as in previous steps.
 
