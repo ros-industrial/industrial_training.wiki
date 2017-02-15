@@ -16,3 +16,9 @@ File -> New -> Import ROS Project ->
 
 ## 3. Open the Main Thread Source File
   In the project tab, navigate into the `[Source directory]/collision_avoidance_pick_and_place/src/nodes` directory and open the `pick_and_place_node.cpp` file
+
+
+<center>
+
+| [[< Prev|Package-Setup]] | [[Next >|Bring-up-ROS-system-in-simulation-mode]] |
+|:---  | ---:|
