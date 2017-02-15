@@ -249,3 +249,8 @@ protected:
  * The parameters under the "`trajectory`" namespace are used to generate the trajectory that is feed into the Descartes planner.
   * trajectory/seed_pose: This is of particular importance because it is used to indicate preferred start and end joint configurations of the robot when planning the path.  If a ''seed_pose'' wasn't specified then planning would take longer since multiple start and end joint configurations would have to be taken into account, leading to multiple path solutions that result from combining several start and end poses. 
  
+
+<center>
+
+| [[Home|Descartes-Planning-and-Execution---Introduction]] | [[Next >|Descartes-Planning-and-Execution-General-Instructions]] |
+|:---  | ---:|
