@@ -257,7 +257,7 @@ The task of filling in the middle section containing the perception algorithms i
     ```c++
     // Creating the KdTree object for the search method of the extraction
     pcl::search::KdTree<pcl::PointXYZ>::Ptr tree (new pcl::search::KdTree<pcl::PointXYZ>);
-    cloud_filtered = *cloud_f;
+    *cloud_filtered = *cloud_f;
     tree->setInputCloud (cloud_filtered);
 
     std::vector<pcl::PointIndices> cluster_indices;
