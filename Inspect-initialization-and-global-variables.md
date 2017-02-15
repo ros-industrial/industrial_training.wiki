@@ -5,9 +5,10 @@
   In QT, open
 ```
 [Source directory]/include/collision_avoidance_pick_and_place/pick_and_place_utilities.h
-``
-The c++ class '''pick_and_place_config''' defines public global variables used in various parts of the program. 
+```
+The c++ class 'pick_and_place_config' defines public global variables used in various parts of the program. 
   These variables 
+
 ```
     ARM_GROUP_NAME  = "manipulator";
     TCP_LINK_NAME   = "tcp_frame";
