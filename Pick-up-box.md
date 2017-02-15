@@ -54,3 +54,6 @@ roslaunch collision_avoidance_pick_and_place ur5_pick_and_place.launch
 ## 4. API References
 
 [Useful '''MoveGroup'''](http://docs.ros.org/hydro/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html)
+
+| [[< Prev|Create-pick-moves]] | [[Next >|Create-place-moves]] |
+|:---  | ---:|
