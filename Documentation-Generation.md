@@ -100,3 +100,4 @@ rosdoc_lite .
  ```
 firefox doc/html/index.html
  ```
+2. Navigate to Classes -> ScanNPlan and view the documentation.
