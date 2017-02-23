@@ -69,19 +69,24 @@ int main(int argc, char** argv)
 
 ## Generate documentation
 
- 1. Build the package so we can source it later:
+ 1. Install rosdoc_lite:
+```
+sudo apt install ros-kinetic-rosdoc-lite
+```
+
+ 2. Build the package so we can source it later:
 
  ```
 catkin build
  ```
 
- 2. Source the package
+ 3. Source the package
 
  ```
 source ./devel/setup.bash
  ```
 
- 3. run rosdoc_lite to generate the documentation
+ 4. run rosdoc_lite to generate the documentation
 
  ```
 roscd myworkcell_core
