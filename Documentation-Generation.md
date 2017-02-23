@@ -25,7 +25,23 @@ We have completed and tested our Scan-N-Plan program and we need to release the 
 class ScanNPlan
  ```
 
- 3. Annotate above the transformPoseClass
+ 3.  Annotate above the start function
+
+ ``` c++
+  /**
+   * @brief start performs the robot alorithms functions of the ScanNPlan of
+   * the node. The start method makes a service request for a transform that
+   * localizes the part.  The start method moves the "manipulator"
+   * move group to the localization target.  The start method requests
+   * a cartesian path based on the localization target.  The start method
+   * sends the cartesian path to the actionlib client for execution, bypassig
+   * MoveIt!
+   * @param base_frame is a string that specifies the reference frame
+   * coordinate system.
+   */
+void start()
+ ```
+4. Annotate above the transformPoseClass
 
  ``` c++
 /**
@@ -35,27 +51,15 @@ class ScanNPlan
 */
 geometry_msgs::Pose transformPose(const geometry_msgs::Pose& in) const
  ```
-
- 4.  Annotate above the start function
-
- ``` c++
-/**
- * @brief start performs the functionality of the node.  First, start transforms the pose from the reference frame
- * into the world frame.  Second, start sends the new pose to the planner to generate a trajectory.  Lastly, start
- * recieves the trajectory and sends it to the robot for execution.
- */
-void start()
- ```
-
  5. Annotate above the main function
 
  ``` c++
 /**
- * @brief main sets up the node, ScanNPlan class and starts the spinner
+ * @brief main is the ros interface for the ScanNPlan Class
  * @param argc ROS uses this to parse remapping arguments from the command line.
  * @param argv ROS uses this to parse remapping arguments from the command line.
- * @TODO add return
- * @return no return
+ * @return ROS provides typical return codes, 0 or -1, depending on the
+ * execution.
  */
 int main(int argc, char** argv)
  ```
