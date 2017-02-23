@@ -25,7 +25,7 @@ We have completed and tested our Scan-N-Plan program and we need to release the 
 class ScanNPlan
  ```
 
- 3.  Annotate above the start function
+ 3.  Annotate above the start method
 
  ``` c++
   /**
@@ -41,14 +41,15 @@ class ScanNPlan
    */
 void start()
  ```
-4. Annotate above the transformPoseClass
+4. Annotate above the flipPose
 
  ``` c++
-/**
-* @brief transformPose performs simple coordinate transformation of a Pose from the reference frame to the world frame
-* @param in is the Pose of the object with respect to the base frame
-* @return transformed pose with respect to the world frame in geometry_msgs::Pose message format
-*/
+  /**
+   * @brief flipPose rotates the input transform by 180 degrees about the
+   * x-axis
+   * @param in geometry_msgs::Pose reference to the input transform
+   * @return geometry_msgs::Pose of the flipped output transform
+   */
 geometry_msgs::Pose transformPose(const geometry_msgs::Pose& in) const
  ```
  5. Annotate above the main function
