@@ -10,7 +10,7 @@ The ROS Scan-N-Plan application is complete and documented.  Now we want to test
 [rostest](http://wiki.ros.org/rostest): ROS wrapper for XUnit test framework
 
 ## 3. Scan-N-Plan Application: Problem Statement
-We have completed and and documented our Scan-N-Plan program.  We need to create a test framework so we can be sure our program runs as intended after it is built. Your goal is to create the unit test frame work and write a few tests. 
+We have completed and and documented our Scan-N-Plan program.  We need to create a test framework so we can be sure our program runs as intended after it is built. In addition to ensuring the code runs as intended, unit tests allow you to easily check if new code changes functionality in unexpected ways.  Your goal is to create the unit test frame work and write a few tests. 
 
 ## 4. Scan-N-Plan Application: Guidance
 
