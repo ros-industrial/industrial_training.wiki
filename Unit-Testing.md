@@ -49,7 +49,7 @@ int main(int argc, char **argv){
 }
 ```
  6. Edit myworkcell_core CMakeLists.txt to build the u_test.cpp file.  Append CMakeLists.txt:
-```
+``` cmake
 if(CATKIN_ENABLE_TESTING)
   find_package(rostest REQUIRED)
   add_rostest_gtest(utest_node test/utest_launch.test src/test/utest.cpp)
