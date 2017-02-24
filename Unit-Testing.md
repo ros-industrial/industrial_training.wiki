@@ -100,3 +100,16 @@ This means our framework is functional and now we can add usefull unit tests.
 ``` c++
 #include <fake_ar_publisher/ARMarker.h>
 ```
+
+ 2. Declare a global variable:
+``` c++
+fake_ar_publisher::ARMarkerConstPtr test_msg_;
+```
+
+ 3. Write a unit test to check the reference frame of the ar_pose_marker:
+``` c++
+TEST(TestSuite, ar_topic_test)
+{
+  ASSERT_TRUE(test_msg_->header.frame_id=="camera_frame");
+}
+```
