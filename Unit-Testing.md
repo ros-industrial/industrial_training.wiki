@@ -1,44 +1,19 @@
-## Motivation
+>In this exercise we will write a unit tests in the myworkcell_core package.
 
-The ROS Scan-N-Plan application is complete.  Now we want to test the program to make sure it behaves as expected. 
+## 1. Motivation
 
-## Information and Resources
+The ROS Scan-N-Plan application is complete and documented.  Now we want to test the program to make sure it behaves as expected. 
+
+## 2. Information and Resources
 [Google Test](https://github.com/google/googletest): C++ XUnit test framework
 
 [rostest](http://wiki.ros.org/rostest): ROS wrapper for XUnit test framework
 
-## Scan-N-Plan Application: Problem Statement
-We have completed and tested our Scan-N-Plan program and we need to release the code to the public. Your goal is to ensure the code we have created conforms to the ROS C++ Style Guide. 
+## 3. Scan-N-Plan Application: Problem Statement
+We have completed and and documented our Scan-N-Plan program.  We need to create a test framework so we can be sure our program runs as intended after it is built. Your goal is to create the unit test frame work and write a few tests. 
 
-## Scan-N-Plan Application: Guidance
+## 4. Scan-N-Plan Application: Guidance
 
-###Configure Package
+### 4.1 Write test
 
- 1. Add a build dependency on roslint to your package's package.xml:
-
- ``` xml
-<build_depend>roslint</build_depend>
- ```
-
- 2. Add roslint to catkin REQUIRED COMPONENTS in  CMakeLists.txt:
-
- ``` cmake
-find_package(catkin REQUIRED COMPONENTS
-  ...
-  roslint
-)
- ```
-
- 3. Invoke roslint function from CMakeLists.txt
-
- ``` cmake
-roslint_cpp()
- ```
-
-### Run roslint
- 1. To run roslint:
-
- ```
-roscd myworkcell_core
-catkin_make --make-args roslint
- ```
+ 1. Create a folder in the myworkcell_core
