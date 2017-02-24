@@ -16,4 +16,15 @@ We have completed and and documented our Scan-N-Plan program.  We need to create
 
 ### 4.1 Write test
 
- 1. Create a folder in the myworkcell_core
+ 1. Create a `test` folder in the myworkcell_core/src folder. In the workspace directory:
+```
+catkin build
+source devel/setup.bash
+roscd myworkcell_core
+mkdir src/test
+```
+ 2. Create utest.cpp file in the `myworkcell_core/src/test` folder:
+```
+touch src/test/utest.cpp
+```
+ 3. Open utest.cpp in QT and 
