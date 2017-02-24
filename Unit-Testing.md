@@ -112,10 +112,14 @@ fake_ar_publisher::ARMarkerConstPtr test_msg_;
 ``` c++
 
 ```
- 4. Verify that the new test passes:
+ 4. Run the test:
 ```
 catkin build
 catkin run_tests
 ```
-The console output should show:
-
+ 5. view the results of the test:
+```
+catkin_test_results build/myworkcell_core
+```
+You should see:
+Summary: 2 tests, 0 errors, 0 failures
