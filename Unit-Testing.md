@@ -82,8 +82,18 @@ catkin build
 catkin run_tests
 ```
 The console output should show:
+```
+[ROSTEST]-----------------------------------------------------------------------
 
-This means our framework is function and now we can add usefull unit tests.
+[myworkcell_core.rosunit-unit_test_node/myworkcell_core_framework][passed]
+
+SUMMARY
+ * RESULT: SUCCESS
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+```
+This means our framework is functional and now we can add usefull unit tests.
 
 ### 4.2 Write the unit tests
  1. Since we will be testing the messages we get from the fake_ar_publisher package, include the relevant header file:
