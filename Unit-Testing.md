@@ -14,7 +14,7 @@ We have completed and and documented our Scan-N-Plan program.  We need to create
 
 ## 4. Scan-N-Plan Application: Guidance
 
-### 4.1 Write test
+### 4.1 Create the 
 
  1. Create a `test` folder in the myworkcell_core/src folder. In the workspace directory:
 ```
@@ -27,4 +27,43 @@ mkdir src/test
 ```
 touch src/test/utest.cpp
 ```
- 3. Open utest.cpp in QT and 
+
+ 3. Open utest.cpp in QT and include ros & gtest:
+```
+#include <ros/ros.h>
+#include <gtest/gtest.h>
+```
+
+ 4. Write a dummy test that will return true if executed. This will test our framework and we will replace it later with more useful tests:
+```
+TEST(TestSuite, myworkcell_core_framework){
+  ASSERT(true);
+}
+```
+
+ 5. Next include the general main function, which will execute the unit tests we write later:
+```
+int main(int argc, char **argv){
+  testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
+}
+```
+ 6. Edit myworkcell_core CMakeLists.txt to build the u_test.cpp file.  Append CMakeLists.txt:
+```
+if(CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  add_rostest_gtest(utest_node test/utest_launch.test src/test/utest.cpp)
+  target_link_libraries(utest_node ${catkin_LIBRARIES})
+endif()
+```
+ 7. Test the framework
+```
+catkin build
+catkin run_tests
+```
+
+### 4.2 Write the unit tests
+ 1. Since we will be testing the messages we get from the fake_ar_publisher package, include the relevant header file:
+```
+#include <fake_ar_publisher/ARMarker.h>
+```
