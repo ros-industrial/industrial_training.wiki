@@ -48,6 +48,7 @@ int main(int argc, char **argv){
   return RUN_ALL_TESTS();
 }
 ```
+
  6. Edit myworkcell_core CMakeLists.txt to build the u_test.cpp file.  Append CMakeLists.txt:
 ``` cmake
 if(CATKIN_ENABLE_TESTING)
@@ -55,14 +56,18 @@ if(CATKIN_ENABLE_TESTING)
   add_rostest_gtest(utest_node test/utest_launch.test src/test/utest.cpp)
   target_link_libraries(utest_node ${catkin_LIBRARIES})
 endif()
+```
+
  7. Create a test folder under myworkcell_core
 ```
 mkdir test
 ```
+
  8. Create a test launch file:
 ```
 touch test/utest_launch.test
 ```
+
  9. Open the utest_launch.test file in QT and populate the file:
 ``` xml
 <?xml version="1.0"?>
@@ -70,6 +75,7 @@ touch test/utest_launch.test
   <test test-name="unit_test_node" pkg="myworkcell_core" type="utest_node"/>
 </launch>
 ```
+
  7. Test the framework
 ```
 catkin build
@@ -81,6 +87,6 @@ This means our framework is function and now we can add usefull unit tests.
 
 ### 4.2 Write the unit tests
  1. Since we will be testing the messages we get from the fake_ar_publisher package, include the relevant header file:
-```
+``` c++
 #include <fake_ar_publisher/ARMarker.h>
 ```
