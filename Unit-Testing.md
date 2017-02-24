@@ -108,8 +108,12 @@ fake_ar_publisher::ARMarkerConstPtr test_msg_;
 
  3. Write a unit test to check the reference frame of the ar_pose_marker:
 ``` c++
-TEST(TestSuite, ar_topic_test)
-{
-  ASSERT_TRUE(test_msg_->header.frame_id=="camera_frame");
-}
+
 ```
+ 4. Verify that the new test passes:
+```
+catkin build
+catkin run_tests
+```
+The console output should show:
+
