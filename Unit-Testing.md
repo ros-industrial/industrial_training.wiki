@@ -29,20 +29,20 @@ touch src/test/utest.cpp
 ```
 
  3. Open utest.cpp in QT and include ros & gtest:
-```
+``` c++
 #include <ros/ros.h>
 #include <gtest/gtest.h>
 ```
 
  4. Write a dummy test that will return true if executed. This will test our framework and we will replace it later with more useful tests:
-```
+``` c++
 TEST(TestSuite, myworkcell_core_framework){
   ASSERT(true);
 }
 ```
 
  5. Next include the general main function, which will execute the unit tests we write later:
-```
+``` c++
 int main(int argc, char **argv){
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
@@ -64,7 +64,7 @@ mkdir test
 touch test/utest_launch.test
 ```
  9. Open the utest_launch.test file in QT and populate the file:
-```
+``` xml
 <?xml version="1.0"?>
 <launch>
   <test test-name="unit_test_node" pkg="myworkcell_core" type="utest_node"/>
@@ -78,6 +78,7 @@ catkin run_tests
 The console output should show:
 
 This means our framework is function and now we can add usefull unit tests.
+
 ### 4.2 Write the unit tests
  1. Since we will be testing the messages we get from the fake_ar_publisher package, include the relevant header file:
 ```
