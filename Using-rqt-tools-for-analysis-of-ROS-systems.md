@@ -14,19 +14,19 @@ The Scan-N-Plan application is complete.  We would like to further inspect the d
 In complex applications, it may be helpful to get a visual representation of the ROS node interactions.
 1. Launch the Scan-N-Plan workcell:
 ```
-2. roslaunch myworkcell_support setup.launch 
+roslaunch myworkcell_support setup.launch 
 ```
-3. In a 2nd terminal, launch the rqt_graph:
+2. In a 2nd terminal, launch the rqt_graph:
 ```
 rqt_graph
 ```
-4. Here we can see the basic layout of our Scan-N-Plan application:
+3. Here we can see the basic layout of our Scan-N-Plan application:
 ![](https://github.com/AustinDeric/images/blob/master/basic_rqt_graph.png)
-5. In a 3rd terminal, launch the descartes path planner.:
+4. In a 3rd terminal, launch the descartes path planner.:
 ```
 rosrun myworkcell_core myworkcell_node
 ```
-6. You must update the graph while the node is running because the graph will not update automatically.  After the update, we see our updated ROS network contains out myworkcell_node. Also, The myworkcell_node is publishing a new topic `/move_group/goal` which is subscribed by the move_group node. 
+5. You must update the graph while the node is running because the graph will not update automatically.  After the update, we see our updated ROS network contains out myworkcell_node. Also, The myworkcell_node is publishing a new topic `/move_group/goal` which is subscribed by the move_group node. 
 ![](https://github.com/AustinDeric/images/blob/master/planned_rqt_graph.png)
 
 ### 4.2`rqt_console`: view messages:
