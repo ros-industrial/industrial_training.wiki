@@ -167,8 +167,8 @@ stomp/manipulator:
 
 1.  In Rviz, select robot start and goal positions and plan:
   * In the "Motion Planning" panel, go to the "Planning" tab.
-  * Click the "Select Start State" drop-down, select "mr_home" and click "Update"
-  * Click the "Select Goal State" drop-down, select "mr_pose2" and click "Update"
+  * Click the "Select Start State" drop-down, select "allZeros" and click "Update"
+  * Click the "Select Goal State" drop-down, select "home" and click "Update"
   * Click the "Plan" button and watch the arm move past obstacles to reach the goal position. The blue line shows the tool path.
 
 ### Explore STOMP 
