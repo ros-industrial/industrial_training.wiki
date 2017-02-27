@@ -19,35 +19,46 @@ We have completed and and documented our Scan-N-Plan program.  We need to create
 ### 4.1 Create the unit test frame work
 
 1. Create a `test` folder in the myworkcell_core/src folder. In the workspace directory:
+
 ```
 catkin build
 source devel/setup.bash
 roscd myworkcell_core
 mkdir src/test
 ```
+
 2. Create utest.cpp file in the `myworkcell_core/src/test` folder:
+
 ```
 touch src/test/utest.cpp
 ```
+
 3. Open utest.cpp in QT and include ros & gtest:
+
 ``` c++
 #include <ros/ros.h>
 #include <gtest/gtest.h>
 ```
+
 4. Write a dummy test that will return true if executed. This will test our framework and we will replace it later with more useful tests:
+
 ``` c++
 TEST(TestSuite, myworkcell_core_framework){
   ASSERT(true);
 }
 ```
+
 5. Next include the general main function, which will execute the unit tests we write later:
+
 ``` c++
 int main(int argc, char **argv){
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }
 ```
+
 6. Edit myworkcell_core CMakeLists.txt to build the u_test.cpp file.  Append CMakeLists.txt:
+
 ``` cmake
 if(CATKIN_ENABLE_TESTING)
   find_package(rostest REQUIRED)
@@ -55,22 +66,30 @@ if(CATKIN_ENABLE_TESTING)
   target_link_libraries(utest_node ${catkin_LIBRARIES})
 endif()
 ```
+
 7. Create a test folder under myworkcell_core
+
 ```
 mkdir test
 ```
+
 8. Create a test launch file:
+
 ```
 touch test/utest_launch.test
 ```
+
 9. Open the utest_launch.test file in QT and populate the file:
+
 ``` xml
 <?xml version="1.0"?>
 <launch>
   <test test-name="unit_test_node" pkg="myworkcell_core" type="utest_node"/>
 </launch>
 ```
+
 10. Test the framework
+
 ```
 catkin build
 catkin run_tests
@@ -107,7 +126,7 @@ fake_ar_publisher::ARMarkerConstPtr test_msg_;
  4. Run the test:
 ```
 catkin build
-rostest 
+rostest myworkcell_core utest_launch.test
 ```
  5. view the results of the test:
 ```
