@@ -34,11 +34,32 @@ kill the rqt_graph application in the 2nd terminal and run rqt_console:
 ```
 rqt_console
 ```
-Rerun the myworkcell_node:
+Run the path planner:
 ```
 rosrun myworkcell_core myworkcell_node
 ```
 The rqt_console automatically updates, showing the logic behind the path planner:
 ![](https://github.com/AustinDeric/images/blob/master/rqt_console_output.png)
 
- `rqt_plot`: view data plots
+### 4.3 `rqt_plot`: view data plots
+rqt_plot is an easy way to plot ROS data in real time.  In this example, we will plot robot joint velocities from our path plan.
+kill the rqt_console application in the 2nd terminal and run rqt_plot:
+```
+rqt_plot
+```
+in the `Topic` field add the following topics:
+```
+/joint_states/position[0]
+/joint_states/position[1]
+/joint_states/position[2]
+/joint_states/position[3]
+/joint_states/position[4]
+/joint_states/position[5]
+```
+Then run the path planner:
+```
+rosrun myworkcell_core myworkcell_node
+```
+We can see the joint positions streaming in real-time:
+![](https://github.com/AustinDeric/images/blob/master/plot.png)
+
