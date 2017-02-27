@@ -37,7 +37,7 @@
   <param name="planning_plugin" value="$(arg planning_plugin)" />
   <param name="request_adapters" value="$(arg planning_adapters)" />
   <param name="start_state_max_bounds_error" value="$(arg start_state_max_bounds_error)" />
-  <rosparam command="load" file="$(find myworkcell_moveit_config)/config/stomp_config.yaml"/>
+  <rosparam command="load" file="$(find myworkcell_moveit_config)/config/stomp_planning.yaml"/>
 
 </launch>
  ``````
