@@ -162,11 +162,7 @@ stomp/manipulator:
 
 1.  In a sourced terminal, run the **demo.launch** file:
   ```
- roslaunch myworkcell_moveit_config demo.launch rviz:=false
-  ```
-1.  In another terminal, run the **moveit_rviz.launch** file to bring up Rviz:
-  ```
-roslaunch myworkcell_moveit_config moveit_rviz.launch
+ roslaunch myworkcell_moveit_config demo.launch
   ```
 
 1.  In Rviz, select robot start and goal positions and plan:
