@@ -11,43 +11,44 @@ The Scan-N-Plan application is complete.  We would like to further inspect the d
 
 ## 4. Scan-N-Plan Application: Guidance 
 ### 4.1 `rqt_graph`: view node interaction
-Launch the Scan-N-Plan workcell:
+In complex applications, it may be helpful to get a visual representation of the ROS node interactions.
+1. Launch the Scan-N-Plan workcell:
 ```
-roslaunch myworkcell_support setup.launch 
+2. roslaunch myworkcell_support setup.launch 
 ```
-In a 2nd terminal, launch the rqt_graph:
+3. In a 2nd terminal, launch the rqt_graph:
 ```
 rqt_graph
 ```
-Here we can see the basic layout of our Scan-N-Plan application:
+4. Here we can see the basic layout of our Scan-N-Plan application:
 ![](https://github.com/AustinDeric/images/blob/master/basic_rqt_graph.png)
-In a 3rd terminal, launch the descartes path planner.:
+5. In a 3rd terminal, launch the descartes path planner.:
 ```
 rosrun myworkcell_core myworkcell_node
 ```
-You must update the graph while the node is running because the graph will not update automatically.  After the update, we see our updated ROS network contains out myworkcell_node. Also, The myworkcell_node is publishing a new topic `/move_group/goal` which is subscribed by the move_group node. 
+6. You must update the graph while the node is running because the graph will not update automatically.  After the update, we see our updated ROS network contains out myworkcell_node. Also, The myworkcell_node is publishing a new topic `/move_group/goal` which is subscribed by the move_group node. 
 ![](https://github.com/AustinDeric/images/blob/master/planned_rqt_graph.png)
 
 ### 4.2`rqt_console`: view messages:
 Now, we would like to see the output of the path planner.  rqt_console is a great gui for viewing ROS topics.
-kill the rqt_graph application in the 2nd terminal and run rqt_console:
+1. Kill the rqt_graph application in the 2nd terminal and run rqt_console:
 ```
 rqt_console
 ```
-Run the path planner:
+2. Run the path planner:
 ```
 rosrun myworkcell_core myworkcell_node
 ```
-The rqt_console automatically updates, showing the logic behind the path planner:
+3. The rqt_console automatically updates, showing the logic behind the path planner:
 ![](https://github.com/AustinDeric/images/blob/master/rqt_console_output.png)
 
 ### 4.3 `rqt_plot`: view data plots
 rqt_plot is an easy way to plot ROS data in real time.  In this example, we will plot robot joint velocities from our path plan.
-kill the rqt_console application in the 2nd terminal and run rqt_plot:
+1. Kill the rqt_console application in the 2nd terminal and run rqt_plot:
 ```
 rqt_plot
 ```
-in the `Topic` field add the following topics:
+2. In the `Topic` field add the following topics:
 ```
 /joint_states/position[0]
 /joint_states/position[1]
@@ -56,10 +57,10 @@ in the `Topic` field add the following topics:
 /joint_states/position[4]
 /joint_states/position[5]
 ```
-Then run the path planner:
+3. Then run the path planner:
 ```
 rosrun myworkcell_core myworkcell_node
 ```
-We can see the joint positions streaming in real-time:
+4. We can see the joint positions streaming in real-time:
 ![](https://github.com/AustinDeric/images/blob/master/plot.png)
 
