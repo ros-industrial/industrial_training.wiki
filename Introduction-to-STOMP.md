@@ -13,6 +13,9 @@
  * We'll then generate STOMP plans from the [Rviz Motion Planning Plugin](http://docs.ros.org/hydro/api/moveit_ros_visualization/html/doc/tutorial.html)
 
 ## Prerequisites 
+ * Clone industrial_moveit into your workspace
+   * git clone https://github.com/ros-industrial/industrial_moveit.git
+   * git checkout kinetic-devel
  * A **moveit_config** package created with the [ MoveIt! Setup Assistant ](http://docs.ros.org/hydro/api/moveit_setup_assistant/html/doc/tutorial.html)
 
 ## Steps
