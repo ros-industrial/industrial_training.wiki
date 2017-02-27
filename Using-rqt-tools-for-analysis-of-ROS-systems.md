@@ -29,7 +29,7 @@ You must update the graph while the node is running because the graph will not u
 ![](https://github.com/AustinDeric/images/blob/master/planned_rqt_graph.png)
 
 ### 4.2`rqt_console`: view messages:
-We would like to inspect the 
+Now, we would like to see the output of the path planner.  rqt_console is a great gui for viewing ROS topics.
 kill the rqt_graph application in the 2nd terminal and run rqt_console:
 ```
 rqt_console
