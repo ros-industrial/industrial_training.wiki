@@ -1,16 +1,44 @@
-## Motivation
+> In this exercise we will use rqt_console, rqt_graph and urdf_to_graphviz to understand behavior of the ROS system. 
+
+## 1. Motivation
 When complicated multi-node ros systems are running it can be important to understand the interactions of nodes.  
 
-## Information and Resources
+## 2. Information and Resources
 [Using a catkin workspace](http://wiki.ros.org/catkin/Tutorials/using_a_workspace)
 
-## Scan-N-Plan Application: Problem Statement
-We have a good installation of ROS, and we need to take the first step to setting up our particular application.  Your goal is to create a workspace, a catkin workspace, for your application and it's supplements. 
+## 3. Scan-N-Plan Application: Problem Statement
+The Scan-N-Plan application is complete.  We would like to further inspect the descartes path planner's relation in our ROS application, the path planner's logic and the resulting plan.
 
-## Scan-N-Plan Application: Guidance 
+## 4. Scan-N-Plan Application: Guidance 
+### 4.1 `rqt_graph`: view node interaction
+Launch the Scan-N-Plan workcell:
+```
+roslaunch myworkcell_support setup.launch 
+```
+In a 2nd terminal, launch the rqt_graph:
+```
+rqt_graph
+```
+Here we can see the basic layout of our Scan-N-Plan application:
+![](https://github.com/AustinDeric/images/blob/master/basic_rqt_graph.png)
+In a 3rd terminal, launch the descartes path planner.:
+```
+rosrun myworkcell_core myworkcell_node
+```
+You must update the graph while the node is running because the graph will not update automatically.  After the update, we see our updated ROS network contains out myworkcell_node. Also, The myworkcell_node is publishing a new topic `/move_group/goal` which is subscribed by the move_group node. 
+![](https://github.com/AustinDeric/images/blob/master/planned_rqt_graph.png)
 
- `rqt_console`: view messages 
+### 4.2`rqt_console`: view messages:
+We would like to inspect the 
+kill the rqt_graph application in the 2nd terminal and run rqt_console:
+```
+rqt_console
+```
+Rerun the myworkcell_node:
+```
+rosrun myworkcell_core myworkcell_node
+```
+The rqt_console automatically updates, showing the logic behind the path planner:
+![](https://github.com/AustinDeric/images/blob/master/rqt_console_output.png)
 
- `rqt_graph`: view node interaction 
-
- `rqt_plot`: view data plots 
+ `rqt_plot`: view data plots
