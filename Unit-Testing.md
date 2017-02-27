@@ -16,7 +16,8 @@ We have completed and and documented our Scan-N-Plan program.  We need to create
 
 ## 4. Scan-N-Plan Application: Guidance
 
-### 4.1 Create the 
+### 4.1 Create the unit test frame work
+
 1. Create a `test` folder in the myworkcell_core/src folder. In the workspace directory:
 ```
 catkin build
