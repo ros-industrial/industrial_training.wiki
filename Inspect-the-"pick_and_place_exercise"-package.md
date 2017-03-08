@@ -1,13 +1,17 @@
 >In this exercise, we will get familiar with all the files that you'll be interacting with throughout these exercises. 
 
+## 1. Acquire the Workspace
+```
+cp -r ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws ~/perception_driven_ws
+
 ## 1. Setup dependencies
 ```
-cd ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws/src/
+cd ~/perception_driven_ws/src/
 wstool update
 ```
 ## 2. Locate and navigate into the package
 ```
-cd ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws/src/collision_avoidance_pick_and_place/
+cd ~/perception_driven_ws/src/collision_avoidance_pick_and_place/
 ```
 
 ## 3. Look into each file in the launch directory
