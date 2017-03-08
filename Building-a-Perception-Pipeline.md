@@ -14,7 +14,7 @@ We will create a new catkin workspace, since this exercise does not overlap with
   1. Disable automatic sourcing of your previous catkin workspace:
     1. `gedit ~/.bashrc`
     1. comment out (`#`) the last line, sourcing your `~/catkin_ws/devel/setup.bash`
-       _Note_: that this means you'll need to manually source the setup file from your new catkin workspace in each new terminal window.
+       _Note: that this means you'll need to manually source the setup file from your new catkin workspace in each new terminal window._
     1. Build and source this new workspace.
       `source ~/perception_ws/devel/setup.bash`
 
@@ -26,7 +26,7 @@ Most of the infrastructure for a ros node has already been completed for you; th
 
 
  1. Headers:
-   _**Note** - You will have to uncomment the PCL related headers as you go 
+   **Note** - You will have to uncomment the PCL related headers as you go 
 
  1. int main():
 The `main` function has been provided along with a while loop within the main function
