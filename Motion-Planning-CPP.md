@@ -81,8 +81,6 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
 
   ---
 
-  > **NOTE: There are some issues with how previous packages are configured that cause the motion to be not what is expected.  Please make the updates below to place the "box" tag in the expected position (on the table)
-
   1. Edit `workcell.xacro` and change the `world_to_camera` orientation to use a rotation of 3.14159 (instead of 1.57).
 
     _This points the camera down (at the table), rather than sideways_
