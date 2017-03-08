@@ -3,13 +3,14 @@
 ## 1. Acquire the Workspace
 ```
 cp -r ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws ~/perception_driven_ws
+```
 
-## 1. Setup dependencies
+## 2. Setup dependencies
 ```
 cd ~/perception_driven_ws/src/
 wstool update
 ```
-## 2. Locate and navigate into the package
+## 3. Locate and navigate into the package
 ```
 cd ~/perception_driven_ws/src/collision_avoidance_pick_and_place/
 ```
