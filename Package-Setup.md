@@ -5,8 +5,9 @@
 ## 1. Build Package Dependencies
 In a terminal type:
 ```
-cd ~/industrial_training/exercises/Perception-Driven_Manipulation/template_ws
+cd ~/perception_driven_ws
 catkin build --cmake-args -G 'CodeBlocks - Unix Makefiles'
+source devel/setup.bash
 ```
 ## 2. Import Package into QT
 In QT do the following:
