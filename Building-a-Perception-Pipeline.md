@@ -24,7 +24,6 @@ We will create a new catkin workspace, since this exercise does not overlap with
 ## 2. Intro (Review Existing Code)
 Most of the infrastructure for a ros node has already been completed for you; the focus of this exercise is the perception algorithms/pipleline. The `CMakelists.txt` and `package.xml` are complete and an executable has been provided. You could run the executable as is, but you would get errors. At this time we will explore the source code that has been provided - browse the provided `perception_node.cpp` file. The following are highlights of what is included.
 
-
  1. Headers:
    **Note** - You will have to uncomment the PCL related headers as you go 
 
@@ -262,7 +261,7 @@ The task of filling in the middle section containing the perception algorithms i
 
     std::vector<pcl::PointIndices> cluster_indices;
     pcl::EuclideanClusterExtraction<pcl::PointXYZ> ec;
-    ec.setClusterTolerance (0.02); // 2cm
+    ec.setClusterTolerance (0.01); // 2cm
     ec.setMinClusterSize (300);
     ec.setMaxClusterSize (10000);
     ec.setSearchMethod (tree);
