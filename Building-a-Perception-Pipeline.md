@@ -295,7 +295,7 @@ The task of filling in the middle section containing the perception algorithms i
  4. When you are satisfied with the cluster extraction results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes.
 
 ### 3.5 Other Filters/Options (optional)
-#### 2.5.1 Create a CropBox Filter
+#### 3.5.1 Create a CropBox Filter
 
  1. Change code
     This method is similar to the pass-through filter from Sub-Task 2, but instead of using three pass-through filters in series, you can use one CropBox filter. Documentation on the CropBox filter can be found [here](http://docs.pointclouds.org/trunk/classpcl_1_1_crop_box.html).
