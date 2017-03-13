@@ -368,7 +368,7 @@ The task of filling in the middle section containing the perception algorithms i
 
     **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
-##### 2.5.1.1 Viewing Result
+##### 3.5.1.1 Viewing Result
  1. Open multiple terminals
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
@@ -394,7 +394,7 @@ The task of filling in the middle section containing the perception algorithms i
  2. View results
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
 
-#### 2.5.2 Create a Statistical Outlier Removal
+#### 3.5.2 Create a Statistical Outlier Removal
 
  1. Change code
     This method does not necessarily add complexity or information to our end result, but it is often useful. A tutorial can be found [here](http://pointclouds.org/documentation/tutorials/statistical_outlier.php#statistical-outlier-removal).
@@ -460,7 +460,7 @@ The task of filling in the middle section containing the perception algorithms i
 
     **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
-##### 2.5.2.1 Viewing Result
+##### 3.5.2.1 Viewing Result
  1. Open multiple terminals
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
@@ -486,7 +486,7 @@ The task of filling in the middle section containing the perception algorithms i
  2. View results
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
 
-#### 2.5.3 Create a Broadcast Transform
+#### 3.5.3 Create a Broadcast Transform
 
 While this is not a filter method, it is directly related to the final project (the capstone project during the training class), so if you have the time, you should implement this to get a better understanding of how the demo works. 
 
@@ -519,7 +519,7 @@ While this is not a filter method, it is directly related to the final project (
     ```
     catkin build
     ```
-##### 2.5.3.1 Viewing Result
+##### 3.5.3.1 Viewing Result
  1. Open multiple terminals
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
@@ -545,7 +545,7 @@ While this is not a filter method, it is directly related to the final project (
  2. View results
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
 
-#### 2.5.4 Create a Polygonal Segmentation
+#### 3.5.4 Create a Polygonal Segmentation
 This method was included primarily to have something that ties in directly to the demo that you will be programming in session 5. This demo uses AR tag perception, but also collision avoidance. The collision avoidance uses a pointcloud to actively determine where the obstacles are. However, becuase the part itself is within the scene, we must subtract the points that comprise the part in order to remove these points from becoming a collision object (which will then make a grasp impossible due to the object colliding with itself).
 
  1. Change code
@@ -666,7 +666,7 @@ Change:
 
     **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
-##### 2.5.4.1 Viewing Result
+##### 3.5.4.1 Viewing Result
  1. Open multiple terminals
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
@@ -692,7 +692,7 @@ Change:
  2. View results
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
 
-#### 2.5.5 Write a launch file
+#### 3.5.5 Write a launch file
 
 While this is not a filter method, it is useful when using PCL or other perception methods because of the number of parameters used in the different methods.  
  1. Change/Insert code
@@ -775,7 +775,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
     </launch>
     ```
 
-##### 2.5.5.1 Viewing Results
+##### 3.5.5.1 Viewing Results
  1. Open multiple terminals
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
