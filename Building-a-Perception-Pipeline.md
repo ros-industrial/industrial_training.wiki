@@ -719,7 +719,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
     z_filter_max=1.0;
     plane_max_iter=50;
     plane_dist_thresh=0.05;
-    cluster_tol=0.02;
+    cluster_tol=0.01;
     cluster_min_size=100;
     cluster_max_size=50000;
     ```
@@ -767,7 +767,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
           z_filter_max: 2.5 <!-- m -->
           plane_max_iterations: 100
           plane_distance_threshold: 0.03
-          cluster_tolerance: 0.02
+          cluster_tolerance: 0.01
           cluster_min_size: 250
           cluster_max_size: 500000
         </rosparam>
