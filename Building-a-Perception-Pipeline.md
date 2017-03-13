@@ -562,6 +562,7 @@ This method was included primarily to have something that ties in directly to th
     Set the input cloud:
     ```c++
     pcl::PointCloud<pcl::PointXYZ>::Ptr sensor_cloud_ptr (new pcl::PointCloud<pcl::PointXYZ>(cloud));
+    pcl::PointCloud<pcl::PointXYZ>::Ptr pick_surface_cloud_ptr(new pcl::PointCloud<pcl::PointXYZ>);
     ```
     Declare instance of filter:
     ```c++
