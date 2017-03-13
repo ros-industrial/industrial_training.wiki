@@ -298,7 +298,7 @@ The task of filling in the middle section containing the perception algorithms i
 #### 2.5.1 Create a CropBox Filter
 
  1. Change code
-    This method is similar to the pass-through filter from Sub-Task 2, but instead of using three pass-through filters in series, you can use one CropBox filter. Documentation on the CropBox filter can be found [here](http://docs.pointclouds.org/trunk/a00244.html#a8fe11bc1a3cde83535ef702d42eacf3a).
+    This method is similar to the pass-through filter from Sub-Task 2, but instead of using three pass-through filters in series, you can use one CropBox filter. Documentation on the CropBox filter can be found [here](http://docs.pointclouds.org/trunk/classpcl_1_1_crop_box.html).
 
     Within perception_node.cpp, find section
     ```c++
