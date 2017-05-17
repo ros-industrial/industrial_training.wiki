@@ -34,13 +34,13 @@
     * Right click in the file browser's main panel and select "New Folder".
     * Name the folder "ex0.3" and press "return".
 
-  1. Make a file _test.txt_ inside the newly-created _ex0.3_ folder.
+  2. Make a file _test.txt_ inside the newly-created _ex0.3_ folder.
 
     * Double-click on the _ex0.3_ folder.  Note how the File Browser header changes to show the current folder.
     * Right click in the file browser's main panel and select "New Document", then "Empty Document".
     * Name the file "test.txt" and press "return".
 
- 1. Copying Files
+ 2. Copying Files
 
    Copy the file using one of the following methods:
 
