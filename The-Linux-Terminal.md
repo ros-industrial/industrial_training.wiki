@@ -21,19 +21,19 @@
   * clicking the small 'x' in the terminal tab (not the main terminal window)
   * typing `exit` and hitting enter.
 
- 4. The window will have a single line, which looks like this:
+ 5. The window will have a single line, which looks like this:
 
   `ros-industrial@ros-i-kinetic-vm:~$`
 
   This is called the prompt, where you enter commands. The prompt, by default, provides three pieces of information:
 
-  1. _ros-industrial_ is the login name of the user you are running as.
+  > 1. _ros-industrial_ is the login name of the user you are running as.
 
-  2. _ros-i-kinetic-vm_ is the host name of the computer.
+  > 2. _ros-i-kinetic-vm_ is the host name of the computer.
 
-  3. ~ is the directory in which the terminal is currently in. (More on this later).
+  > 3. ~ is the directory in which the terminal is currently in. (More on this later).
 
-  4. Close the terminal window by typing `exit` or clicking on the red 'x' in the window's titlebar.
+  6. Close the terminal window by typing `exit` or clicking on the red 'x' in the window's titlebar.
 
 ## 2. Navigating Directories and Listing Files
 
