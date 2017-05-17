@@ -115,7 +115,7 @@ Your goal is to create a more intricate system of nodes:
      )
      ```
 
-  7. NOW! you have a service defined in you package and you can attempt to _Build_ the code to generate the service:
+   > 6. NOW! you have a service defined in you package and you can attempt to _Build_ the code to generate the service:
 
    `catkin build`  (or use Qt!)
 
@@ -174,14 +174,14 @@ Your goal is to create a more intricate system of nodes:
 
   1. Create a new node (inside the same `myworkcell_core` package), named `myworkcell_node.cpp`.  This will eventually be our main "application node", that controls the sequence of actions in our Scan & Plan task.  The first action we'll implement is to request the position of the AR target from the Vision Node's `LocalizePart` service we created above.
 
-  1. Be sure to include the standard ros header as well as the header for the `LocalizePart` service:
+  > 1. Be sure to include the standard ros header as well as the header for the `LocalizePart` service:
 
   ``` c++
   #include <ros/ros.h>
   #include <myworkcell_core/LocalizePart.h>
   ```
 
-  1. Create a standard C++ main function, with typical ROS node initialization:
+  > 2. Create a standard C++ main function, with typical ROS node initialization:
 
   ``` c++
   int main(int argc, char **argv)
@@ -195,7 +195,7 @@ Your goal is to create a more intricate system of nodes:
   }
   ```
 
-  1. As in the `vision_node`, We will be using a cpp class "ScanNPlan" to contain most functionality of this node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
+  > 3. As in the `vision_node`, We will be using a cpp class "ScanNPlan" to contain most functionality of this node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
 
   ``` c++
   class ScanNPlan
@@ -212,7 +212,7 @@ Your goal is to create a more intricate system of nodes:
   };
   ```
 
-  1. Within your new ScanNPlan class, define a ROS ServiceClient as a private member variable of the class.  Initialize the ServiceClient in the ScanNPlan constructor, using the same service name as defined earlier ("localize_part"). Create a void function within the ScanNPlan class named `start`, with no arguments. This will contain most of our application workflow.  For now, this function will call the `LocalizePart` service and print the response. 
+  > 4. Within your new ScanNPlan class, define a ROS ServiceClient as a private member variable of the class.  Initialize the ServiceClient in the ScanNPlan constructor, using the same service name as defined earlier ("localize_part"). Create a void function within the ScanNPlan class named `start`, with no arguments. This will contain most of our application workflow.  For now, this function will call the `LocalizePart` service and print the response. 
 
   ``` c++
   class ScanNPlan
@@ -242,7 +242,7 @@ Your goal is to create a more intricate system of nodes:
   };
   ```
 
-  1. Now back in `myworkcell_node`'s `main` function, instantiate an object of the `ScanNPlan` class and call the object's `start` function.
+  > 5. Now back in `myworkcell_node`'s `main` function, instantiate an object of the `ScanNPlan` class and call the object's `start` function.
  
   ``` c++
   ScanNPlan app(nh);
@@ -250,7 +250,7 @@ Your goal is to create a more intricate system of nodes:
   ros::Duration(.5).sleep();  // wait for the class to initialize
   app.start();
   ```
-  1. Edit the package's `CMakeLists.txt` to build the new node (executable), with its associated dependencies.  Add the following rules to the appropriate sections, directly under the matching rules for `vision_node`:
+  > 6. Edit the package's `CMakeLists.txt` to build the new node (executable), with its associated dependencies.  Add the following rules to the appropriate sections, directly under the matching rules for `vision_node`:
 
     ``` cmake
     add_executable(myworkcell_node src/myworkcell_node.cpp)
@@ -260,7 +260,7 @@ Your goal is to create a more intricate system of nodes:
     target_link_libraries(myworkcell_node ${catkin_LIBRARIES})
     ``` 
 
-  5. Build the nodes to check for any compile-time errors:
+  > 7. Build the nodes to check for any compile-time errors:
 
    `catkin build`   (or use Qt!)
 
