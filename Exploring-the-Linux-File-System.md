@@ -26,7 +26,7 @@
 
 ### 2.1 Copying, Moving, and Removing Files
 
- 1. Create a directory and file
+ #### 1. Create a directory and file
 
   1. Make a directory  _\<Home\>/ex0.3_. We will be working within this folder.
 
@@ -40,7 +40,7 @@
     * Right click in the file browser's main panel and select "New Document", then "Empty Document".
     * Name the file "test.txt" and press "return".
 
- 2. Copying Files
+ #### 2. Copying Files
 
    Copy the file using one of the following methods:
 
