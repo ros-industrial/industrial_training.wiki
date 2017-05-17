@@ -31,7 +31,7 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
  1. Add a private node handle to the main method of the `myworkcell_node` in addition to the normal one.
  2. Use the private node handle to load the parameter `base_frame` and store it in a local string object.
 
-   * If no parameter is provided, default to the parameter to `"world"`.
+  >  * If no parameter is provided, default to the parameter to `"world"`.
 
  3. When making the service call to the `vision_node`, use this parameter to fill out the `request::base_frame` field.
  4. Add a `<param>` tag to your launch file to initialize the new value.
