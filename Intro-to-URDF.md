@@ -40,11 +40,11 @@ Your goal is to describe a workcell that features:
 
  4.	Add the required links. See the [irb2400_macro.xacro](https://github.com/ros-industrial/abb/blob/indigo-devel/abb_irb2400_support/urdf/irb2400_macro.xacro#L56-L71) example from an ABB2400.
 
-   1. Add the `world` frame as a "virtual link" (no geometry).
+   5. Add the `world` frame as a "virtual link" (no geometry).
 
      `<link name="world"/>`
 
-   1. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
+   6. Add the `table` frame, and be sure to specify both collision & visual geometry tags. See the `box` type in the XML specification.
 
    ``` xml
      <link name="table">
@@ -61,11 +61,11 @@ Your goal is to describe a workcell that features:
      </link>
    ```
 
-   1. Add the `camera_frame` frame as another virtual link (no geometry).
+   7. Add the `camera_frame` frame as another virtual link (no geometry).
 
      `<link name="camera_frame"/>`
 
-   5.	Connect your links with a pair of fixed joints  Use an `rpy` tag in the `world_to_camera` joint to set its orientation as described in the introduction.
+   8.	Connect your links with a pair of fixed joints  Use an `rpy` tag in the `world_to_camera` joint to set its orientation as described in the introduction.
 
    ``` xml
      <joint name="world_to_table" type="fixed">
@@ -81,7 +81,7 @@ Your goal is to describe a workcell that features:
      </joint>
    ```
 
- 6.	It helps to visualize your URDF as you add links, to verify things look as expected:
+ 9.	It helps to visualize your URDF as you add links, to verify things look as expected:
 
  `roslaunch urdf_tutorial display.launch model:=<RELATIVE_PATH_TO_URDF>`
 
