@@ -30,7 +30,7 @@ Your goal is to describe a workcell that features:
 ## 5 Scan-N-Plan Application: Guidance
 
  1.	It’s customary to put describing files that aren’t code into their own “support” package. URDFs typically go into their own subfolder ''urdf/''. See the [abb_irb2400_support](https://github.com/ros-industrial/abb/tree/indigo-devel/abb_irb2400_support) package. Add a `urdf` sub-folder to your application support package.
- 3.	Create a new `workcell.urdf` file inside the `urdf/` folder and insert the following XML skeleton:
+ 3.	Create a new `workcell.urdf` file inside the `myworkcell_core/urdf/` folder and insert the following XML skeleton:
 
   ``` xml
   <?xml version="1.0" ?>
