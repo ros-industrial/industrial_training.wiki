@@ -2,7 +2,7 @@
 
 ***
 
-# 1. Using the File Browser to Navigate
+## 1. Using the File Browser to Navigate
 
  1. Open the folder browser application we opened in the [[previous exercise|Navigating-the-Ubuntu-GUI]]. You should see an window like the one below. The icons and text above the main window show the current location of the window in the file system. 
 
