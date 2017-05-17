@@ -23,7 +23,7 @@ Your goal is to create a more intricate system of nodes:
  1.	Update the vision node to include a service server
 
  2.	Create a new node which will eventually run the Scan-N-Plan App
-   *  First, we'll create the new node (myworkcell_core) as a service client.  Later, we will expand from there 
+   > *  First, we'll create the new node (myworkcell_core) as a service client.  Later, we will expand from there 
 
 ## 5. Scan-N-Plan Application: Guidance
 
@@ -62,7 +62,7 @@ Your goal is to create a more intricate system of nodes:
     * `message_runtime` provides runtime dependencies for new messages
     * `geometry_msgs` provides the `Pose` message type used in our service definition
 
-    1. Edit the package's `CMakeLists.txt` file to add the new **build-time** dependencies to the existing `find_package` rule:
+   > 1. Edit the package's `CMakeLists.txt` file to add the new **build-time** dependencies to the existing `find_package` rule:
      ``` cmake
      find_package(catkin REQUIRED COMPONENTS
         roscpp
@@ -72,7 +72,7 @@ Your goal is to create a more intricate system of nodes:
      )
      ```
 
-    2. Also in `CMakeLists.txt`, add the new **run-time** dependencies to the existing `catkin_package` rule:
+   > 2. Also in `CMakeLists.txt`, add the new **run-time** dependencies to the existing `catkin_package` rule:
      ``` cmake
      catkin_package(
      #  INCLUDE_DIRS include
@@ -86,7 +86,7 @@ Your goal is to create a more intricate system of nodes:
      )
      ```
 
-    3. Edit the `package.xml` file to add the appropriate build/run dependencies:
+    > 3. Edit the `package.xml` file to add the appropriate build/run dependencies:
      ``` xml
      <build_depend>message_generation</build_depend>
      <run_depend>message_runtime</run_depend>
@@ -94,9 +94,9 @@ Your goal is to create a more intricate system of nodes:
      <run_depend>geometry_msgs</run_depend>
      ```
 
-  6. Edit the package's `CMakeLists.txt` to add rules to generate the new service files:
+   > 4. Edit the package's `CMakeLists.txt` to add rules to generate the new service files:
 
-    1. Uncomment/edit the following `CMakeLists.txt` rule to reference the `LocalizePart` service we defined earlier:
+   > 5. Uncomment/edit the following `CMakeLists.txt` rule to reference the `LocalizePart` service we defined earlier:
 
      ``` cmake
      ## Generate services in the 'srv' folder
@@ -106,7 +106,7 @@ Your goal is to create a more intricate system of nodes:
      )
      ```
 
-    2. Uncomment/edit the following `CMakeLists.txt` rule to enable generation of messages and services:
+     Uncomment/edit the following `CMakeLists.txt` rule to enable generation of messages and services:
      ``` cmake
      ## Generate added messages and services with any dependencies listed here
      generate_messages(
