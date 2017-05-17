@@ -26,9 +26,9 @@
 
 ### 2.1 Copying, Moving, and Removing Files
 
- 1. Create a directory and file
+ ####1. Create a directory and file
 
-  1. Make a directory  _\<Home\>/ex0.3_. We will be working within this folder.
+ #####1. Make a directory  _\<Home\>/ex0.3_. We will be working within this folder.
 
     * Inside the file browser, click on the "Home" shortcut in the left sidebar.
     * Right click in the file browser's main panel and select "New Folder".
@@ -40,7 +40,7 @@
     * Right click in the file browser's main panel and select "New Document", then "Empty Document".
     * Name the file "test.txt" and press "return".
 
- 2. Copying Files
+ 3. Copying Files
 
    Copy the file using one of the following methods:
 
@@ -49,20 +49,20 @@
    * Click on the file, go to the "Copy" from the "Edit" menu, and then "Paste" from the "Edit" menu.<BR>
      _Remember: to see the Menu, hover your mouse above the bar at the top of the screen_
 
- 2. Rename the copied file to _copy.txt_ using one of the following methods:
+ 4. Rename the copied file to _copy.txt_ using one of the following methods:
 
    * Right-click on the copied file, select "Rename..." and enter _copy.txt_.
 
    * Click on the file, press the F2 key, and enter _copy.txt_.
 
- 3. Create a folder _new_ using one of the following methods:
+ 5. Create a folder _new_ using one of the following methods:
 
    * Right-click on an open area of the file browser window, select "New Folder", and naming it _new_
 
    * Select "New Folder" from the "File" menu, and naming it _new_
 
- 4. Move the file _copy.txt_ into the _new_ folder by dragging the file into the _new_ folder.
+ 6. Move the file _copy.txt_ into the _new_ folder by dragging the file into the _new_ folder.
 
- 5. Copy the file _test.txt_ by holding down the Control key while dragging the file into the new folder.
+ 7. Copy the file _test.txt_ by holding down the Control key while dragging the file into the new folder.
 
- 6. Navigate into the _new_ folder, and delete the _test.txt_ folder by clicking on the file, and pressing the delete key.
+ 8. Navigate into the _new_ folder, and delete the _test.txt_ folder by clicking on the file, and pressing the delete key.
