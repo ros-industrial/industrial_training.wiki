@@ -30,39 +30,39 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
  3. Work your way through the tabs on the left from the top down.
 
-   ### a Generate a self-(myworkcell_moveit_config/config/joint_names.yaml):collision matrix.
-   ### b Add a fixed virtual base joint. e.g.
+  ###  1. Generate a self-(myworkcell_moveit_config/config/joint_names.yaml):collision matrix.
+###    2. Add a fixed virtual base joint. e.g.
 
-     ```
-     name = 'FixedBase' (arbitrary)
-     child = 'world' (should match the URDF root link)
-     parent = 'world' (reference frame used for motion planning)
-     type = 'fixed'
-     ```
+###      ```
+###      name = 'FixedBase' (arbitrary)
+###      child = 'world' (should match the URDF root link)
+###      parent = 'world' (reference frame used for motion planning)
+###      type = 'fixed'
+###      ### ``
 
-   ### c. Add a planning group called `manipulator` that names the kinematic chain between `base_link` and `tool0`.
+###    3. Add a planning group called `manipulator` that names the kinematic chain between `base_link` and `tool0`.
 
-     * Set the kinematics solver to `KDLKinematicsPlugin`
+###      * Set the kinematics solver to `KDLKinematicsPlugin`
 
-   ### d. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
+###    4. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
 
-   ### e. Don't worry about adding end effectors/grippers or passive joints for this exercise.
+###    5. Don't worry about adding end effectors/grippers or passive joints for this exercise.
 
-   ### f. Enter author / maintainer info.
+###    6. Enter author / maintainer info.
 
-     _Yes, it's required, but doesn't have to be valid!_
+###      _Yes, it's required, but doesn't have to be valid!_
 
-   ### g. Create a package and name it `myworkcell_moveit_config`.
+###    7. Create a package and name it `myworkcell_moveit_config`.
 
- The outcome of these steps will be a new package that contains a large number of launch and configuration files. At this point, it's possible to do motion planning, but not to execute the plan on any robot.  To try out your new configuration:
+###  The outcome of these steps will be a new package that contains a large number of launch and configuration files. At this point, it's possible to do motion planning, but not to execute the plan on any robot.  To try out your new configuration:
 
-   ```
-   catkin build
-   source ~/catkin_ws/devel/setup.bash
-   roslaunch myworkcell_moveit_config demo.launch
-   ```
+###    ```
+###    catkin build
+###    source ~/catkin_ws/devel/setup.bash
+###    roslaunch myworkcell_moveit_config demo.launch
+###    ```
 
-> Don't worry about learning how to use RViz to move the robot; that's what we'll cover in the next session!
+### > Don't worry about learning how to use RViz to move the robot; that's what we'll cover in the next session!
 
 ## 6. Using MoveIt! with Physical Hardware
 
