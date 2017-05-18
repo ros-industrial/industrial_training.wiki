@@ -30,8 +30,8 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
  3. Work your way through the tabs on the left from the top down.
 
-   ### a. Generate a self-(myworkcell_moveit_config/config/joint_names.yaml):collision matrix.
-   ### b. Add a fixed virtual base joint. e.g.
+   ### a Generate a self-(myworkcell_moveit_config/config/joint_names.yaml):collision matrix.
+   ### b Add a fixed virtual base joint. e.g.
 
      ```
      name = 'FixedBase' (arbitrary)
