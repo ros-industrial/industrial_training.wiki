@@ -28,10 +28,10 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
  2. Select "Create New MoveIt Configuration Package", select the `workcell.xacro` you created previously, then "Load File".
 
- 3. Work your way through the tabs on the left from the top down:
+ 3. Work your way through the tabs on the left from the top down.
 
-   ### 1. Generate a self-(myworkcell_moveit_config/config/joint_names.yaml):collision matrix.
-   ### 2. Add a fixed virtual base joint. e.g.
+   ### a. Generate a self-(myworkcell_moveit_config/config/joint_names.yaml):collision matrix.
+   ### b. Add a fixed virtual base joint. e.g.
 
      ```
      name = 'FixedBase' (arbitrary)
@@ -40,19 +40,19 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
      type = 'fixed'
      ```
 
-   ### 3. Add a planning group called `manipulator` that names the kinematic chain between `base_link` and `tool0`.
+   ### c. Add a planning group called `manipulator` that names the kinematic chain between `base_link` and `tool0`.
 
-     a. Set the kinematics solver to `KDLKinematicsPlugin`
+     * Set the kinematics solver to `KDLKinematicsPlugin`
 
-   ### 4. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
+   ### d. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
 
-   ### 5. Don't worry about adding end effectors/grippers or passive joints for this exercise.
+   ### e. Don't worry about adding end effectors/grippers or passive joints for this exercise.
 
-   ### 6. Enter author / maintainer info.
+   ### f. Enter author / maintainer info.
 
      _Yes, it's required, but doesn't have to be valid!_
 
-   ### 7. Create a package and name it `myworkcell_moveit_config`.
+   ### g. Create a package and name it `myworkcell_moveit_config`.
 
  The outcome of these steps will be a new package that contains a large number of launch and configuration files. At this point, it's possible to do motion planning, but not to execute the plan on any robot.  To try out your new configuration:
 
