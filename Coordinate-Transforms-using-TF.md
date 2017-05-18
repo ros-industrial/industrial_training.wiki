@@ -25,7 +25,7 @@ Specifically, edit the service callback inside the vision_node to transform the 
 
  1. Specify `tf` as a dependency of your core package.
 
-      * Edit `package.xml` (2 lines) and `CMakeLists.txt` (2 lines) as in previous exercises
+      * Edit `package.xml` (`<build_depend>tf</build_depend>` and ` <run_depend>tf</run_depend>`) and `CMakeLists.txt` (`find_package(catkin REQUIRED COMPONENTS` and ` catkin_package` ) as in previous exercises.
 
  2. Add a `tf::TransformListener` object to the vision node (as a class member variable). 
 
