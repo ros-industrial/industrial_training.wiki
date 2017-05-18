@@ -87,7 +87,6 @@ To do this, we need to define a few extra files.
 
  2. Create the `joint_names.yaml` file (`myworkcell_moveit_config/config/joint_names.yaml`):
 
-  
   ``` controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
    ```
 
