@@ -30,8 +30,8 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
  3. Work your way through the tabs on the left from the top down.
 
-   1. Generate a self-collision matrix.
-   2. Add a fixed virtual base joint. e.g.
+   #### 1. Generate a self-collision matrix.
+   #### 2. Add a fixed virtual base joint. e.g.
 
      ```
      name = 'FixedBase' (arbitrary)
@@ -40,19 +40,19 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
      type = 'fixed'
      ```
 
-   1. Add a planning group called `manipulator` that names the kinematic chain between `base_link` and `tool0`.
+   #### 3. Add a planning group called `manipulator` that names the kinematic chain between `base_link` and `tool0`.
 
      a. Set the kinematics solver to `KDLKinematicsPlugin`
 
-   1. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
+   #### 4. Create a few named positions (e.g. "home", "allZeros", etc.) to test with motion-planning.
 
-   1. Don't worry about adding end effectors/grippers or passive joints for this exercise.
+   #### 5. Don't worry about adding end effectors/grippers or passive joints for this exercise.
 
-   1. Enter author / maintainer info.
+   #### 6. Enter author / maintainer info.
 
-     _Yes, it's required, but doesn't have to be valid_
+     _Yes, it's required, but doesn't have to be valid!_
 
-   1. Create a package and name it `myworkcell_moveit_config`.
+   #### 7. Create a package and name it `myworkcell_moveit_config`.
 
  The outcome of these steps will be a new package that contains a large number of launch and configuration files. At this point, it's possible to do motion planning, but not to execute the plan on any robot.  To try out your new configuration:
 
@@ -78,18 +78,17 @@ To do this, we need to define a few extra files.
 
  1. Create a `controllers.yaml` file (`myworkcell_moveit_config/config/controllers.yaml`) with the following contents:
 
-   ```
-   controller_list:
+  ``` controller_list:
      - name: ""
        action_ns: joint_trajectory_action
        type: FollowJointTrajectory
-       joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
-    ```
+       joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint] 
+   ```
 
  2. Create the `joint_names.yaml` file (`myworkcell_moveit_config/config/joint_names.yaml`):
 
-   ```
-   controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+  
+  ``` controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
    ```
 
  3. Fill in the existing, but blank, controller_manager launch file (`myworkcell_moveit_config/launch/myworkcell_moveit_controller_manager.launch.xml`):
