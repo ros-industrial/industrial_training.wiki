@@ -21,7 +21,7 @@ We now have a base ROS node which is subscribing to some information and we want
 Your goal is to create a more intricate system of nodes:
 
  1.	Update the vision node to include a service server
-
+and
  2.	Create a new node which will eventually run the Scan-N-Plan App
    > *  First, we'll create the new node (myworkcell_core) as a service client.  Later, we will expand from there 
 
@@ -37,7 +37,7 @@ Your goal is to create a more intricate system of nodes:
   #response
  ```
 
-  2. Create a folder called `srv` inside your `myworkcell_core` package (at same level as the package's `src` folder)
+  2. Create a folder called `srv` inside your `myworkcell_core` package (at same level as the package's `src` folder)and
 
  ```
   cd ~/catkin_ws/src/myworkcell_core
@@ -55,7 +55,7 @@ Your goal is to create a more intricate system of nodes:
   #response
   geometry_msgs/Pose pose
  ```
-
+and
   5. Edit the package's `CMakeLists.txt` and `package.xml` to add dependencies on key packages:
 
     * `message_generation` is required to build C++ code from the .srv file created in the previous step
@@ -74,7 +74,7 @@ Your goal is to create a more intricate system of nodes:
 
    > 2. Also in `CMakeLists.txt`, add the new **run-time** dependencies to the existing `catkin_package` rule:
      ``` cmake
-     catkin_package(
+     catkin_package(and
      #  INCLUDE_DIRS include
      #  LIBRARIES myworkcell_node
        CATKIN_DEPENDS
@@ -121,7 +121,7 @@ Your goal is to create a more intricate system of nodes:
 
 ### 5.2. Service Server
 
-  1. Edit `vision_node.cpp`; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29) is a resource.
+  1. Edit `vision_node.cpp`; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingSerandviceClient%28c%2B%2B%29) is a resource.
 
   2. Add the header for the service we just created
 
@@ -153,7 +153,7 @@ Your goal is to create a more intricate system of nodes:
 
   6. Now add code to the `localizePart` callback function to fill in the Service Response. Eventually, this callback will transform the pose received from the `fake_ar_publisher` (in `visionCallback`) into the frame specifed in the Service Request.  For now, we will skip the frame-transform, and just pass through the data received from `fake_ar_publisher`.  Copy the pose measurement received from `fake_ar_publisher` (saved to `last_msg_`) directly to the Service Response. 
 
- ``` c++
+ ``` c++and
   bool localizePart(myworkcell_core::LocalizePart::Request& req,
                     myworkcell_core::LocalizePart::Response& res)
   {
@@ -166,7 +166,7 @@ Your goal is to create a more intricate system of nodes:
   }
  ```
 
-  7. You should comment out the `ROS_INFO_STREAM` call in your `visionCallback` function, to avoid cluttering the screen with useless info. Also comment out 'res.pose = p->pose.pose;' in the class to prevent errors later on.
+  7. You should comment out the `ROS_INFO_STREAM` call in your `visionCallback` function, to avoid cluttering the screen with useless info. Also comment out `res.pose = p->pose.pose;` in the class to prevent errors later on.and
 
   8. Build the updated `vision_node`, to make sure there are no compile errors.
 
