@@ -30,7 +30,7 @@ In this exercise, you will generate a MoveIt package for the UR5 workcell you bu
 
  3. Work your way through the tabs on the left from the top down.
 
-   #### 1. Generate a self-collision matrix.
+   #### 1. Generate a self-(myworkcell_moveit_config/config/joint_names.yaml):collision matrix.
    #### 2. Add a fixed virtual base joint. e.g.
 
      ```
@@ -87,8 +87,9 @@ To do this, we need to define a few extra files.
 
  2. Create the `joint_names.yaml` file (`myworkcell_moveit_config/config/joint_names.yaml`):
 
-  ``` controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
-   ```
+  ``` 
+controller_joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+  ```
 
  3. Fill in the existing, but blank, controller_manager launch file (`myworkcell_moveit_config/launch/myworkcell_moveit_controller_manager.launch.xml`):
 
