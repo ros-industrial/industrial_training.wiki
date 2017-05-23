@@ -1,7 +1,6 @@
 In this exercise, we will fill in the appropriate pieces of code to build a perception pipeline. The end goal will be to broadcast a transform with the pose information of the object of interest.
 
 ***
-
 ## 1. Prepare New Workspace:
 We will create a new catkin workspace, since this exercise does not overlap with the previous PlanNScan exercises.
 
@@ -107,7 +106,7 @@ The task of filling in the middle section containing the perception algorithms i
 
  2. View results
     Within Rviz, add a *PointCloud2* Display subscribed to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.2 and saved a new default config or saved a config for that exercise).
-
+    >[[images/cloud_voxel_filtered.png]]
  3. When you are done viewing the results, try changing the voxel filter size from 0.002 to 0.100 and view the results again.  Reset the filter to 0.002 when done.
 
     To see the results of this change, use Ctrl+C to kill the perception node, re-build, and re-run the perception node.  _Note: You do not need to stop any of the other nodes (rviz, rosbag, etc)._
@@ -161,6 +160,7 @@ The task of filling in the middle section containing the perception algorithms i
 
  2. View results
     Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Part of the original point cloud has been "clipped" out of the latest processing result.
+  >[[images/zf_cloud.png]]
 
     Try modifying the X/Y/Z FilterLimits (e.g. +/- 0.5), re-build, and re-run.  Observe the effects in rviz.  When complete, reset the limite to +/- 1.0.
 
@@ -233,7 +233,7 @@ The task of filling in the middle section containing the perception algorithms i
  4. Evaluate Results
 
    Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Only points lying above the table plane remain in the latest processing result.
-
+[[images/cloud_f.png]]
  3. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values to control how tightly the plane-fit classifies data as inliers/outliers, and view the results again.  Try using values of `MaxIterations=100` and `DistanceThreshold=0.010`
 
  1. When you are satisfied with the plane segmentation results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes. 
@@ -291,7 +291,7 @@ The task of filling in the middle section containing the perception algorithms i
  3. Compile and run, as in previous steps.
 
  2. View results in rviz.  Experiment with `setClusterTolerance`, `setMinClusterSize`, and `setMaxClusterSize` parameters, observing their effects in rviz.
-
+>[[images/clusters_at0.png]]
  4. When you are satisfied with the cluster extraction results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes.
 
 ### 3.5 Other Filters/Options (optional)
@@ -392,8 +392,9 @@ The task of filling in the middle section containing the perception algorithms i
     rosrun lesson_perception perception_node 
     ```
  2. View results
-    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
-
+    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud. 
+>The following image of the CropBox filter in use will closely resemble the Plane Segmentation filter image.
+ [[images/xyz_filtered_cloud.png]]
 #### 3.5.2 Create a Statistical Outlier Removal
 
  1. Change code
@@ -485,7 +486,7 @@ The task of filling in the middle section containing the perception algorithms i
     ```
  2. View results
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
-
+>[[images/sor_cloud_filtered.png]]
 #### 3.5.3 Create a Broadcast Transform
 
 While this is not a filter method, it is directly related to the final project (the capstone project during the training class), so if you have the time, you should implement this to get a better understanding of how the demo works. 
@@ -543,7 +544,7 @@ While this is not a filter method, it is directly related to the final project (
     rosrun lesson_perception perception_node 
     ```
  2. View results
-    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
+    Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud. There is no difference in the point cloud from the last image given in the statistical outlier removal. 
 
 #### 3.5.4 Create a Polygonal Segmentation
 This method was included primarily to have something that ties in directly to the demo that you will be programming in session 5. This demo uses AR tag perception, but also collision avoidance. The collision avoidance uses a pointcloud to actively determine where the obstacles are. However, becuase the part itself is within the scene, we must subtract the points that comprise the part in order to remove these points from becoming a collision object (which will then make a grasp impossible due to the object colliding with itself).
@@ -632,7 +633,7 @@ This method was included primarily to have something that ties in directly to th
     ```
     Filter:
     ```c++
-    extract_ind.filter(*prism_filtered_cloud);;
+    extract_ind.filter(*prism_filtered_cloud);
     ```
 
  2. Update Publisher within perception_node.cpp, find section
@@ -655,6 +656,7 @@ Change:
     sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(*prism_filtered_cloud, *pc2_cloud);
     ```
+   **Note:** *If you did not create your own publisher* to use for the Polygonal Segmentation filter, it will be necessary to move `CONVERT POINTCLOUD PCL->ROS` below `extract_ind.filter(*prism_filtered_cloud);`. 
 
  3. Compile
     ```
@@ -688,7 +690,8 @@ Change:
     ```
  2. View results
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
-
+>[[images/prism_filtered_cloud.png]]
+    Notice the pointer is pointing to empty area of the table. That is the goal of using the filter this way. 
 #### 3.5.5 Write a launch file
 
 While this is not a filter method, it is useful when using PCL or other perception methods because of the number of parameters used in the different methods.  
