@@ -298,10 +298,10 @@ The task of filling in the middle section containing the perception algorithms i
 #### 3.5.1 Create a CropBox Filter
 
  1. Change code
-    This method is similar to the pass-through filter from Sub-Task 2, but instead of using three pass-through filters in series, you can use one CropBox filter. Documentation on the CropBox filter can be found [here](http://docs.pointclouds.org/trunk/classpcl_1_1_crop_box.html).
+    This method is similar to the pass-through filter from Sub-Task 2, but instead of using three pass-through filters in series, you can use one CropBox filter. Documentation on the CropBox filter and necessary header file can be found [here](http://docs.pointclouds.org/trunk/classpcl_1_1_crop_box.html).
 
     Within perception_node.cpp, find section
-    ```c++
+    ```c+
     /* ========================================
      * Fill Code: CROPBOX (OPTIONAL)
      * Instead of three passthrough filters, the cropbox filter can be used
@@ -550,9 +550,9 @@ This method was included primarily to have something that ties in directly to th
 
  1. Change code
 
-    This method is similar to the plane segmentation from Sub-Task 3, but instead of segmenting out a plane, you can segment and remove a prism. Documentation on the PCL Polygonal Segmentation can be found [here](http://docs.pointclouds.org/trunk/a00358.html). The goal in using this filter for this demo is to remove the points that correspond to the object of interest (because the collision/path planning requires it). So this particular filter is applied to the entire point cloud, but only after we know the position/orientation of the box.
+    This method is similar to the plane segmentation from Sub-Task 3, but instead of segmenting out a plane, you can segment and remove a prism. Documentation on the PCL Polygonal Segmentation can be found [here](http://docs.pointclouds.org/1.7.0/classpcl_1_1_convex_hull.html) and [here](http://docs.pointclouds.org/trunk/classpcl_1_1_extract_polygonal_prism_data.html). The goal in using this filter for this demo is to remove the points that correspond to the object of interest (because the collision/path planning requires it). So this particular filter is applied to the entire point cloud, but only after we know the position/orientation of the box.
 
-    Within perception_node.cpp, find section
+    Within perception_node.cpp, add `#include <tf_conversions/tf_eigen.h>` and find section
     ```c++
     /* ========================================
      * Fill Code: POLYGONAL SEGMENTATION (OPTIONAL)
@@ -562,11 +562,16 @@ This method was included primarily to have something that ties in directly to th
     Set the input cloud:
     ```c++
     pcl::PointCloud<pcl::PointXYZ>::Ptr sensor_cloud_ptr (new pcl::PointCloud<pcl::PointXYZ>(cloud));
+    pcl::PointCloud<pcl::PointXYZ>::Ptr prism_filtered_cloud (new pcl::PointCloud<pcl::PointXYZ>);
     pcl::PointCloud<pcl::PointXYZ>::Ptr pick_surface_cloud_ptr(new pcl::PointCloud<pcl::PointXYZ>);
     ```
     Declare instance of filter:
     ```c++
     pcl::ExtractPolygonalPrismData<pcl::PointXYZ> prism;
+    ```
+    Set extraction indices:
+    ```c++
+    pcl::ExtractIndices<pcl::PointXYZ> extract_ind;
     ```
     Set input and output:
     ```c++
@@ -607,6 +612,7 @@ This method was included primarily to have something that ties in directly to th
     pcl::transformPointCloud(*pick_surface_cloud_ptr,*pick_surface_cloud_ptr,Eigen::Affine3f(eigen3d));
 
     prism.setInputPlanarHull( pick_surface_cloud_ptr);
+    prism.setHeightLimits(-10,10);
     ```
     Segment:
     ```c++
@@ -615,15 +621,6 @@ This method was included primarily to have something that ties in directly to th
 
     Remember that after you use the segmentation algorithme that you either want to include or exclude the segmented points using an index extraction. 
 
-
-    Set the output cloud:
-    ```c++
-     pcl::PointCloud<pcl::PointXYZ>::Ptr prism_filtered_cloud (new pcl::PointCloud<pcl::PointXYZ>);
-    ```
-    Declare instance of filter:
-    ```c++
-    pcl::ExtractIndices<pcl::PointXYZ> extract_ind;
-    ```
     Set input:
     ```c++
     extract_ind.setInputCloud(sensor_cloud_ptr);
@@ -705,7 +702,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
      */
     ```
 
-    Ideally, as the given parameter examples showed, you would declare a parameter of a certain type (std::string frame;), then assign a value for that parameter (frame="some_name";).  Below is an example of some of the parameters you could have set.
+    Ideally, as the given parameter examples showed, you would *declare* a parameter of a certain type (std::string frame;), then assign a value for that parameter (frame="some_name";).  Below is an example of some of the parameters you could have set.
     ```
     world_frame="camera_depth_optical_frame";
     camera_frame="kinect_link";
@@ -742,7 +739,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
     priv_nh_.getParam("cluster_min_size", cluster_min_size);
     priv_nh_.getParam("cluster_max_size", cluster_max_size);
     ```
-    Once you've done this, you can either delete or comment out your hard-coded values. 
+    Once you've done this, you can either delete or comment out your hard-coded values, but leave the declaration of those variables! 
 
  3. Compile
     ```
