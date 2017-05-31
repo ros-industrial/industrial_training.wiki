@@ -63,7 +63,7 @@ So far we haven't used the request field, `base_frame`, for anything. In this ex
      ...
    }
 
-   void main(...)
+   int main(...)
    {
      ...
      app.start(base_frame);
