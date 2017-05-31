@@ -35,21 +35,21 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
 
  1. Use the `MoveGroupInterface` to plan/execute a move to the `move_target` position:
 
-   > 1. The `MoveGroupInterface` is part of the `moveit_ros_planning_interface` package, so you’ll need to add this as a dependency to your `myworkcell_core` package. Modify your package's `CMakeLists.txt` (2 lines) and `package.xml` (2 lines) as in previous exercises.
+   1. The `MoveGroupInterface` is part of the `moveit_ros_planning_interface` package, so you’ll need to add this as a dependency to your `myworkcell_core` package. Modify your package's `CMakeLists.txt` (2 lines) and `package.xml` (2 lines) as in previous exercises.
 
-  > 2. Add the appropriate "include" reference to allow use of the `MoveGroupInterface`:
+   1. Add the appropriate "include" reference to allow use of the `MoveGroupInterface`:
       
       ```c++
       #include <moveit/move_group_interface/move_group_interface.h>
       ``` 
 
-   > 3. Create a `moveit::planning_interface::MoveGroupInterface` object in the `ScanNPlan` class's `start()` method above the if (!vision_client_.call(srv))` statement. It has a single constructor that takes the name of the planning group you defined when creating the workcell moveit package (“manipulator”).
+   1. Create a `moveit::planning_interface::MoveGroupInterface` object in the `ScanNPlan` class's `start()` method. It has a single constructor that takes the name of the planning group you defined when creating the workcell moveit package (“manipulator”).
 
       ```c++
       moveit::planning_interface::MoveGroupInterface move_group("manipulator");
       ```
 
-   6. Set the desired cartesian target position using the `move_group` object’s `setPoseTarget` function. Call the object's `move()` function below the `geometry_msgs::Pose move_target = srv.response.pose;` to plan and execute a move to the target position.
+   1. Set the desired cartesian target position using the `move_group` object’s `setPoseTarget` function. Call the object's `move()` function to plan and execute a move to the target position.
 
        ```c++
        // Plan for robot to move to part     
@@ -57,7 +57,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
        move_group.move();
        ```
 
- 7. Test the system!
+ 3. Test the system!
 
     ``` bash
     catkin build

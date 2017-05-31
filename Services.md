@@ -21,9 +21,9 @@ We now have a base ROS node which is subscribing to some information and we want
 Your goal is to create a more intricate system of nodes:
 
  1.	Update the vision node to include a service server
-and
+
  2.	Create a new node which will eventually run the Scan-N-Plan App
-   > *  First, we'll create the new node (myworkcell_core) as a service client.  Later, we will expand from there 
+   *  First, we'll create the new node (myworkcell_core) as a service client.  Later, we will expand from there 
 
 ## 5. Scan-N-Plan Application: Guidance
 
@@ -37,7 +37,7 @@ and
   #response
  ```
 
-  2. Create a folder called `srv` inside your `myworkcell_core` package (at same level as the package's `src` folder)and
+  2. Create a folder called `srv` inside your `myworkcell_core` package (at same level as the package's `src` folder)
 
  ```
   cd ~/catkin_ws/src/myworkcell_core
@@ -55,14 +55,14 @@ and
   #response
   geometry_msgs/Pose pose
  ```
-and
+
   5. Edit the package's `CMakeLists.txt` and `package.xml` to add dependencies on key packages:
 
     * `message_generation` is required to build C++ code from the .srv file created in the previous step
     * `message_runtime` provides runtime dependencies for new messages
     * `geometry_msgs` provides the `Pose` message type used in our service definition
 
-   > 1. Edit the package's `CMakeLists.txt` file to add the new **build-time** dependencies to the existing `find_package` rule:
+    1. Edit the package's `CMakeLists.txt` file to add the new **build-time** dependencies to the existing `find_package` rule:
      ``` cmake
      find_package(catkin REQUIRED COMPONENTS
         roscpp
@@ -72,9 +72,9 @@ and
      )
      ```
 
-   > 2. Also in `CMakeLists.txt`, add the new **run-time** dependencies to the existing `catkin_package` rule:
+    2. Also in `CMakeLists.txt`, add the new **run-time** dependencies to the existing `catkin_package` rule:
      ``` cmake
-     catkin_package(and
+     catkin_package(
      #  INCLUDE_DIRS include
      #  LIBRARIES myworkcell_node
        CATKIN_DEPENDS
@@ -86,7 +86,7 @@ and
      )
      ```
 
-    > 3. Edit the `package.xml` file to add the appropriate build/run dependencies:
+    3. Edit the `package.xml` file to add the appropriate build/run dependencies:
      ``` xml
      <build_depend>message_generation</build_depend>
      <run_depend>message_runtime</run_depend>
@@ -94,9 +94,9 @@ and
      <run_depend>geometry_msgs</run_depend>
      ```
 
-   > 4. Edit the package's `CMakeLists.txt` to add rules to generate the new service files:
+  6. Edit the package's `CMakeLists.txt` to add rules to generate the new service files:
 
-   > 5. Uncomment/edit the following `CMakeLists.txt` rule to reference the `LocalizePart` service we defined earlier:
+    1. Uncomment/edit the following `CMakeLists.txt` rule to reference the `LocalizePart` service we defined earlier:
 
      ``` cmake
      ## Generate services in the 'srv' folder
@@ -106,7 +106,7 @@ and
      )
      ```
 
-     Uncomment/edit the following `CMakeLists.txt` rule to enable generation of messages and services:
+    2. Uncomment/edit the following `CMakeLists.txt` rule to enable generation of messages and services:
      ``` cmake
      ## Generate added messages and services with any dependencies listed here
      generate_messages(
@@ -115,13 +115,13 @@ and
      )
      ```
 
-   > 6. NOW! you have a service defined in you package and you can attempt to _Build_ the code to generate the service:
+  7. NOW! you have a service defined in you package and you can attempt to _Build_ the code to generate the service:
 
    `catkin build`  (or use Qt!)
 
 ### 5.2. Service Server
 
-  1. Edit `vision_node.cpp`; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingSerandviceClient%28c%2B%2B%29) is a resource.
+  1. Edit `vision_node.cpp`; remember that the [ros wiki](http://wiki.ros.org/ROS/Tutorials/WritingServiceClient%28c%2B%2B%29) is a resource.
 
   2. Add the header for the service we just created
 
@@ -153,7 +153,7 @@ and
 
   6. Now add code to the `localizePart` callback function to fill in the Service Response. Eventually, this callback will transform the pose received from the `fake_ar_publisher` (in `visionCallback`) into the frame specifed in the Service Request.  For now, we will skip the frame-transform, and just pass through the data received from `fake_ar_publisher`.  Copy the pose measurement received from `fake_ar_publisher` (saved to `last_msg_`) directly to the Service Response. 
 
- ``` c++and
+ ``` c++
   bool localizePart(myworkcell_core::LocalizePart::Request& req,
                     myworkcell_core::LocalizePart::Response& res)
   {
@@ -174,14 +174,14 @@ and
 
   1. Create a new node (inside the same `myworkcell_core` package), named `myworkcell_node.cpp`.  This will eventually be our main "application node", that controls the sequence of actions in our Scan & Plan task.  The first action we'll implement is to request the position of the AR target from the Vision Node's `LocalizePart` service we created above.
 
-  > 1. Be sure to include the standard ros header as well as the header for the `LocalizePart` service:
+  1. Be sure to include the standard ros header as well as the header for the `LocalizePart` service:
 
   ``` c++
   #include <ros/ros.h>
   #include <myworkcell_core/LocalizePart.h>
   ```
 
-  > 2. Create a standard C++ main function, with typical ROS node initialization:
+  1. Create a standard C++ main function, with typical ROS node initialization:
 
   ``` c++
   int main(int argc, char **argv)
@@ -195,7 +195,7 @@ and
   }
   ```
 
-  > 3. As in the `vision_node`, We will be using a cpp class "ScanNPlan" to contain most functionality of this node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
+  1. As in the `vision_node`, We will be using a cpp class "ScanNPlan" to contain most functionality of this node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
 
   ``` c++
   class ScanNPlan
@@ -212,7 +212,7 @@ and
   };
   ```
 
-  > 4. Within your new ScanNPlan class, define a ROS ServiceClient as a private member variable of the class.  Initialize the ServiceClient in the ScanNPlan constructor, using the same service name as defined earlier ("localize_part"). Create a void function within the ScanNPlan class named `start`, with no arguments. This will contain most of our application workflow.  For now, this function will call the `LocalizePart` service and print the response. 
+  1. Within your new ScanNPlan class, define a ROS ServiceClient as a private member variable of the class.  Initialize the ServiceClient in the ScanNPlan constructor, using the same service name as defined earlier ("localize_part"). Create a void function within the ScanNPlan class named `start`, with no arguments. This will contain most of our application workflow.  For now, this function will call the `LocalizePart` service and print the response. 
 
   ``` c++
   class ScanNPlan
@@ -242,7 +242,7 @@ and
   };
   ```
 
-  > 5. Now back in `myworkcell_node`'s `main` function, instantiate an object of the `ScanNPlan` class and call the object's `start` function.
+  1. Now back in `myworkcell_node`'s `main` function, instantiate an object of the `ScanNPlan` class and call the object's `start` function.
  
   ``` c++
   ScanNPlan app(nh);
@@ -250,7 +250,7 @@ and
   ros::Duration(.5).sleep();  // wait for the class to initialize
   app.start();
   ```
-  > 6. Edit the package's `CMakeLists.txt` to build the new node (executable), with its associated dependencies.  Add the following rules to the appropriate sections, directly under the matching rules for `vision_node`:
+  1. Edit the package's `CMakeLists.txt` to build the new node (executable), with its associated dependencies.  Add the following rules to the appropriate sections, directly under the matching rules for `vision_node`:
 
     ``` cmake
     add_executable(myworkcell_node src/myworkcell_node.cpp)
@@ -260,7 +260,7 @@ and
     target_link_libraries(myworkcell_node ${catkin_LIBRARIES})
     ``` 
 
-  > 7. Build the nodes to check for any compile-time errors:
+  5. Build the nodes to check for any compile-time errors:
 
    `catkin build`   (or use Qt!)
 

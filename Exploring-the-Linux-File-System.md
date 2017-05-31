@@ -26,7 +26,7 @@
 
 ### 2.1 Copying, Moving, and Removing Files
 
- #### 1. Create a directory and file
+ 1. Create a directory and file
 
   1. Make a directory  _\<Home\>/ex0.3_. We will be working within this folder.
 
@@ -34,13 +34,13 @@
     * Right click in the file browser's main panel and select "New Folder".
     * Name the folder "ex0.3" and press "return".
 
-  2. Make a file _test.txt_ inside the newly-created _ex0.3_ folder.
+  1. Make a file _test.txt_ inside the newly-created _ex0.3_ folder.
 
     * Double-click on the _ex0.3_ folder.  Note how the File Browser header changes to show the current folder.
     * Right click in the file browser's main panel and select "New Document", then "Empty Document".
     * Name the file "test.txt" and press "return".
 
- #### 2. Copying Files
+ 1. Copying Files
 
    Copy the file using one of the following methods:
 
@@ -55,14 +55,14 @@
 
    * Click on the file, press the F2 key, and enter _copy.txt_.
 
- 2. Create a folder _new_ using one of the following methods:
+ 1. Create a folder _new_ using one of the following methods:
 
    * Right-click on an open area of the file browser window, select "New Folder", and naming it _new_
 
    * Select "New Folder" from the "File" menu, and naming it _new_
 
- 3. Move the file _copy.txt_ into the _new_ folder by dragging the file into the _new_ folder.
+ 1. Move the file _copy.txt_ into the _new_ folder by dragging the file into the _new_ folder.
 
- 4. Copy the file _test.txt_ by holding down the Control key while dragging the file into the new folder.
+ 1. Copy the file _test.txt_ by holding down the Control key while dragging the file into the new folder.
 
- 5. Navigate into the _new_ folder, and delete the _test.txt_ folder by clicking on the file, and pressing the delete key.
+ 1. Navigate into the _new_ folder, and delete the _test.txt_ folder by clicking on the file, and pressing the delete key.

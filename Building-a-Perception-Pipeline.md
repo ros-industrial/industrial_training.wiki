@@ -1,6 +1,7 @@
 In this exercise, we will fill in the appropriate pieces of code to build a perception pipeline. The end goal will be to broadcast a transform with the pose information of the object of interest.
 
 ***
+
 ## 1. Prepare New Workspace:
 We will create a new catkin workspace, since this exercise does not overlap with the previous PlanNScan exercises.
 

@@ -93,11 +93,10 @@ We will create a Service interface to execute the Descartes planning algorithm.
  4. Review `descartes_node.cpp` to understand the code structure.  In particular, the `planPath` method outlines the main sequence of steps.
 
  5. Search for the TODO commands in the Descartes node file and expand on those areas:
-
-   #### 1. In `makeToolPoses`, generate the remaining 3 sides of a path tracing the outside of our "AR Marker" target part.
-   #### 2. In `makeDescartesTrajectory`, convert the path you created into a Descartes Trajectory, one point at a time.
+   1. In `makeToolPoses`, generate the remaining 3 sides of a path tracing the outside of our "AR Marker" target part.
+   1. In `makeDescartesTrajectory`, convert the path you created into a Descartes Trajectory, one point at a time.
      * _Don't forget to transform each nominal point by the specified reference pose: `ref * point`_
-   #### 3. In `makeTolerancedCartesianPoint`, create a `new AxialSymmetricPt` from the given pose.
+   1. In `makeTolerancedCartesianPoint`, create a `new AxialSymmetricPt` from the given pose.
      * See [here](http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html) for more documentation on this point type
      * Allow the point to be symmetric about the Z-axis (`AxialSymmetricPt::Z_AXIS`), with an increment of 90 degrees (PI/2 radians)
 
@@ -148,7 +147,8 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
     goal.trajectory = cartesian_srv.response.trajectory;
     ac_.sendGoal(goal);
     ac_.waitForResult();
-    ROS_INFO("Done");```
+    ROS_INFO("Done");
+   ```
 
 ### 5.4 Test Full Application
 
@@ -167,8 +167,7 @@ With the Descartes node completed, we now want to invoke its logic by adding a n
    roslaunch myworkcell_support setup.launch
    rosrun myworkcell_core myworkcell_node
    ```
- >If you encounter the error `catkin_ws/src/ur5_demo_descartes/include/ur5_demo_descartes/ur_moveit_plugin.h:89:48: fatal error: moveit_msgs/GetKinematicSolverInfo.h: No such file or director`, change the line to `#include <moveit_msgs/KinematicSolverInfo.h>`. 
-  
+
   It's difficult to see what's happening with the rviz planning-loop always running.  Disable this loop animation in rviz (Displays -> Planned Path -> Loop Animation), then rerun `myworkcell_node`.
 
 ### 5.5 Hints and Help
