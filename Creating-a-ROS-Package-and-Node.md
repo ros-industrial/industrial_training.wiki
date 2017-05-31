@@ -24,28 +24,32 @@ Your goal is to create your first ROS node:
 
 ### 5.1. Create a Package
 1. cd into the catkin workspace src directory
- * _Remember that all packages should be created inside a workspace src directory._
+   _Note: Remember that all packages should be created inside a workspace src directory._
 
- `cd ~/catkin_ws/src`
+   ```
+   cd ~/catkin_ws/src
+   ```
 
 2. Use the ROS command to create a package called _myworkcell_core_ with a dependency on _roscpp_
 
- `catkin create pkg myworkcell_core --catkin-deps roscpp`
+   ```
+   catkin create pkg myworkcell_core --catkin-deps roscpp
+   ```
 
- See the [catkin_tools](https://catkin-tools.readthedocs.io/en/latest/verbs/catkin_create.html) documentation for more details on this command.
+   See the [catkin_tools](https://catkin-tools.readthedocs.io/en/latest/verbs/catkin_create.html) documentation for more details on this command.
 
- * _This command creates a directory and required files for a new ROS package._
- * _The first argument is the name of the new ROS package._
- * _Use `--catkin-deps` to specify packages which the newly created package depends on._
+   * _This command creates a directory and required files for a new ROS package._
+   * _The first argument is the name of the new ROS package._
+   * _Use `--catkin-deps` to specify packages which the newly created package depends on._
 
 3. There will now be a folder named _myworkcell_core_. Change into that folder and edit the _package.xml_ file. Edit the file and change the description, author, etc., as desired.
 
- ```
-cd myworkcell_core
-gedit package.xml
- ```
+   ```
+   cd myworkcell_core
+   gedit package.xml
+   ```
 
- _If you forget to add a dependency when creating a package, you can add additional dependencies in the _package.xml_ file._
+   _If you forget to add a dependency when creating a package, you can add additional dependencies in the _package.xml_ file._
 
 ---
 
@@ -56,166 +60,174 @@ gedit package.xml
 ### 5.2. Create a Node
 1. In the package folder, edit the _CMakeLists.txt_ file using _gedit_. Browse through the example rules, and add an executable(_add_executable_), node named vision_node, source file named vision_node.cpp. Also within the _CMakeLists.txt_, make sure your new vision_node gets linked ('target_link_libraries') to the catkin libraries.
 
- ``` cmake
-add_definitions(-std=c++11)
-add_executable(vision_node src/vision_node.cpp)
-target_link_libraries(vision_node ${catkin_LIBRARIES})
- ```
+   ``` cmake
+   add_definitions(-std=c++11)
+   add_executable(vision_node src/vision_node.cpp)
+   target_link_libraries(vision_node ${catkin_LIBRARIES})
+   ```
 
- These lines can be placed anywhere in `CMakeLists.txt`, but I typically:
+   These lines can be placed anywhere in `CMakeLists.txt`, but I typically:
 
-  * Place `add_definitions` near the top (just below `project()`)
-  * Uncomment and edit existing template examples for `add_executable` and `target_link_libraries`
-  * This helps make sure these rules are defined in the correct order, and makes it easy to remember the proper syntax.
+   * Place `add_definitions` near the top (just below `project()`)
+   * Uncomment and edit existing template examples for `add_executable` and `target_link_libraries`
+   * This helps make sure these rules are defined in the correct order, and makes it easy to remember the proper syntax.
 
- _Note: You're also allowed to spread most of the CMakeLists rules across multiple lines, as shown in the `target_link_libraries` template code_
+   _Note: You're also allowed to spread most of the CMakeLists rules across multiple lines, as shown in the `target_link_libraries` template code_
 
-2. In the package folder, create the file _src/vision_node.cpp_ (using _gedit_).
+1. In the package folder, create the file _src/vision_node.cpp_ (using _gedit_).
 
-3. Add the ros header (include ros.h).
+1. Add the ros header (include ros.h).
 
- ``` c++
-/**
-**  Simple ROS Node
-**/
-#include <ros/ros.h>
- ```
+   ``` c++
+   /**
+   **  Simple ROS Node
+   **/
+   #include <ros/ros.h>
+   ```
 
-4. Add a main function (typical in c++ programs).
+1. Add a main function (typical in c++ programs).
 
- ``` c++
-/**
-**  Simple ROS Node
-**/
-#include <ros/ros.h>
+   ``` c++
+   /**
+   **  Simple ROS Node
+   **/
+   #include <ros/ros.h>
 
-int main(int argc, char* argv[])
-{
+   int main(int argc, char* argv[])
+   {
 
-}
- ```
+   }
+   ```
 
-5. Initialize your ROS node (within the main).
+1. Initialize your ROS node (within the main).
 
- ``` c++
-/**
-**  Simple ROS Node
-**/
-#include <ros/ros.h>
+   ``` c++
+   /**
+   **  Simple ROS Node
+   **/
+   #include <ros/ros.h>
 
-int main(int argc, char* argv[])
-{
-        // This must be called before anything else ROS-related
-        ros::init(argc, argv, "vision_node");
-}
- ```
+   int main(int argc, char* argv[])
+   {
+     // This must be called before anything else ROS-related
+     ros::init(argc, argv, "vision_node");
+   }
+   ```
 
 
-6. Create a ROS node handle.
+1. Create a ROS node handle.
 
- ``` c++
-/**
-**  Simple ROS Node
-**/
-#include <ros/ros.h>
+   ``` c++
+   /**
+   **  Simple ROS Node
+   **/
+   #include <ros/ros.h>
 
-int main(int argc, char* argv[])
-{
-        // This must be called before anything else ROS-related
-        ros::init(argc, argv, "vision_node");
+   int main(int argc, char* argv[])
+   {
+     // This must be called before anything else ROS-related
+     ros::init(argc, argv, "vision_node");
 
-        // Create a ROS node handle
-        ros::NodeHandle nh;
-}
- ```
+     // Create a ROS node handle
+     ros::NodeHandle nh;
+   }
+   ```
 
-7. Print a "Hello World" message using ROS print tools.
+1. Print a "Hello World" message using ROS print tools.
 
- ``` c++
-/**
-**  Simple ROS Node
-**/
-#include <ros/ros.h>
+   ``` c++
+   /**
+   **  Simple ROS Node
+   **/
+   #include <ros/ros.h>
 
-int main(int argc, char* argv[])
-{
-        // This must be called before anything else ROS-related
-        ros::init(argc, argv, "vision_node");
+   int main(int argc, char* argv[])
+   {
+     // This must be called before anything else ROS-related
+     ros::init(argc, argv, "vision_node");
 
-        // Create a ROS node handle
-        ros::NodeHandle nh;
+     // Create a ROS node handle
+     ros::NodeHandle nh;
 
-        ROS_INFO("Hello, World!");
-}
- ```
+     ROS_INFO("Hello, World!");
+   }
+   ```
 
-8. Do not exit the program automatically - keep the node alive.
+1. Do not exit the program automatically - keep the node alive.
 
- ``` c++
-/**
-**  Simple ROS Node
-**/
-#include <ros/ros.h>
+   ``` c++
+   /**
+   **  Simple ROS Node
+   **/
+   #include <ros/ros.h>
 
-int main(int argc, char* argv[])
-{
-        // This must be called before anything else ROS-related
-        ros::init(argc, argv, "vision_node");
+   int main(int argc, char* argv[])
+   {
+     // This must be called before anything else ROS-related
+     ros::init(argc, argv, "vision_node");
 
-        // Create a ROS node handle
-        ros::NodeHandle nh;
+     // Create a ROS node handle
+     ros::NodeHandle nh;
 
-        ROS_INFO("Hello, World!");
+     ROS_INFO("Hello, World!");
 
-        // Don't exit the program.
-        ros::spin();
-}
- ```
+     // Don't exit the program.
+     ros::spin();
+   }
+   ```
 
- _ROS_INFO_ is one of the many [logging methods](http://wiki.ros.org/roscpp/Overview/Logging).
+   _ROS_INFO_ is one of the many [logging methods](http://wiki.ros.org/roscpp/Overview/Logging).
 
-  * It will print the message to the terminal output, and send it to the _/rosout_ topic for other nodes to monitor.
-  * There are 5 levels of logging: _DEBUG, INFO, WARNING, ERROR, & FATAL._
-  * To use a different logging level, replace INFO in _ROS_INFO_ or _ROS_INFO_STREAM_ with the appropriate level.
-  * To use printf-style logging, use _ROS_INFO_.
+   * It will print the message to the terminal output, and send it to the _/rosout_ topic for other nodes to monitor.
+   * There are 5 levels of logging: _DEBUG, INFO, WARNING, ERROR, & FATAL._
+   * To use a different logging level, replace INFO in _ROS_INFO_ or _ROS_INFO_STREAM_ with the appropriate level.
+   * To use printf-style logging, use _ROS_INFO_.
 
-10. Build your program (node), by running `catkin build` in a terminal window
+1. Build your program (node), by running `catkin build` in a terminal window
 
- * _Remember that you must run `catkin build` from within your `catkin_ws` (or any subdirectory)_
- * This will build all of the programs, libraries, etc. in _myworkcell_core_
- * In this case, it's just a single ROS node _vision_node_
+   * _Remember that you must run `catkin build` from within your `catkin_ws` (or any subdirectory)_
+   * This will build all of the programs, libraries, etc. in _myworkcell_core_
+   * In this case, it's just a single ROS node _vision_node_
 
 ### 5.3. Run a Node
 
 1. Open a terminal and start the ROS master.
 
- `roscore`
+   ```
+   roscore
+   ```
 
- _The ROS Master must be running before any ROS nodes can function._
+   _The ROS Master must be running before any ROS nodes can function._
 
 2. Open a second terminal to run your node.
 
- * In a previous exercise, we added a line to our `.bashrc` to automatically source `devel/setup.bash` in new terminal windows
- * This will automatically export the results of the build into your new terminal session.
- * If you're reusing an existing terminal, you'll need to manually source the setup files (since we added a new node):
+   * In a previous exercise, we added a line to our `.bashrc` to automatically source `devel/setup.bash` in new terminal windows
+   * This will automatically export the results of the build into your new terminal session.
+   * If you're reusing an existing terminal, you'll need to manually source the setup files (since we added a new node):
 
-   `source ~/catkin_ws/devel/setup.bash`
+     ```
+     source ~/catkin_ws/devel/setup.bash
+     ```
 
 3. Run your node.
 
- `rosrun myworkcell_core vision_node`
+   ```
+   rosrun myworkcell_core vision_node
+   ```
 
- _This runs the program we just created. Remember to use TAB to help speed-up typing and reduce errors._
+   _This runs the program we just created. Remember to use TAB to help speed-up typing and reduce errors._
 
 4. In a third terminal, check what nodes are running.
 
- `rosnode list`
+   ```
+   rosnode list
+   ```
 
- _In addition to the /rosout node, you should now see a new /vision_node listed._
+   _In addition to the /rosout node, you should now see a new /vision_node listed._
 
 5. Enter _rosnode kill /vision_node_. This will stop the node.
 
- _Note: It is more common to use Ctrl+C to stop a running node in the current terminal window._
+   _Note: It is more common to use Ctrl+C to stop a running node in the current terminal window._
 
 ### 5.4. Challenge
 
