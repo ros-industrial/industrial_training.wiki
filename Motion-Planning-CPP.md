@@ -17,39 +17,39 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
 
  1. Move the robot’s tool frame to the center of the part location as reported by the service call to your vision node.
 
- 2. This Z direction of the part-pose frame faces upward and the Z-direction of the robot’s tool frame points outward. For the robot to point downward at the target, you’ll need to flip the Z axis of the part frame by 180 degrees.
+ 1. This Z direction of the part-pose frame faces upward and the Z-direction of the robot’s tool frame points outward. For the robot to point downward at the target, you’ll need to flip the Z axis of the part frame by 180 degrees.
 
 ## 5. Scan-N-Plan Application: Guidance
 
  1. Edit your `myworkcell_node.cpp` to flip the target pose by 180 to create the desired tool pose.
 
-   1. Add `#include <tf/tf.h>` to allow access to the tf library (for frame transforms/utilities).
+    1. Add `#include <tf/tf.h>` to allow access to the tf library (for frame transforms/utilities).
 
        * Remember that we already added a dependency on the `tf` package in a previous exercise.
 
 
-  1. In the `ScanNPlan` class's `start` method below the `if (!vision_client_.call(srv))` statement , use the response from the `LocalizePart` service to create a new `move_target` variable:
+    1. In the `ScanNPlan` class's `start` method below the `if (!vision_client_.call(srv))` statement , use the response from the `LocalizePart` service to create a new `move_target` variable:
        ```c++
        geometry_msgs::Pose move_target = srv.response.pose;
        ```
 
  1. Use the `MoveGroupInterface` to plan/execute a move to the `move_target` position:
 
-   1. The `MoveGroupInterface` is part of the `moveit_ros_planning_interface` package, so you’ll need to add this as a dependency to your `myworkcell_core` package. Modify your package's `CMakeLists.txt` (2 lines) and `package.xml` (2 lines) as in previous exercises.
+    1. The `MoveGroupInterface` is part of the `moveit_ros_planning_interface` package, so you’ll need to add this as a dependency to your `myworkcell_core` package. Modify your package's `CMakeLists.txt` (2 lines) and `package.xml` (2 lines) as in previous exercises.
 
-   1. Add the appropriate "include" reference to allow use of the `MoveGroupInterface`:
+    1. Add the appropriate "include" reference to allow use of the `MoveGroupInterface`:
       
-      ```c++
-      #include <moveit/move_group_interface/move_group_interface.h>
-      ``` 
+       ```c++
+       #include <moveit/move_group_interface/move_group_interface.h>
+       ``` 
 
-   1. Create a `moveit::planning_interface::MoveGroupInterface` object in the `ScanNPlan` class's `start()` method. It has a single constructor that takes the name of the planning group you defined when creating the workcell moveit package (“manipulator”).
+    1. Create a `moveit::planning_interface::MoveGroupInterface` object in the `ScanNPlan` class's `start()` method. It has a single constructor that takes the name of the planning group you defined when creating the workcell moveit package (“manipulator”).
 
-      ```c++
-      moveit::planning_interface::MoveGroupInterface move_group("manipulator");
-      ```
+       ```c++
+       moveit::planning_interface::MoveGroupInterface move_group("manipulator");
+       ```
 
-   1. Set the desired cartesian target position using the `move_group` object’s `setPoseTarget` function. Call the object's `move()` function to plan and execute a move to the target position.
+    1. Set the desired cartesian target position using the `move_group` object’s `setPoseTarget` function. Call the object's `move()` function to plan and execute a move to the target position.
 
        ```c++
        // Plan for robot to move to part     
@@ -57,7 +57,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
        move_group.move();
        ```
 
- 3. Test the system!
+ 1. Test the system!
 
     ``` bash
     catkin build
@@ -65,20 +65,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
     roslaunch myworkcell_support workcell.launch
     ```
 
-  ---
-
-  1. Edit `fake_ar_publisher.cpp` and change lines 70-72 to use an offset of (0.0, 0.0, 0.5), **not (0,0,0.5)**.
-
-    _This points the box offset from the camera centerline._
-
-  1. Edit `myworkcell_node.cpp`, in the `main()` routine:
-    1. Add below private node-handle definition: `ros::AsyncSpinner async_spinner(1);`
-    1. Add above `app.start(base_frame)`: `async_spinner.start();`
-    1. replace `ros::spin()` with `ros::waitForShutdown();`
-
-  ---
-
- 4. More to explore...
+ 1. More to explore...
     * In RViz, add a "Marker" display of topic "/ar_pose_visual" to confirm that the final robot position matches the position published by `fake_ar_publisher`
     * Try repeating the motion planning sequence:
       1. Use the MoveIt rviz interface to move the arm back to the "allZeros" position
