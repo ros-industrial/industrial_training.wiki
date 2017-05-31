@@ -5,50 +5,50 @@ In this exercise, we will fill in the appropriate pieces of code to build a perc
 ## 1. Prepare New Workspace:
 We will create a new catkin workspace, since this exercise does not overlap with the previous PlanNScan exercises.
 
-  1. Copy the template workspace layout and files:
+ 1. Copy the template workspace layout and files:
     ``` bash
     cp -r ~/industrial_training/exercises/perception_ws ~
     cd ~/perception_ws/
     ```
 
-  1. Disable automatic sourcing of your previous catkin workspace:
+ 1. Disable automatic sourcing of your previous catkin workspace:
     1. `gedit ~/.bashrc`
     1. comment out (`#`) the last line, sourcing your `~/catkin_ws/devel/setup.bash`
        _Note: that this means you'll need to manually source the setup file from your new catkin workspace in each new terminal window._
     1. Build and source this new workspace.
       `source ~/perception_ws/devel/setup.bash`
 
-   1. Import the new workspace into your QTCreator IDE:
+ 1. Import the new workspace into your QTCreator IDE:
      * In QTCreator: File -> New Project -> Import -> Import ROS Workspace -> ~/perception_ws
 
 ## 2. Intro (Review Existing Code)
 Most of the infrastructure for a ros node has already been completed for you; the focus of this exercise is the perception algorithms/pipleline. The `CMakelists.txt` and `package.xml` are complete and an executable has been provided. You could run the executable as is, but you would get errors. At this time we will explore the source code that has been provided - browse the provided `perception_node.cpp` file. The following are highlights of what is included.
 
  1. Headers:
-   **Note** - You will have to uncomment the PCL related headers as you go 
+    * You will have to uncomment the PCL related headers as you go 
 
  1. int main():
-The `main` function has been provided along with a while loop within the main function
+    * The `main` function has been provided along with a while loop within the main function
 
  1. ROS initialization:
-Both `ros::init` and `ros::NodeHandle` have been called/initialized. Additionally there is a private nodehandle to use if you need to get parameters from a launch file within the node's namespace.
+    * Both `ros::init` and `ros::NodeHandle` have been called/initialized. Additionally there is a private nodehandle to use if you need to get parameters from a launch file within the node's namespace.
 
  1. Set up parameters:
-Currently there are three string parameters included in the example: the world frame, the camera frame and the topic being published by the camera. It would be easy to write up a few `nh.getParam` lines which would read these parameters in from a launch file. If you have the time, you should set this up because there will be many parameters for the pcl methods that would be better adjusted via a launch file than hardcoded.
+    * Currently there are three string parameters included in the example: the world frame, the camera frame and the topic being published by the camera. It would be easy to write up a few `nh.getParam` lines which would read these parameters in from a launch file. If you have the time, you should set this up because there will be many parameters for the pcl methods that would be better adjusted via a launch file than hardcoded.
 
  1. Set up publishers:
-Two publishers have been set up to publish ros messages for point clouds. It is often useful to visualize your results when working with image or point cloud processing.
+    * Two publishers have been set up to publish ros messages for point clouds. It is often useful to visualize your results when working with image or point cloud processing.
 
  1. Listen for PointCloud2 (within while loop):
-Typically one would listen for a ros message using the ros subscribe method with a callback function, as done [here](http://wiki.ros.org/pcl/Tutorials). However it is often useful to do this outside of a callback function, so we show an example of listening for a message using `ros::topic::waitForMessage`.
+    * Typically one would listen for a ros message using the ros subscribe method with a callback function, as done [here](http://wiki.ros.org/pcl/Tutorials). However it is often useful to do this outside of a callback function, so we show an example of listening for a message using `ros::topic::waitForMessage`.
 
  1. Transform PointCloud2 (within while loop):
-While we could work in the camera frame, things are more understandable/useful if we are looking at the points of a point cloud in an xyz space that makes more sense with our environment. In this case we are transforming the points from the camera frame to a world frame. 
+    * While we could work in the camera frame, things are more understandable/useful if we are looking at the points of a point cloud in an xyz space that makes more sense with our environment. In this case we are transforming the points from the camera frame to a world frame. 
 
  1. Convert PointCloud2 (ROS to PCL) (within while loop)
 
  1. Convert PointCloud2 (PCL to ROS) and publish (within while loop):
-This step is not necessary, but visualizing point cloud processing results is often useful, so conversion back into a ROS type and creating the ROS message for publishing is done for you. 
+    * This step is not necessary, but visualizing point cloud processing results is often useful, so conversion back into a ROS type and creating the ROS message for publishing is done for you. 
 
 So it seems that a lot has been done! Should be easy to finish up... All you need to do is fill in the middle section.
 
@@ -57,6 +57,7 @@ The task of filling in the middle section containing the perception algorithms i
 
 ### 3.1 Implement Voxel Filter
  1. Change code:
+    
     The first step in most point cloud processing pipelines is the voxel filter. This filter not only helps to downsample your points, but also eliminates any NAN values so that any further filtering or processing is done on real values. See [PCL Voxel Filter Tutorial](http://pointclouds.org/documentation/tutorials/voxel_grid.php#voxelgrid) for hints, otherwise you can copy the below code snippet.
   
     Within `perception_node.cpp`, find section
@@ -77,7 +78,7 @@ The task of filling in the middle section containing the perception algorithms i
     voxel_filter.filter (*cloud_voxel_filtered);
     ```
 
- 2. Update Publisher Within `perception_node.cpp`, find section
+ 1. Update Publisher Within `perception_node.cpp`, find section
     ```c++
     /* ========================================
      * CONVERT POINTCLOUD PCL->ROS
@@ -87,14 +88,13 @@ The task of filling in the middle section containing the perception algorithms i
     ```
     Uncomment `pcl::toROSMsg`, and replace `*cloud_ptr` with `*cloud_voxel_filtered`
 
-      * _After each new update, we'll be swapping out which point-cloud is published for rviz viewing_
-      * **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
+    * _After each new update, we'll be swapping out which point-cloud is published for rviz viewing_
+    * **Note:** If you have the time/patience, I would suggest creating a ros publisher for each type of filter. It is often useful to view the results of multiple filters at once in Rviz and just toggle different clouds. 
 
- 3. Compile
+ 1. Compile
     ```bash
     catkin build
     ```
-
 
 #### 3.1.1 Viewing Results
  1. Run the (currently small) perception pipeline:
@@ -105,18 +105,23 @@ The task of filling in the middle section containing the perception algorithms i
     rosrun lesson_perception perception_node 
     ```
 
- 2. View results
+ 1. View results
+    
     Within Rviz, add a *PointCloud2* Display subscribed to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.2 and saved a new default config or saved a config for that exercise).
-    >[[images/cloud_voxel_filtered.png]]
- 3. When you are done viewing the results, try changing the voxel filter size from 0.002 to 0.100 and view the results again.  Reset the filter to 0.002 when done.
+    [[images/cloud_voxel_filtered.png]]
 
-    To see the results of this change, use Ctrl+C to kill the perception node, re-build, and re-run the perception node.  _Note: You do not need to stop any of the other nodes (rviz, rosbag, etc)._
+ 1. When you are done viewing the results, try changing the voxel filter size from 0.002 to 0.100 and view the results again.  Reset the filter to 0.002 when done.
+
+    * To see the results of this change, use Ctrl+C to kill the perception node, re-build, and re-run the perception node.  
+
+      _Note: You do not need to stop any of the other nodes (rviz, rosbag, etc)._
    
- 4. When you are satisfied with the voxel filter, use Ctrl+C to stop the perception node. 
+ 1. When you are satisfied with the voxel filter, use Ctrl+C to stop the perception node. 
 
 
 ### 3.2 Implement Pass-through Filters 
  1. Change code:
+
     The next set of useful filtering to get the region of interest, is a series of pass-through filters. These filters crop your point cloud down to a volume of space (if you use x y and z filter). At this point you should apply a series of pass-through filters, one for each the x, y, and z directions. See [PCL Pass-Through Filter Tutorial](http://pointclouds.org/documentation/tutorials/passthrough.php#passthrough) for hints, or use code below.
     
     Within perception_node.cpp, find section
@@ -151,17 +156,19 @@ The task of filling in the middle section containing the perception algorithms i
     pass_z.filter(zf_cloud);
     ```
 
- 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_voxel_filter`) with the final Passthrough Filter result (`zf_cloud`).
+ 1. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_voxel_filter`) with the final Passthrough Filter result (`zf_cloud`).
 
- 3. Compile and run
+ 1. Compile and run
     ```
     catkin build
     rosrun lesson_perception perception_node 
     ```
 
- 2. View results
+ 1. View results
+
     Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Part of the original point cloud has been "clipped" out of the latest processing result.
-  >[[images/zf_cloud.png]]
+
+    [[images/zf_cloud.png]]
 
     Try modifying the X/Y/Z FilterLimits (e.g. +/- 0.5), re-build, and re-run.  Observe the effects in rviz.  When complete, reset the limite to +/- 1.0.
 
@@ -227,22 +234,26 @@ The task of filling in the middle section containing the perception algorithms i
     extract.filter (*cloud_f);
     ```
 
- 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`zf_cloud`) with the plane-fit outliers result (`*cloud_f`).
+ 1. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`zf_cloud`) with the plane-fit outliers result (`*cloud_f`).
 
- 3. Compile and run, as in previous steps.
+ 1. Compile and run, as in previous steps.
 
- 4. Evaluate Results
+ 1. Evaluate Results
 
-   Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Only points lying above the table plane remain in the latest processing result.
-[[images/cloud_f.png]]
- 3. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values to control how tightly the plane-fit classifies data as inliers/outliers, and view the results again.  Try using values of `MaxIterations=100` and `DistanceThreshold=0.010`
+    Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Only points lying above the table plane remain in the latest processing result.
+
+    [[images/cloud_f.png]]
+
+ 1. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values to control how tightly the plane-fit classifies data as inliers/outliers, and view the results again.  Try using values of `MaxIterations=100` and `DistanceThreshold=0.010`
 
  1. When you are satisfied with the plane segmentation results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes. 
 
 
 ### 3.4 Euclidean Cluster Extraction (optional, but recommended)
  1. Change code
+
     This method is useful for any application where there are multiple objects. This is also a complicated PCL method. An in depth example can be found on the [PCL Euclidean Cluster Extration Tutorial](http://pointclouds.org/documentation/tutorials/cluster_extraction.php#cluster-extraction).
+
     Within perception_node.cpp, find section
     ```c++
     /* ========================================
@@ -287,18 +298,20 @@ The task of filling in the middle section containing the perception algorithms i
     }
     ```
 
- 2. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_f`) with the largest cluster (`*(clusters.at(0))`).
+ 1. Find the `pcl::toROSMsg` call where the `pc2_cloud` is populated.  This is the point cloud that is published to RViz display.  Replace the current cloud (`*cloud_f`) with the largest cluster (`*(clusters.at(0))`).
 
- 3. Compile and run, as in previous steps.
+ 1. Compile and run, as in previous steps.
 
- 2. View results in rviz.  Experiment with `setClusterTolerance`, `setMinClusterSize`, and `setMaxClusterSize` parameters, observing their effects in rviz.
->[[images/clusters_at0.png]]
- 4. When you are satisfied with the cluster extraction results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes.
+ 1. View results in rviz.  Experiment with `setClusterTolerance`, `setMinClusterSize`, and `setMaxClusterSize` parameters, observing their effects in rviz.
+    [[images/clusters_at0.png]]
+
+ 1. When you are satisfied with the cluster extraction results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes.
 
 ### 3.5 Other Filters/Options (optional)
 #### 3.5.1 Create a CropBox Filter
 
  1. Change code
+
     This method is similar to the pass-through filter from Sub-Task 2, but instead of using three pass-through filters in series, you can use one CropBox filter. Documentation on the CropBox filter and necessary header file can be found [here](http://docs.pointclouds.org/trunk/classpcl_1_1_crop_box.html).
 
     Within perception_node.cpp, find section
@@ -309,6 +322,7 @@ The task of filling in the middle section containing the perception algorithms i
      * The user should choose one or the other method
      * ========================================*/
     ```
+
     This CropBox filter should replace your passthrough filters, you may delete or comment the passthrough filters. There is not PCL tutorial to guide you, only the PCL documentation at the link above. The general setup will be the same (set the output, declare instance of filter, set input, set parameters, and filter).
 
     Set the output cloud:
@@ -340,7 +354,7 @@ The task of filling in the middle section containing the perception algorithms i
     pcl::PointCloud<pcl::PointXYZ>::Ptr cropped_cloud(new pcl::PointCloud<pcl::PointXYZ>(xyz_filtered_cloud));
     ```
 
- 2. Update Publisher within perception_node.cpp, find section
+ 1. Update Publisher within perception_node.cpp, find section
     ```c++
     /* ========================================
      * CONVERT POINTCLOUD PCL->ROS
@@ -362,7 +376,7 @@ The task of filling in the middle section containing the perception algorithms i
     pcl::toROSMsg(xyz_filtered_cloud, *pc2_cloud);
     ```
 
- 3. Compile
+ 1. Compile
     ```
     catkin build
     ```
@@ -371,6 +385,7 @@ The task of filling in the middle section containing the perception algorithms i
 
 ##### 3.5.1.1 Viewing Result
  1. Open multiple terminals
+
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
@@ -392,13 +407,18 @@ The task of filling in the middle section containing the perception algorithms i
     ```bash
     rosrun lesson_perception perception_node 
     ```
- 2. View results
+ 1. View results
+
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud. 
->The following image of the CropBox filter in use will closely resemble the Plane Segmentation filter image.
- [[images/xyz_filtered_cloud.png]]
+    
+    The following image of the CropBox filter in use will closely resemble the Plane Segmentation filter image.
+    
+    [[images/xyz_filtered_cloud.png]]
+
 #### 3.5.2 Create a Statistical Outlier Removal
 
  1. Change code
+
     This method does not necessarily add complexity or information to our end result, but it is often useful. A tutorial can be found [here](http://pointclouds.org/documentation/tutorials/statistical_outlier.php#statistical-outlier-removal).
     
     Within perception_node.cpp, find section
@@ -433,7 +453,7 @@ The task of filling in the middle section containing the perception algorithms i
     sor.filter (*sor_cloud_filtered);
     ```
 
- 2. Update Publisher within perception_node.cpp, find section
+ 1. Update Publisher within perception_node.cpp, find section
     ```c++
     /* ========================================
      * CONVERT POINTCLOUD PCL->ROS
@@ -455,7 +475,7 @@ The task of filling in the middle section containing the perception algorithms i
     pcl::toROSMsg(*sor_cloud_filtered, *pc2_cloud);
     ```
 
- 3. Compile
+ 1. Compile
     ```
     catkin build
     ```
@@ -464,6 +484,7 @@ The task of filling in the middle section containing the perception algorithms i
 
 ##### 3.5.2.1 Viewing Result
  1. Open multiple terminals
+
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
@@ -485,14 +506,17 @@ The task of filling in the middle section containing the perception algorithms i
     ```bash
     rosrun lesson_perception perception_node 
     ```
- 2. View results
+ 1. View results
+
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
->[[images/sor_cloud_filtered.png]]
+    [[images/sor_cloud_filtered.png]]
+
 #### 3.5.3 Create a Broadcast Transform
 
 While this is not a filter method, it is directly related to the final project (the capstone project during the training class), so if you have the time, you should implement this to get a better understanding of how the demo works. 
 
  1. Change/Insert code
+
     Transforms are used to convey relations between two frames of reference or coordinate systems. In our demo, the AR tag detection software pipeline broadcasts a transform based on the position and orientation of the AR tag. A separate node then listens for that transform in order to identify the position/orientation of the box for grasping.
 
     Within perception_node.cpp, find section
@@ -517,12 +541,14 @@ While this is not a filter method, it is directly related to the final project (
     br.sendTransform(tf::StampedTransform(part_transform, ros::Time::now(), world_frame, "part"));
     ```
 
- 3. Compile
+ 1. Compile
     ```
     catkin build
     ```
+
 ##### 3.5.3.1 Viewing Result
  1. Open multiple terminals
+
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
@@ -545,6 +571,7 @@ While this is not a filter method, it is directly related to the final project (
     rosrun lesson_perception perception_node 
     ```
  2. View results
+
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud. There is no difference in the point cloud from the last image given in the statistical outlier removal. 
 
 #### 3.5.4 Create a Polygonal Segmentation
@@ -637,7 +664,7 @@ This method was included primarily to have something that ties in directly to th
     extract_ind.filter(*prism_filtered_cloud);
     ```
 
- 2. Update Publisher within perception_node.cpp, find section
+ 1. Update Publisher within perception_node.cpp, find section
     ```c++
     /* ========================================
      * CONVERT POINTCLOUD PCL->ROS
@@ -657,9 +684,9 @@ Change:
     sensor_msgs::PointCloud2::Ptr pc2_cloud (new sensor_msgs::PointCloud2);
     pcl::toROSMsg(*prism_filtered_cloud, *pc2_cloud);
     ```
-   **Note:** *If you did not create your own publisher* to use for the Polygonal Segmentation filter, it will be necessary to move `CONVERT POINTCLOUD PCL->ROS` below `extract_ind.filter(*prism_filtered_cloud);`. 
+    **Note:** *If you did not create your own publisher* to use for the Polygonal Segmentation filter, it will be necessary to move `CONVERT POINTCLOUD PCL->ROS` below `extract_ind.filter(*prism_filtered_cloud);`. 
 
- 3. Compile
+ 1. Compile
     ```
     catkin build
     ```
@@ -668,6 +695,7 @@ Change:
 
 ##### 3.5.4.1 Viewing Result
  1. Open multiple terminals
+
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
@@ -690,13 +718,17 @@ Change:
     rosrun lesson_perception perception_node 
     ```
  2. View results
+
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
->[[images/prism_filtered_cloud.png]]
+
+    [[images/prism_filtered_cloud.png]]
+
     Notice the pointer is pointing to empty area of the table. That is the goal of using the filter this way. 
 #### 3.5.5 Write a launch file
 
 While this is not a filter method, it is useful when using PCL or other perception methods because of the number of parameters used in the different methods.  
  1. Change/Insert code
+
     If you are really awesome and read the Task 1 write-up thoroughly, you will note that it was suggested that you put your parameters in one place.
 
     Within perception_node.cpp, find section
@@ -745,12 +777,13 @@ While this is not a filter method, it is useful when using PCL or other percepti
     ```
     Once you've done this, you can either delete or comment out your hard-coded values, but leave the declaration of those variables! 
 
- 3. Compile
+ 1. Compile
     ```
     catkin build
     ```
 
- 4. Write launch file.
+ 1. Write launch file.
+
     Using gedit or some other text editor, make a new file (processing_node.launch) and put the following in it. 
     ```xml
     <launch>
@@ -778,6 +811,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
 
 ##### 3.5.5.1 Viewing Results
  1. Open multiple terminals
+
     Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
