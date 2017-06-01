@@ -57,7 +57,7 @@ Your goal is to describe a workcell that features:
         </visual>
         <collision>
           <geometry>
-            <box size="0.6 0.6 0.05"/>
+            <box size="1.0 1.0 0.05"/>
           </geometry>
         </collision>
       </link>
