@@ -157,13 +157,9 @@ To do this, we need to define a few extra files.
     </launch>
     ```
 
- 5. These additions use nodes present in the standard ROS-Industrial packages.  Since these aren't released yet for kinetic, we'll need to add the source files to our repository:
+ 5. Now let's test the new launch files we created:
 
     ```
-    cd ~/catkin_ws/src
-    git clone https://github.com/ros-industrial/industrial_core.git
-    catkin build    (this will take several minutes)
-    source ~/catkin_ws/devel/setup.bash
     roslaunch myworkcell_moveit_config myworkcell_planning_execution.launch
     ```
 
