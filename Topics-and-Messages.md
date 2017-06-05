@@ -19,9 +19,9 @@ The first type of ROS communication that we will explore is a one-way communicat
 We now have a base ROS node and we want to build on this node. Now we want to create a subscriber within our node.
 
 Your goal is to create your first ROS subscriber:
- 1.	First you will want to find out the message structure.
- 2.	You also want to determine the topic name.
- 3.     Last you can write the c++ code which serves as the subscriber.
+ 1. First you will want to find out the message structure.
+ 2. You also want to determine the topic name.
+ 3. Last you can write the c++ code which serves as the subscriber.
 
 ## 5. Scan-N-Plan Application: Guidance
 ### 5.1. Add the fake_ar_publisher Package as a Dependency
@@ -56,7 +56,7 @@ Your goal is to create your first ROS subscriber:
       ## DEPENDS: system dependencies of this project that dependent projects also need
       catkin_package(
        #  INCLUDE_DIRS include
-       #  LIBRARIES lesson_simple_topic
+       #  LIBRARIES myworkcell_core
          CATKIN_DEPENDS 
            roscpp 
            fake_ar_publisher
