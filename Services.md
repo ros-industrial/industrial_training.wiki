@@ -173,7 +173,7 @@ Your goal is to create a more intricate system of nodes:
    }
    ```
 
-7. You should comment out the `ROS_INFO_STREAM` call in your `visionCallback` function, to avoid cluttering the screen with useless info. Also comment out `res.pose = p->pose.pose;` in the class to prevent errors later on.
+7. You should comment out the `ROS_INFO_STREAM` call in your `visionCallback` function, to avoid cluttering the screen with useless info.
 
 8. Build the updated `vision_node`, to make sure there are no compile errors.
 
