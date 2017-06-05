@@ -17,8 +17,6 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
 
  1. Move the robot’s tool frame to the center of the part location as reported by the service call to your vision node.
 
- 1. This Z direction of the part-pose frame faces upward and the Z-direction of the robot’s tool frame points outward. For the robot to point downward at the target, you’ll need to flip the Z axis of the part frame by 180 degrees.
-
 ## 5. Scan-N-Plan Application: Guidance
 
  1. Edit your `myworkcell_node.cpp` to flip the target pose by 180 to create the desired tool pose.
