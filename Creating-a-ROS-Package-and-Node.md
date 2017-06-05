@@ -68,8 +68,8 @@ Your goal is to create your first ROS node:
 
    These lines can be placed anywhere in `CMakeLists.txt`, but I typically:
 
-   * Place `add_definitions` near the top (just below `project()`)
-   * Uncomment and edit existing template examples for `add_executable` and `target_link_libraries`
+   * Uncomment existing template examples for `add_definitions` near the top (just below `project()`)
+   * Uncomment and edit existing template examples for `add_executable` and `target_link_libraries` near the bottom
    * This helps make sure these rules are defined in the correct order, and makes it easy to remember the proper syntax.
 
    _Note: You're also allowed to spread most of the CMakeLists rules across multiple lines, as shown in the `target_link_libraries` template code_
