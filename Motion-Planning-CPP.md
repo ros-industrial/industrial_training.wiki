@@ -19,7 +19,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
 
 ## 5. Scan-N-Plan Application: Guidance
 
- 1. Edit your `myworkcell_node.cpp` to flip the target pose by 180 to create the desired tool pose.
+ 1. Edit your `myworkcell_node.cpp` file.
 
     1. Add `#include <tf/tf.h>` to allow access to the tf library (for frame transforms/utilities).
 
