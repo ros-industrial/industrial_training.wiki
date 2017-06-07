@@ -81,7 +81,7 @@ Your goal is to describe a workcell that features:
       <joint name="world_to_camera" type="fixed">
         <parent link="world"/>
         <child link="camera_frame"/> 
-        <origin xyz="0.5 0 1.0" rpy="0 3.14159 0"/>
+        <origin xyz="-0.25 -0.5 1.25" rpy="0 3.14159 0"/>
       </joint>
       ```
 
