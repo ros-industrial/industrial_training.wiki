@@ -86,6 +86,12 @@
 
       * Try different planning algorithms in this, more complex, planning task
 
+    * Try adding a new obstacle to the scene:
+      * Download the [I-Beam.dae](https://raw.githubusercontent.com/ros-industrial/industrial_training/indigo/training/orig/3.5/src/I-Beam.dae) model to your VM
+      * Under the Scene Objects tab, add the file you just created
+      * Move the I-Beam into an interesting position, using the manipulation handles
+      * Press Publish Scene, to push the updated position to MoveIt
+      * Try to plan around the obstacle
 <center>
 
 | [[< Prev|Build-a-Moveit!-Package]] | [[Next >|Motion-Planning-CPP]] |
