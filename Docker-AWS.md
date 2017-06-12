@@ -57,25 +57,30 @@ docker run --network=host fetch roslaunch fetch_gazebo_demo demo.launch
 ```
 # Demo #3 Robot Web Tools
 In this demo we will run an industrial robot URDF viewable in a browser
-setup your packages:
+In terminal 1 we will load a robot to the parameter server
 ```
 mkdir -p abb_ws/src
 git clone -b kinetic-devel https://github.com/ros-industrial/abb.git
-```
-
-launch a URDF:
-```
 docker run -v "/home/aderic/roscloud/training/abb_ws:/abb_ws" --network=host -it rosindustrial/core:kinetic /bin/bash
-```
-inside this docker container run:
-```
+cd abb_ws
+catkin build
 source devel/setup.bash
 roslaunch abb_irb5400_support load_irb5400.launch
 ```
 
-run the robot web tools docker:
+in terminal 2 we will start the robot web tools:
 ```
 docker run --network=host rosindustrial/viz:kinetic roslaunch viz.launch
 ```
+in terminal 3 we will launch the webserver
+first we need to start a www folder
+```
+cp -r abb_ws/src/abb/abb_irb5400_support/ www/
+```
+<script src="https://gist.github.com/AustinDeric/e806e6676e6c80590b8562633c7220a4.js"></script>
+<script src="https://gist.github.com/AustinDeric/ed046693bed9e55dfbe546fe8d479284.js"></script>
 
-
+```
+docker run -v "/home/aderic/roscloud/training/www:/data/www" -v "/home/aderic/roscloud/training/nginx_conf/:/etc/nginx/local/" -it --network=host rosindustrial/nginx:latest /bin/bash
+nginx -c /etc/nginx/local/nginx.conf
+```
