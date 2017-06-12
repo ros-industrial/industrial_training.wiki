@@ -55,7 +55,27 @@ run the demo in terminal 3:
 ```
 docker run --network=host fetch roslaunch fetch_gazebo_demo demo.launch
 ```
-#Demo #3 Robot web tools
+# Demo #3 Robot Web Tools
+In this demo we will run an industrial robot URDF viewable in a browser
+setup your packages:
+```
+mkdir -p abb_ws/src
+git clone -b kinetic-devel https://github.com/ros-industrial/abb.git
+```
 
+launch a URDF:
+```
+docker run -v "/home/aderic/roscloud/training/abb_ws:/abb_ws" --network=host -it rosindustrial/core:kinetic /bin/bash
+```
+inside this docker container run:
+```
+source devel/setup.bash
+roslaunch abb_irb5400_support load_irb5400.launch
+```
+
+run the robot web tools docker:
+```
+docker run --network=host rosindustrial/viz:kinetic roslaunch viz.launch
+```
 
 
