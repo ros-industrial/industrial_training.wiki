@@ -17,6 +17,7 @@ In this step, we will create a docker image that has the executables we need:
  - run /bin/bash in the rosindustrial/core:indigo image then apt-get the package, commiting the result.
  - run /bin/bash in the rosindustrial/core:indigo image then build the package from source, commiting the result.
  - create a docker container using the fetch Dockerfile, which we will perform.
+https://gist.github.com/AustinDeric/242c1edf1c934406f59dfd078a0ce7fa
 ```
 cd ../fetch-Dockerfile/
 docker build --network=host -t rosindustrial/fetch:indigo .
