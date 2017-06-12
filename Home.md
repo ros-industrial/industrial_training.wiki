@@ -54,6 +54,7 @@
 * [[Exercise 5.2|Using-rqt-tools-for-analysis of ROS systems]] - Using rqt Tools for Analysis of ROS Systems 
 * [[Exercise 5.3|Style-Guide-and-ros_lint]] - Style Guide and ros_lint
 * [[Exercise 5.4|Introduction-to-STOMP]] - Introduction to STOMP
+* [[Exercise 5.5|Docker-AWS]] - Introduction to ROS with Docker and Amazon Web Services (AWS)
 
 ## Application Demo - Perception-Driven Manipulation
 * [[Introduction|Perception-Driven-Manipulation-Introduction]] - Introduction
