@@ -5,7 +5,7 @@
 ## 1. Kinect Sensor Example
 >This task will step you through the process of connecting to and displaying kinect data.
 
-Download the bag [file](http://aeswiki.datasys.swri.edu/rositraining/indigo/Exercises/4.4?action=AttachFile&do=get&target=PointCloud_Training_Data_compressed.zip). It is \~250 MB in a compressed zip folder. Extract the file "PointCloud_Training_Data_compressed.bag" from the zipped folder. Place the bag file in your home directory (~). Then decompress the file via terminal command: 
+Download the [bag file](https://s3-us-west-2.amazonaws.com/industrial-training/PointCloud_Training_Data_compressed.zip). It is \~250 MB in a compressed zip folder. Extract the file "PointCloud_Training_Data_compressed.bag" from the zipped folder. Place the bag file in your home directory (~). Then decompress the file via terminal command: 
 
 ```
 rosbag decompress ~/PointCloud_Training_Data_compressed.bag
