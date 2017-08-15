@@ -108,7 +108,7 @@ The task of filling in the middle section containing the perception algorithms i
  1. View results
     
     Within Rviz, add a *PointCloud2* Display subscribed to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud (assuming you have completed exercise 4.2 and saved a new default config or saved a config for that exercise).
-    [[images/cloud_voxel_filtered.png]]
+    [[resources/cloud_voxel_filtered.png]]
 
  1. When you are done viewing the results, try changing the voxel filter size from 0.002 to 0.100 and view the results again.  Reset the filter to 0.002 when done.
 
@@ -168,7 +168,7 @@ The task of filling in the middle section containing the perception algorithms i
 
     Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Part of the original point cloud has been "clipped" out of the latest processing result.
 
-    [[images/zf_cloud.png]]
+    [[resources/zf_cloud.png]]
 
     Try modifying the X/Y/Z FilterLimits (e.g. +/- 0.5), re-build, and re-run.  Observe the effects in rviz.  When complete, reset the limite to +/- 1.0.
 
@@ -242,7 +242,7 @@ The task of filling in the middle section containing the perception algorithms i
 
     Within Rviz, compare PointCloud2 displays based on the `/kinect/depth_registered/points` (original camera data) and `object_cluster` (latest processing step) topics.  Only points lying above the table plane remain in the latest processing result.
 
-    [[images/cloud_f.png]]
+    [[resources/cloud_f.png]]
 
  1. When you are done viewing the results you can go back and change the"setMaxIterations" and "setDistanceThreshold" values to control how tightly the plane-fit classifies data as inliers/outliers, and view the results again.  Try using values of `MaxIterations=100` and `DistanceThreshold=0.010`
 
@@ -303,7 +303,7 @@ The task of filling in the middle section containing the perception algorithms i
  1. Compile and run, as in previous steps.
 
  1. View results in rviz.  Experiment with `setClusterTolerance`, `setMinClusterSize`, and `setMaxClusterSize` parameters, observing their effects in rviz.
-    [[images/clusters_at0.png]]
+    [[resources/clusters_at0.png]]
 
  1. When you are satisfied with the cluster extraction results, use Ctrl+C to kill the node. There is no need to close or kill the other terminals/nodes.
 
@@ -413,7 +413,7 @@ The task of filling in the middle section containing the perception algorithms i
     
     The following image of the CropBox filter in use will closely resemble the Plane Segmentation filter image.
     
-    [[images/xyz_filtered_cloud.png]]
+    [[resources/xyz_filtered_cloud.png]]
 
 #### 3.5.2 Create a Statistical Outlier Removal
 
@@ -509,7 +509,7 @@ The task of filling in the middle section containing the perception algorithms i
  1. View results
 
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
-    [[images/sor_cloud_filtered.png]]
+    [[resources/sor_cloud_filtered.png]]
 
 #### 3.5.3 Create a Broadcast Transform
 
@@ -721,7 +721,7 @@ Change:
 
     Within Rviz, add a *PointCloud2* and subscribe to the topic "object_cluster". What you see will be the results of the voxel filter overlaid on the original point cloud.
 
-    [[images/prism_filtered_cloud.png]]
+    [[resources/prism_filtered_cloud.png]]
 
     Notice the pointer is pointing to empty area of the table. That is the goal of using the filter this way. 
 #### 3.5.5 Write a launch file
