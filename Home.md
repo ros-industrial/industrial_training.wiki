@@ -45,7 +45,6 @@
 * [[Exercise 4.0|Motion-Planning-CPP]] - Motion Planning using C++
 * [[Exercise 4.1|Descartes-Path-Planning]] - Descartes Path Planning
 * [[Exercise 4.2|Introduction-to-Perception]] - Introduction to Perception
-* [[Exercise 4.3|Building-a-Perception-Pipeline]] - Building a Perception Pipeline
 * [Recap Slides](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel-ACD/Exercises?action=AttachFile&do=upload_form&ticket=00589057f6.d07675d9b076e1e30d94669d0da65a11f8cebd13&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 
 ### Application Demo - Perception-Driven Manipulation
@@ -78,7 +77,7 @@
 ### Session 5 - Advanced Topics
 * [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 * [[Exercise 5.0|Documentation-Generation]] - Documentation Generation from Annotated Sources Using rosdoc_lite
-* [[Exercise 5.1|Unit-Testing]] - Unit Testing
+* [[Exercise 5.1|Building-a-Perception-Pipeline]] - Building a Perception Pipeline
 
 ### Session 6 - Advanced Topics
 * [Presentation Slides - Session 6](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
