@@ -86,4 +86,5 @@
 * [[Exercise 6.1|Unit-Testing]] - Unit Testing
 * [[Exercise 6.2|Using-rqt-tools-for-analysis of ROS systems]] - Using rqt Tools for Analysis of ROS Systems 
 * [[Exercise 6.3|Style-Guide-and-ros_lint]] - Style Guide and ros_lint
-* [[Exercise 6.4|Docker-AWS]] - Introduction to ROS with Docker and Amazon Web Services (AWS)
+* [[Exercise 6.4|Style-Guide-and-ros_lint]] - Debugging ROS with Qt Creator
+* [[Exercise 6.5|Docker-AWS]] - Introduction to ROS with Docker and Amazon Web Services (AWS)
