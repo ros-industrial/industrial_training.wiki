@@ -24,7 +24,7 @@
   * Copy over existing exercise
     ```
     cd ~/catkin_ws/src
-    cp -r ~/industrial_training/exercises/4.0 .
+    cp -r ~/industrial_training/exercises/4.1 .
     ```
   * Clone industrial_moveit repository into your workspace
     ```
@@ -34,7 +34,7 @@
     ```
   * Install Missing Dependencies
     ```
-    cd ~/catkin_ws/src/4.0
+    cd ~/catkin_ws/src/4.1
     rosinstall . .rosinstall
     catkin build
     ```
