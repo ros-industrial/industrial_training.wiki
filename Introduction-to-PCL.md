@@ -1,6 +1,6 @@
 Place holder
 [test](resources/table.pcd)
->In this exercise, we will experiment with the data generated from the asus xiton pro(kinect) sensor in order to become more familiar with its operation. We will query its various data streams and visualize the data in various ways under Rviz 
+>In this exercise, we will experiment with data generated from the asus xiton pro(kinect) sensor in order to become more familiar with process 3D data. We will view its data stream and visualize the data in various ways under Rviz. 
 
 ***
 
@@ -9,8 +9,8 @@ Place holder
 
 Download the [PointCloud file](resources/table.pcd) and place the file in your home directory (~).
 
-## 1. Launch Point Cloud Generating Nodes
-If using virtual machine, or otherwise don't have access to hardware, you will have to play the data using the PointCloud file and pcl_ros package.
+## 2. Launch Point Cloud Generating Nodes
+If using a virtual machine, or otherwise don't have access to hardware, you will have to play the data using the PointCloud file and pcl_ros package.
 
 * Terminal 1:
   ```
@@ -28,13 +28,13 @@ If using OpenNI (Kinect or Asus) device, launch openni driver nodes. (Optional)
 roslaunch openni_launch openni.launch
 ```
 
-## 1. Execute rviz
+## 3. Execute rviz
 
 ```
 rosrun rviz rviz
 ```
 
-## 1. Add a Point Cloud
+## 4. Add a Point Cloud
 Add a **PointCloud2** display item and set the desired topic.
 
 1. Select **Add** at the bottom of the Displays panel
@@ -43,8 +43,58 @@ Add a **PointCloud2** display item and set the desired topic.
 #### Hint:
 * If using PointCloud file, the desired topic is */orig_cloud_pcd*.
 
-## 1. Experiment with the Various Displays for a Point Cloud
-Note: If you are going to move on to exercise 4.3, you should save over the default Rviz config, or save your new configuration.
+## 5. Experiment with PCL
+   Next step we will experiment with various command line tool provided by PCL for process point cloud data. Now there are over 140 command line tools available so only a few will be used as part of this exercise. The intent is to get you familiar with the capabilities of PCL without writing any code, but these command line tools are a great place to start when writing your own.
+
+### 5.1. Extracting the table surface from point cloud using the pcl_sac_segmentation_plane.
+
+* Terminal 3:
+
+  Extract only the points that are on a plane within a given threshold.
+  ```
+  cd ~
+  pcl_sac_segmentation_plane table.pcd only_table.pcd -thresh 0.01
+  pcl_viewer only_table.pcd
+  ```
+  View the new point cloud in rviz.
+  ```
+  rosrun pcl_ros pcd_to_pointcloud only_table.pcd 0.1 _frame_id:=map cloud_pcd:=only_table
+  ```
+  Note: For the PointCloud2 in rviz change the topic to */only_table* to show the new data.
+  
+### 5.2. Extracting the largest cluster on the table from point cloud using the pcl_sac_segmentation_plane.
+
+* Terminal 3:
+
+  Extract the largest cluster on the table.
+  ```
+  cd ~
+  pcl_sac_segmentation_plane table.pcd object_on_table.pcd -thresh 0.01 -neg 1
+  pcl_viewer object_on_table.pcd
+  ```
+  View the new point cloud in rviz.
+  ```
+  rosrun pcl_ros pcd_to_pointcloud object_on_table.pcd 0.1 _frame_id:=map cloud_pcd:=object_on_table
+  ```
+  Note: For the PointCloud2 in rviz change the topic to */object_on_table* to show the new data.
+
+### 5.3. Down sample the point cloud using the pcl_voxel_grid.
+
+* Terminal 3:
+
+  Down sample by creating a voxel grid with a leaf size of (0.05,0.05,0.05), where for every point that are in a single leaf are combined into a single point.
+  ```
+  cd ~
+  pcl_voxel_grid table.pcd table_downsampled.pcd -leaf 0.05,0.05,0.05
+  pcl_viewer table_downsampled.pcd
+  ```
+  View the new point cloud in rviz.
+  ```
+  rosrun pcl_ros pcd_to_pointcloud table_downsampled.pcd 0.1 _frame_id:=map cloud_pcd:=table_downsampled
+  ```
+  Note: For the PointCloud2 in rviz change the topic to */table_downsampled* to show the new data.
+
+**Note:** If you are going to move on to exercise 4.3, you should save over the default Rviz config, or save your new configuration.
 
 <center>
 
