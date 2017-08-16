@@ -1,5 +1,3 @@
-Place holder
-[test](resources/table.pcd)
 >In this exercise, we will experiment with data generated from the asus xiton pro(kinect) sensor in order to become more familiar with process 3D data. We will view its data stream and visualize the data in various ways under Rviz. 
 
 ***
@@ -56,7 +54,7 @@ Add a **PointCloud2** display item and set the desired topic.
   pcl_sac_segmentation_plane table.pcd only_table.pcd -thresh 0.01
   pcl_viewer only_table.pcd
   ```
-  View the new point cloud in rviz.
+  View the new point cloud in rviz.(optional)
   ```
   rosrun pcl_ros pcd_to_pointcloud only_table.pcd 0.1 _frame_id:=map cloud_pcd:=only_table
   ```
@@ -72,7 +70,7 @@ Add a **PointCloud2** display item and set the desired topic.
   pcl_sac_segmentation_plane table.pcd object_on_table.pcd -thresh 0.01 -neg 1
   pcl_viewer object_on_table.pcd
   ```
-  View the new point cloud in rviz.
+  View the new point cloud in rviz.(optional)
   ```
   rosrun pcl_ros pcd_to_pointcloud object_on_table.pcd 0.1 _frame_id:=map cloud_pcd:=object_on_table
   ```
@@ -88,11 +86,48 @@ Add a **PointCloud2** display item and set the desired topic.
   pcl_voxel_grid table.pcd table_downsampled.pcd -leaf 0.05,0.05,0.05
   pcl_viewer table_downsampled.pcd
   ```
-  View the new point cloud in rviz.
+  View the new point cloud in rviz.(optional)
   ```
   rosrun pcl_ros pcd_to_pointcloud table_downsampled.pcd 0.1 _frame_id:=map cloud_pcd:=table_downsampled
   ```
   Note: For the PointCloud2 in rviz change the topic to */table_downsampled* to show the new data.
+
+### 5.4. Remove outliers from the cloud using the pcl_outlier_removal.
+
+* Terminal 3:
+
+  For this example, a statistical method will be used for removing outliers.
+  ```
+  cd ~
+  pcl_outlier_removal table.pcd table_outlier_removal.pcd -method statistical
+  pcl_viewer table_outlier_removal.pcd
+  ```
+  View the new point cloud in rviz. (optional)
+  ```
+  rosrun pcl_ros pcd_to_pointcloud table_outlier_removal.pcd 0.1 _frame_id:=map cloud_pcd:=table_outlier_removal
+  ```
+  Note: For the PointCloud2 in rviz change the topic to */table_outlier_removal* to show the new data.
+
+### 5.5. Compute the normals for each point in the point cloud using the pcl_normal_estimation.
+
+* Terminal 3:
+
+  This uses neighboring points to fit a plane and the normal of the plane is assigned to the point. It this example a radius is specified, where it will use all the point within a radius around a given point for fitting the plane.
+  ```
+  cd ~
+  pcl_normal_estimation only_table.pcd table_normals.pcd -radius 0.1
+  pcl_viewer table_normals.pcd -normals 10
+  ```
+
+### 5.6. Mesh a point cloud using the marching cubes reconstruction.
+
+* Terminal 3:
+
+  ```
+  cd ~
+  pcl_marching_cubes_reconstruction table_normals.pcd table_mesh.vtk -grid_res 50
+  pcl_viewer table_mesh.vtk
+  ```
 
 **Note:** If you are going to move on to exercise 4.3, you should save over the default Rviz config, or save your new configuration.
 
