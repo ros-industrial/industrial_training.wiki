@@ -74,7 +74,7 @@
 * [[Descartes Planning and Execution Exercise 7|Descartes-Planning-and-Execution---Run-a-robot-path]] - Run a Robot Path
 
 ## Advanced Topics (Session 5-6)
-### Session 5 - Advanced Topics in Path Planning and Building a Perception Pipeline
+### Session 5 - Path Planning and Building a Perception Pipeline
 * [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 * [[Exercise 5.0|Documentation-Generation]] - Documentation Generation from Annotated Sources Using rosdoc_lite
 * [[Exercise 5.1|Building-a-Perception-Pipeline]] - Building a Perception Pipeline
