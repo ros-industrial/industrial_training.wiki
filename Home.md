@@ -78,6 +78,7 @@
 * [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 * [[Exercise 5.0|Documentation-Generation]] - Documentation Generation from Annotated Sources Using rosdoc_lite
 * [[Exercise 5.1|Building-a-Perception-Pipeline]] - Building a Perception Pipeline
+* [[Exercise 5.2|Introduction-to-STOMP]] - Introduction to STOMP
 
 ### Session 6 - Advanced Topics
 * [Presentation Slides - Session 6](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
@@ -85,5 +86,4 @@
 * [[Exercise 6.1|Unit-Testing]] - Unit Testing
 * [[Exercise 6.2|Using-rqt-tools-for-analysis of ROS systems]] - Using rqt Tools for Analysis of ROS Systems 
 * [[Exercise 6.3|Style-Guide-and-ros_lint]] - Style Guide and ros_lint
-* [[Exercise 6.4|Introduction-to-STOMP]] - Introduction to STOMP
-* [[Exercise 6.5|Docker-AWS]] - Introduction to ROS with Docker and Amazon Web Services (AWS)
+* [[Exercise 6.4|Docker-AWS]] - Introduction to ROS with Docker and Amazon Web Services (AWS)
