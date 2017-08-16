@@ -16,7 +16,7 @@
 ## Introduction
 * [Presentation Slides - Introduction](../raw/kinetic/slides/ROS-I%20Developers%20Training%20-%20Introduction.pdf)
 
-## Basic Training (Sessions 1-4)
+## Basic Topics (Sessions 1-4)
 ### Session 1 - ROS Concepts and Fundamentals
 * [Presentation Slides - Session 1](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%201.pdf)
 * [[Exercise 1.0|ROS-Setup]] - ROS Setup
@@ -73,14 +73,14 @@
 * [[Descartes Planning and Execution Exercise 6|Descartes-Planning-and-Execution---Plan-a-robot-path]] - Plan a Robot Path
 * [[Descartes Planning and Execution Exercise 7|Descartes-Planning-and-Execution---Run-a-robot-path]] - Run a Robot Path
 
-## Advanced Training (Session 5-6)
-### Session 5 - Advanced Topics
+## Advanced Topics (Session 5-6)
+### Session 5 - Advanced Topics in Path Planning and Building a Perception Pipeline
 * [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 * [[Exercise 5.0|Documentation-Generation]] - Documentation Generation from Annotated Sources Using rosdoc_lite
 * [[Exercise 5.1|Building-a-Perception-Pipeline]] - Building a Perception Pipeline
 * [[Exercise 5.2|Introduction-to-STOMP]] - Introduction to STOMP
 
-### Session 6 - Advanced Topics
+### Session 6 - Documentation, Unit Tests, ROS Utilities and Debugging ROS
 * [Presentation Slides - Session 6](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 * [[Exercise 6.0|Documentation-Generation]] - Documentation Generation from Annotated Sources Using rosdoc_lite
 * [[Exercise 6.1|Unit-Testing]] - Unit Testing
