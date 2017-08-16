@@ -12,13 +12,35 @@
  * Integrate STOMP into !MoveIt! by changing and adding files to a **moveit_config** package.
  * We'll then generate STOMP plans from the [Rviz Motion Planning Plugin](http://docs.ros.org/hydro/api/moveit_ros_visualization/html/doc/tutorial.html)
 
-## Prerequisites 
- * Clone industrial_moveit into your workspace
-   * git clone https://github.com/ros-industrial/industrial_moveit.git
-   * git checkout kinetic-devel
- * A **moveit_config** package created with the [ MoveIt! Setup Assistant ](http://docs.ros.org/hydro/api/moveit_setup_assistant/html/doc/tutorial.html)
+## Setup
+  * Create a workspace
+    ```
+    mkdir --parent ~/catkin_ws/src
+    cd ~/catkin_ws
+    catkin init
+    catkin build
+    source devel/setup.bash
+    ```
+  * Copy over existing exercise
+    ```
+    cd ~/catkin_ws/src
+    cp -r ~/industrial_training/exercises/4.1 .
+    ```
+  * Clone industrial_moveit repository into your workspace
+    ```
+    cd ~/catkin_ws/src
+    git clone https://github.com/ros-industrial/industrial_moveit.git
+    git checkout kinetic-devel
+    ```
+  * Install Missing Dependencies
+    ```
+    cd ~/catkin_ws/src/4.1
+    rosinstall . .rosinstall
+    catkin build
+    ```
+  * Create a **moveit_config** package created with the [ MoveIt! Setup Assistant ](http://docs.ros.org/hydro/api/moveit_setup_assistant/html/doc/tutorial.html)
 
-## Steps
+## Steps to add STOMP to your newly created moveit_config package.
 ### Add STOMP
 
 1.  Create a "*stomp_planning_pipeline.launch.xml*" file in the **launch** directory of your **moveit_config** package.  The file should contain the following:
