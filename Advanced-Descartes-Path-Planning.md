@@ -41,7 +41,7 @@ Left to you are the details of:
     ```bash
     mkdir ~/catkin_ws
     cd ~/catkin_ws
-    cp -r ~/industrial_training/exercises/4.1/src .
+    cp -r ~/industrial_training/exercises/5.0/src .
     git clone https://github.com/jmeyer1292/fake_ar_publisher.git
     sudo apt install ur_kinematics
     sudo apt install ur_description
@@ -63,7 +63,7 @@ Left to you are the details of:
  1. Copy over the `descartes_node_unfinished.cpp` into your core package's src/ folder and rename it `descartes_node.cpp`.
 
     ```bash
-    cp ~/industrial_training/exercises/4.1/src/descartes_node_unfinished.cpp myworkcell_core/src/descartes_node.cpp
+    cp ~/industrial_training/exercises/5.0/src/descartes_node_unfinished.cpp myworkcell_core/src/descartes_node.cpp
     ```
 
  1. Add dependencies for the following packages in the `CMakeLists.txt` & `package.xml` files.  As in previous exercises, there are typically 2 lines to add to each file for each dependency package.
