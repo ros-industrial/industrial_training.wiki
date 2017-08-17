@@ -44,6 +44,7 @@ Left to you are the details of:
     cp -r ~/industrial_training/exercises/4.1/src .
     git clone https://github.com/jmeyer1292/fake_ar_publisher.git
     sudo apt install ur_kinematics
+    sudo apt install ur_description
     ```
 
  1. Clone the Descartes repository into your workspace src/ directory.
