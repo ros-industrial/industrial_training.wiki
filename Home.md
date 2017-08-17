@@ -43,7 +43,7 @@
 ### Session 4 - Descartes and Perception
 * [Presentation Slides - Session 4](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%204.pdf)
 * [[Exercise 4.0|Motion-Planning-CPP]] - Motion Planning using C++
-* [[Exercise 4.1|Descartes-Path-Planning]] - Descartes Path Planning
+* [[Exercise 4.1|Descartes-Path-Planning]] - Introduction to Descartes Path Planning
 * [[Exercise 4.2|Introduction-to-Perception]] - Introduction to Perception
 * [Recap Slides](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel-ACD/Exercises?action=AttachFile&do=upload_form&ticket=00589057f6.d07675d9b076e1e30d94669d0da65a11f8cebd13&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
 
