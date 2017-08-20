@@ -18,7 +18,7 @@
 
 ## Basic Topics (Sessions 1-4)
 ### Session 1 - ROS Concepts and Fundamentals
-* [Presentation Slides - Session 1](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%201.pdf)
+* [Presentation Slides - Session 1](../raw/kinetic-devel/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%201.pdf)
 * [[Exercise 1.0|ROS-Setup]] - ROS Setup
 * [[Exercise 1.1|Create-Catkin-Workspace]] - Create a Catkin Workspace
 * [[Exercise 1.2|Installing-Existing-Packages]] - Installing Existing Packages
@@ -26,14 +26,14 @@
 * [[Exercise 1.4|Topics-and-Messages]] - Topics and Messages
 
 ### Session 2 - Basic ROS Applications
-* [Presentation Slides - Session 2](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%202.pdf)
+* [Presentation Slides - Session 2](../raw/kinetic-devel/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%202.pdf)
 * [[Exercise 2.0|Services]] - Services
 * [[Exercise 2.1|Actions]] - Actions
 * [[Exercise 2.2|Launch-Files]] - ROS Launch Files
 * [[Exercise 2.3|Parameters]] - Parameters
 
 ### Session 3 - Motion Control of Manipulators
-* [Presentation Slides - Session 3](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%203.pdf)
+* [Presentation Slides - Session 3](../raw/kinetic-devel/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%203.pdf)
 * [[Exercise 3.0|Intro-to-URDF]] - Intro to URDF
 * [[Exercise 3.1|Workcell-XACRO]] - Workcell XACRO
 * [[Exercise 3.2|Coordinate-Transforms-using-TF]] - Coordinate Transforms using TF
@@ -41,7 +41,7 @@
 * [[Exercise 3.4|Motion-Planning-RVIZ]] - Motion Planning Using RViz
 
 ### Session 4 - Descartes and Perception
-* [Presentation Slides - Session 4](../raw/kinetic/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%204.pdf)
+* [Presentation Slides - Session 4](../raw/kinetic-devel/slides/ROS-I%20Basic%20Developers%20Training%20-%20Session%204.pdf)
 * [[Exercise 4.0|Motion-Planning-CPP]] - Motion Planning using C++
 * [[Exercise 4.1|Descartes-Path-Planning]] - Introduction to Descartes Path Planning
 * [[Exercise 4.2|Introduction-to-Perception]] - Introduction to Perception
