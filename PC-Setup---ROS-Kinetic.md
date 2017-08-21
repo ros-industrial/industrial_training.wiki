@@ -12,6 +12,7 @@ The VM method is the most convenient method of utilizing the training materials:
     cd ~/industrial_training
     git checkout kinetic-devel
     git pull
+    ./.check_training_config.bash
     ```
 
 ## Limitations of Virtual Box
