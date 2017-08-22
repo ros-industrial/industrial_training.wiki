@@ -207,12 +207,6 @@ Solutions:
    descartes_core::TrajectoryPtPtr pt = makeTolerancedCartesianPoint(ref * point);
    ```
 
- * Specific point constructor here.
-   
-   ```c++
-   return TrajectoryPtPtr( new AxialSymmetricPt(pose, M_PI/2.0, AxialSymmetricPt::Z_AXIS) );
-   ```
-
 <center>
 
 | [[< Prev|Motion-Planning-CPP]] | [[Next >|Introduction-to-Perception]] |
