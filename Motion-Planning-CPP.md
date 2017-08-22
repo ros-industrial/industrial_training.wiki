@@ -55,7 +55,7 @@ In this exercise, your goal is to modify the `myworkcell_core` node to:
        move_group.move();
        ```
 
-    1. As described [here](http://docs.ros.org/jade/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#a4c63625e2e9eb5c342d1fc6732bd8cf7), the `move_group.move()` command requires use of an "asynchronous" spinner, to allow processing of ROS messages during the blocking `move()` command.  Initialize the spinner near the start of the `main()` routine, and **replace** the existing `ros::spin()` command with `ros::waitForShutdown()`, as shown:
+    1. As described [here](http://docs.ros.org/jade/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#a4c63625e2e9eb5c342d1fc6732bd8cf7), the `move_group.move()` command requires use of an "asynchronous" spinner, to allow processing of ROS messages during the blocking `move()` command.  Initialize the spinner near the start of the `main()` routine after `ros::init(argc, argv, "myworkcell_node")`, and **replace** the existing `ros::spin()` command with `ros::waitForShutdown()`, as shown:
 
        ```c++
        ros::AsyncSpinner async_spinner(1);
