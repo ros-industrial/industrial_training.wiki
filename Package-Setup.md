@@ -1,4 +1,4 @@
->In this exercise, we'll build our package dependencies and configure the package for the Eclipse IDE. 
+>In this exercise, we'll build our package dependencies and configure the package for the Qt Creator IDE. 
 
 ***
 
