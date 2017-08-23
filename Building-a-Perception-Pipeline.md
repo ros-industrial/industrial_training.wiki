@@ -840,7 +840,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
 
 <center>
 
-| [< Prev](Introduction-to-Perception) | [Home](ROS-Industrial-(Kinetic)-Training-Exercises) |
+| [< Prev](Advanced-Descartes-Path-Planning) | [Home](ROS-Industrial-(Kinetic)-Training-Exercises) |
 |:---  | ---:|
 
 </center> 
