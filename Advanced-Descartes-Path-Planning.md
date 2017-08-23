@@ -117,14 +117,14 @@ Left to you are the details of:
 
 ### 5.6 Test Full Application
 
- 1. Run the new setup file, then your main workcell node:
+ 1. Run the new setup file, then your main advanced workcell node:
 
     ``` bash
     roslaunch myworkcell_support setup.launch adv:=true
     rosrun myworkcell_core adv_myworkcell_node
     ```
 
-    It's difficult to see what's happening with the rviz planning-loop always running.  Disable this loop animation in rviz (Displays -> Planned Path -> Loop Animation), then rerun `myworkcell_node`.
+    It's difficult to see what's happening with the rviz planning-loop always running.  Disable this loop animation in rviz (Displays -> Planned Path -> Loop Animation), then rerun `adv_myworkcell_node`.
 
 ### 5.5 Hints and Help
 
