@@ -28,7 +28,7 @@ In this exercise, you will add two new nodes, two xacro, and config file to your
 ## 5. Scan-N-Plan Application: Guidance
 In the interest of time, we've included several files:
  1. The first is a template node `adv_descartes_node.cpp` where most of the exercise is spent creating the complicated trajectory for deburring a complicated part.
- 1. The second node `adv_myworkcell_node.cpp` which is a duplicate of the `myworkcell_node.cpp` where it calls a service within the `adv_descartes_node`.
+ 1. The second node `adv_myworkcell_node.cpp` which is a duplicate of the `myworkcell_node.cpp` where it calls a service within the `adv_descartes_node.cpp`.
  1. The config file `puzzle_bent.csv` which contains the path relative to the part coordinate system.
  1. The two xacro files `puzzle_mount.xacro` and `grinder.xacro` which are used to update the urdf/xacro `workcell.xacro` file.
 
@@ -39,48 +39,51 @@ Left to you are the details of:
  1. Translating those paths into something Descartes can understand.
 
 ### 5.1 Setup workspace
- 1. If have not went through sessions 1-4, copy the src directory from exercise 4.0. Otherwise move to the next step.
+ 1. If have not went through sessions 1-4, copy the src directory from exercise 4.1. Otherwise move to the next step.
 
     ```bash
     mkdir ~/catkin_ws
     cd ~/catkin_ws
-    cp -r ~/industrial_training/exercises/5.0/src .
+    cp -r ~/industrial_training/exercises/4.1/src .
     git clone https://github.com/jmeyer1292/fake_ar_publisher.git
+    git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
     sudo apt install ur_kinematics
     sudo apt install ur_description
     ```
 
- 1. Clone the Descartes repository into your workspace src/ directory.
-     
-    ```bash
-    cd ~/catkin_ws/src
-    git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
-    ```
-
- 1. Copy over the `ur5_demo_descartes` package into your workspace src/ directory.
+ 1. Copy over the `adv_descartes_node_unfinished.cpp` into your core package's src/ folder and rename it `adv_descartes_node.cpp`.
 
     ```bash
-    cp -r ~/industrial_training/exercises/4.1/src/ur5_demo_descartes .
+    cp ~/industrial_training/exercises/5.0/src/adv_descartes_node_unfinished.cpp myworkcell_core/src/adv_descartes_node.cpp
     ```
 
- 1. Copy over the `descartes_node_unfinished.cpp` into your core package's src/ folder and rename it `descartes_node.cpp`.
-
-    ```bash
-    cp ~/industrial_training/exercises/5.0/src/descartes_node_unfinished.cpp myworkcell_core/src/descartes_node.cpp
-    ```
-
- 1. Add dependencies for the following packages in the `CMakeLists.txt` & `package.xml` files.  As in previous exercises, there are typically 2 lines to add to each file for each dependency package.
-    * `ur5_demo_descartes`
-    * `descartes_trajectory`
-    * `descartes_planner`
-    * `descartes_utilities`
-
- 1. Create rules in the `workcell_core` package's `CMakeLists.txt` to build a new node called `descartes_node`.  As in previous exercises, add these lines near similar lines in the template file (not as a block as shown below).
+ 1. Create rules in the `myworkcell_core` package's `CMakeLists.txt` to build a new node called `adv_descartes_node`.  As in previous exercises, add these lines near similar lines in the template file (not as a block as shown below).
      
     ```cmake
-    add_executable(descartes_node src/descartes_node.cpp)
-    add_dependencies(descartes_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-    target_link_libraries(descartes_node ${catkin_LIBRARIES})
+    add_executable(adv_descartes_node src/adv_descartes_node.cpp)
+    add_dependencies(adv_descartes_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+    target_link_libraries(adv_descartes_node ${catkin_LIBRARIES})
+    ```
+
+ 1. Copy over the `adv_myworkcell_node.cpp` into your core package's src/ folder.
+
+    ```bash
+    cp ~/industrial_training/exercises/5.0/src/workcell_core/adv_myworkcell_node.cpp myworkcell_core/src/adv_myworkcell_node.cpp
+    ```
+
+ 1. Create rules in the `myworkcell_core` package's `CMakeLists.txt` to build a new node called `adv_myworkcell_node`.  As in previous exercises, add these lines near similar lines in the template file (not as a block as shown below).
+     
+    ```cmake
+    add_executable(adv_myworkcell_node src/adv_myworkcell_node.cpp)
+    add_dependencies(adv_myworkcell_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+    target_link_libraries(adv_myworkcell_node ${catkin_LIBRARIES})
+    ```
+
+ 1. Copy over the necessesary config file:
+    ``` bash
+    cp ~/industrial_training/exercises/5.0/src/myworkcell_core/config/puzzle_bent.csv myworkcell_core/config/puzzle_bent.csv
+    cp ~/industrial_training/exercises/5.0/src/myworkcell_support/urdf/grinder.xacro myworkcell_support/urdf/grinder.xacro
+    cp ~/industrial_training/exercises/5.0/src/myworkcell_support/urdf/puzzle_mount.xacro myworkcell_support/urdf/puzzle_mount.xacro
     ```
 
 ### 5.2 Complete Descartes Node
