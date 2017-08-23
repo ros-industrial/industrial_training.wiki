@@ -21,17 +21,20 @@ APIs:
  * [descartes_planner::SparsePlanner](http://docs.ros.org/indigo/api/descartes_planner/html/classdescartes__planner_1_1SparsePlanner.html)
 
 ## 4. Scan-N-Plan Application: Problem Statement
-In this exercise, you will add a new node to your Scan-N-Plan application, based on a reference template, that:
- 1. Takes the nominal pose of the marker as input through a ROS service.
+In this exercise, you will add two new nodes, two xacro, and config file to your Scan-N-Plan application, that:
+ 1. Takes the config file `puzzle_bent.csv` and creates a descartes trajectory where the part is held by the robot and manipulated around a stationary tool.
  1. Produces a joint trajectory that commands the robot to trace the perimeter of the marker (as if it is dispensing adhesive).
 
 ## 5. Scan-N-Plan Application: Guidance
-In the interest of time, we've included a file, `descartes_node.cpp`, that:
- 1. Defines a new node & accompanying class for our Cartesian path planning.
- 1. Defines the actual service and initializes the Descartes library.
- 1. Provides the high level work flow (see planPath function).
+In the interest of time, we've included several files:
+ 1. The first is a template node `adv_descartes_node.cpp` where most of the exercise is spent creating the complicated trajectory for deburring a complicated part.
+ 1. The second node `adv_myworkcell_node.cpp` which is a duplicate of the `myworkcell_node.cpp` where it calls a service within the `adv_descartes_node`.
+ 1. The config file `puzzle_bent.csv` which contains the path relative to the part coordinate system.
+ 1. The two xacro files `puzzle_mount.xacro` and `grinder.xacro` which are used to update the urdf/xacro `workcell.xacro` file.
 
 Left to you are the details of:
+ 1. Add the two xacro files to your workcell.xacro file.
+ 1. Define a new move group in your moveit_config package called "puzzle".
  1. Defining a series of Cartesian poses that comprise a robot “path”.
  1. Translating those paths into something Descartes can understand.
 
