@@ -177,7 +177,7 @@ Left to you are the details of:
 
 <center>
 
-| [[< Prev|Motion-Planning-CPP]] | [[Next >|Introduction-to-Perception]] |
+| [[< Prev|Motion-Planning-CPP]] | [[Next >|Building-a-Perception-Pipeline]] |
 |:---  | ---:|
 
 </center>
