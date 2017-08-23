@@ -112,7 +112,7 @@ Left to you are the details of:
  1. Next, the function `std::vector<descartes_core::TrajectoryPtPtr>
   makeDescartesTrajectory(const EigenSTL::vector_Affine3d& path)` needs to be completed. The transform between **world** and **grinder_frame** needs to be found. Also Each point needs to have a tolerance set for the z-axis to +/- PI;
 
-### 5.5 Update the `setup.launch` file.
+### 5.5 Update the setup.launch file.
  1. Update the file to take an argument **adv** so that either the basic or advanced descartes node can be launched.
 
 ### 5.6 Test Full Application
@@ -144,34 +144,35 @@ Left to you are the details of:
     <origin xyz="0 0 0" rpy="1.5708 0 0"/>
    </joint>
    ```
+ * 5.4 Complete Advanced Descartes Node
 
-   ```c++
-   Eigen::Vector3d bot_right (-half_side, -half_side, 0);
-   Eigen::Vector3d top_right (half_side, -half_side, 0);
+   **Step 1:**
+   ``` c++
+   std::string filename = ros::package::getPath("myworkcell_core") + "/config/puzzle_bent.csv";
    ```
 
-   ```c++
-   auto segment2 = makeLine(bot_left, bot_right, step_size);
-   auto segment3 = makeLine(bot_right, top_right, step_size);
-   auto segment4 = makeLine(top_right, top_left, step_size);
+   **Step 2:**
+   ``` c++
+   listener_.lookupTransform("world", "grinder_frame", ros::Time(0), grinder_frame);
+   tf::transformTFToEigen(grinder_frame, gf);
    ```
 
-   ```c++
-   path.insert(path.end(), segment2.begin(), segment2.end());
-   path.insert(path.end(), segment3.begin(), segment3.end());
-   path.insert(path.end(), segment4.begin(), segment4.end());
+   **Step 3:**
+   ``` c++
+   tool_pt.orientation_tolerance.z_lower -= M_PI;
+   tool_pt.orientation_tolerance.z_upper += M_PI;
    ```
 
- * Make a Descartes "Cartesian" point with some kind of constraints,
-
-   ```c++
-   descartes_core::TrajectoryPtPtr pt = makeTolerancedCartesianPoint(ref * point);
-   ```
-
- * Specific point constructor here.
-   
-   ```c++
-   return TrajectoryPtPtr( new AxialSymmetricPt(pose, M_PI/2.0, AxialSymmetricPt::Z_AXIS) );
+ * 5.5 Update the setup.launch file.
+   ``` xml
+   <launch>
+     <arg name="adv" default="0" />
+     <include file="$(find myworkcell_moveit_config)/launch/myworkcell_planning_execution.launch"/>
+     <node name="fake_ar_publisher" pkg="fake_ar_publisher" type="fake_ar_publisher_node" />
+     <node name="vision_node" type="vision_node" pkg="myworkcell_core" output="screen"/>
+     <node name="descartes_node" type="descartes_node" pkg="myworkcell_core" output="screen" unless="$(arg adv)"/>
+     <node name="adv_descartes_node" type="adv_descartes_node" pkg="myworkcell_core" output="screen" if="$(arg adv)"/>
+   </launch>
    ```
 
 <center>
