@@ -88,11 +88,11 @@ Left to you are the details of:
 
 ### 5.2 Update your workcell.xacro file.
  1. Add two include tags for grinder.xacro and puzzle_mount.xacro.
- 1. Attach grinder to the *world* link with the origin: 
+ 1. Attach grinder to the **world** link with the origin: 
     ``` xml
     <origin xyz="0.0 -0.4 0.6" rpy="0 3.14159 0"/>
     ```
- 1. Attach the puzzle mount the robot link *tool0* with the origin:
+ 1. Attach the puzzle mount the robot link **tool0** with the origin:
     ``` xml
     <origin xyz="0 0 0" rpy="1.5708 0 0"/>
     ```
@@ -102,93 +102,14 @@ Left to you are the details of:
     ```
 
 ### 5.3 Add new move group to your moveit_config package.
- 1. Run the moveit setup assistant and a new move group with the kinematic chain `base_link -> part`
+ 1. Run the moveit setup assistant and a new move group with the kinematic chain **base_link -> part**
     ``` bash
     roslaunch moveit_setup_assistant setup_assistant.launch 
     ```
 
-### 5.4 Complete Descartes Node
-
-We will create a Service interface to execute the Descartes planning algorithm.
-
- 1. Define a new service named `PlanCartesianPath.srv` in the `workcell_core` package's `srv/` directory.  This service takes the central target position and computes a joint trajectory to trace the target edges.
-
-    ```
-    # request
-    geometry_msgs/Pose pose
-
-    ---
-
-    # response
-    trajectory_msgs/JointTrajectory trajectory
-    ```
-
- 1. Add the newly-created service file to the `add_service_file()` rule in the package's `CMakeLists.txt`.
-     
- 1. Since our new service references a message type from another package, we'll need to add that other package (`trajectory_msgs`) as a dependency in the `workcell_core` `CMakeLists.txt` (3 lines) and `package.xml` (2 lines) files.  
-
- 1. Review `descartes_node.cpp` to understand the code structure.  In particular, the `planPath` method outlines the main sequence of steps.
-
- 1. Search for the TODO commands in the Descartes node file and expand on those areas:
-    1. In `makeToolPoses`, generate the remaining 3 sides of a path tracing the outside of our "AR Marker" target part.
-    1. In `makeDescartesTrajectory`, convert the path you created into a Descartes Trajectory, one point at a time.
-       * _Don't forget to transform each nominal point by the specified reference pose: `ref * point`_
-    1. In `makeTolerancedCartesianPoint`, create a `new AxialSymmetricPt` from the given pose.
-       * See [here](http://docs.ros.org/indigo/api/descartes_trajectory/html/classdescartes__trajectory_1_1AxialSymmetricPt.html) for more documentation on this point type
-       * Allow the point to be symmetric about the Z-axis (`AxialSymmetricPt::Z_AXIS`), with an increment of 90 degrees (PI/2 radians)
-
-### 5.3 Update Workcell Node
-
-With the Descartes node completed, we now want to invoke its logic by adding a new `ServiceClient` to the primary workcell node. The result of this service is a joint trajectory that we must then execute on the robot. This can be accomplished in many ways; here we will call the `JointTrajectoryAction` directly.
-
- 1. In `myworkcell_node.cpp`, add include statements for the following headers:
-
-    ```c++
-    #include <actionlib/client/simple_action_client.h>
-    #include <control_msgs/FollowJointTrajectoryAction.h>
-    #include <myworkcell_core/PlanCartesianPath.h>
-    ```
-
-    _You do not need to add new dependenies for these libraries/messages, because they are pulled in transitively from moveit._
-
- 1. In your ScanNPlan class, add new private member variables: a ServiceClient for the `PlanCartesianPath` service and an action client for `FollowJointTrajectoryAction`:
-    ```c++
-    ros::ServiceClient cartesian_client_;
-    actionlib::SimpleActionClient<control_msgs::FollowJointTrajectoryAction> ac_;
-    ```
-
- 1. Initialize these new objects in your constructor. Note that the action client has to be initialized in what is called the `initializer list`.
-    ```c++
-    ScanNPlan(ros::NodeHandle& nh) : ac_("joint_trajectory_action", true)
-    {
-      // ... code
-      cartesian_client_ = nh.serviceClient<myworkcell_core::PlanCartesianPath>("plan_path");
-    }
-    ```
- 1. At the end of the `start()` function, create a new Cartesian service and make the service request:
-
-    ```c++
-    // Plan cartesian path
-    myworkcell_core::PlanCartesianPath cartesian_srv;
-    cartesian_srv.request.pose = move_target;
-    if (!cartesian_client_.call(cartesian_srv))
-    {
-      ROS_ERROR("Could not plan for path");
-      return;
-    }
-    ```
-
- 1. Continue adding the following lines, to execute that path by sending an action directly to the action server (bypassing MoveIt):
-
-    ```c++
-    // Execute descartes-planned path directly (bypassing MoveIt)
-    ROS_INFO("Got cart path, executing");
-    control_msgs::FollowJointTrajectoryGoal goal;
-    goal.trajectory = cartesian_srv.response.trajectory;
-    ac_.sendGoal(goal);
-    ac_.waitForResult();
-    ROS_INFO("Done");
-    ```
+### 5.4 Complete Advanced Descartes Node
+ 1. First, the function `EigenSTL::vector_Affine3d makePuzzleToolPoses()` need to be completed. The file path for **puzzle_bent.csv** is need. Don't not provide the full path, please use the ros tool `ros::package::getPath()` for getting the path of a package.
+ 1. 
 
 ### 5.4 Test Full Application
 
