@@ -33,7 +33,7 @@ In the interest of time, we've included several files:
  1. The two xacro files `puzzle_mount.xacro` and `grinder.xacro` which are used to update the urdf/xacro `workcell.xacro` file.
 
 Left to you are the details of:
- 1. Add the two xacro files to your workcell.xacro file.
+ 1. Updating the workcell.xacro file to include the two new xacro files.
  1. Define a new move group in your moveit_config package called "puzzle".
  1. Defining a series of Cartesian poses that comprise a robot “path”.
  1. Translating those paths into something Descartes can understand.
