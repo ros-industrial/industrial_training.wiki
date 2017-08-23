@@ -126,17 +126,25 @@ Left to you are the details of:
 
     It's difficult to see what's happening with the rviz planning-loop always running.  Disable this loop animation in rviz (Displays -> Planned Path -> Loop Animation), then rerun `adv_myworkcell_node`.
 
-### 5.5 Hints and Help
+### 5.7 Solutions
+ * 5.2 Update your workcell.xacro file.
+   ``` xml
+   <include filename="$(find myworkcell_support)/urdf/puzzle_mount.xacro" />
+   <include filename="$(find myworkcell_support)/urdf/grinder.xacro" />   
+   
+   <joint name="world_to_grinder" type="fixed">
+    <parent link="world"/>
+    <child link="grinder_frame"/>
+    <origin xyz="0.0 -0.4 0.6" rpy="0 3.14159 0"/>
+   </joint> 
 
-Hints:
- * The path we define in makeToolPoses() is relative to some known reference point on the part you are working with. So a tool pose of (0, 0, 0) would be exactly at the reference point, and not at the origin of the world coordinate system.
- * In makeDescartesTrajectorty(...) we need to convert the relative tool poses into world coordinates using the “ref” pose.
- * In makeTolerancedCartesianPoint(...) consider the following documentation for specific implementations of common joint trajectory points:
-   * <http://docs.ros.org/indigo/api/descartes_trajectory/html/>
+   <joint name="robot_tool" type="fixed">
+    <parent link="tool0"/>
+    <child link="ee_mount"/>
+    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+   </joint>
+   ```
 
-Solutions:
- * Add the rest of the Cartesian path
-       
    ```c++
    Eigen::Vector3d bot_right (-half_side, -half_side, 0);
    Eigen::Vector3d top_right (half_side, -half_side, 0);
