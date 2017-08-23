@@ -102,7 +102,7 @@ Left to you are the details of:
     ```
 
 ### 5.3 Add new move group to your moveit_config package.
- 1. Run the moveit setup assistant and a new move group with the kinematic chain **base_link -> part**
+ 1. Run moveit setup assistant and add a new move group with the kinematic chain **base_link -> part**
     ``` bash
     roslaunch moveit_setup_assistant setup_assistant.launch 
     ```
