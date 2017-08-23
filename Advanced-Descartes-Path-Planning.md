@@ -108,25 +108,20 @@ Left to you are the details of:
     ```
 
 ### 5.4 Complete Advanced Descartes Node
- 1. First, the function `EigenSTL::vector_Affine3d makePuzzleToolPoses()` need to be completed. The file path for **puzzle_bent.csv** is need. Don't not provide the full path, please use the ros tool `ros::package::getPath()` for getting the path of a package.
- 1. 
+ 1. First, the function `EigenSTL::vector_Affine3d makePuzzleToolPoses()` needs to be completed. The file path for **puzzle_bent.csv** is need. Don't not provide the full path, please use the ros tool `ros::package::getPath()` for getting the path of a package.
+ 1. Next, the function `std::vector<descartes_core::TrajectoryPtPtr>
+  makeDescartesTrajectory(const EigenSTL::vector_Affine3d& path)` needs to be completed. The transform between **world** and **grinder_frame** needs to be found. Also Each point needs to have a tolerance set for the z-axis to +/- PI;
 
-### 5.4 Test Full Application
+### 5.5 Update the `setup.launch` file.
+ 1. Update the file to take an argument **adv** so that either the basic or advanced descartes node can be launched.
 
- 1. Create a new `setup.launch` file (in `workcell_support` package) that brings up everything except your workcell_node:
-
-    ``` xml
-    <include file="$(find myworkcell_moveit_config)/launch/myworkcell_planning_execution.launch"/>
-    <node name="fake_ar_publisher" pkg="fake_ar_publisher" type="fake_ar_publisher_node" />
-    <node name="vision_node" type="vision_node" pkg="myworkcell_core" output="screen"/>
-    <node name="descartes_node" type="descartes_node" pkg="myworkcell_core" output="screen"/>
-    ```
+### 5.6 Test Full Application
 
  1. Run the new setup file, then your main workcell node:
 
     ``` bash
-    roslaunch myworkcell_support setup.launch
-    rosrun myworkcell_core myworkcell_node
+    roslaunch myworkcell_support setup.launch adv:=true
+    rosrun myworkcell_core adv_myworkcell_node
     ```
 
     It's difficult to see what's happening with the rviz planning-loop always running.  Disable this loop animation in rviz (Displays -> Planned Path -> Loop Animation), then rerun `myworkcell_node`.
