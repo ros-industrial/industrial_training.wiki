@@ -88,16 +88,26 @@ Left to you are the details of:
 
 ### 5.2 Update your workcell.xacro file.
  1. Add two include tags for grinder.xacro and puzzle_mount.xacro.
- 1. Attach grinder to the `world` link with the origin `<origin xyz="0.0 -0.4 0.6" rpy="0 3.14159 0"/>`
- 1. Attach the puzzle mount the robot link `tool0' with the origin `<origin xyz="0 0 0" rpy="1.5708 0 0"/>`
+ 1. Attach grinder to the *world* link with the origin: 
+    ``` xml
+    <origin xyz="0.0 -0.4 0.6" rpy="0 3.14159 0"/>
+    ```
+ 1. Attach the puzzle mount the robot link *tool0* with the origin:
+    ``` xml
+    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    ```
  1. Launch the demo.launch file within your moveit_config package to verify the workcell. There should be a grinder sticking out of the table and a puzzle piece shaped part attached to the robot.
-    `roslaunch myworkcell_moveit_config demo.launch`
+    ``` bash
+    roslaunch myworkcell_moveit_config demo.launch
+    ```
 
+### 5.3 Add new move group to your moveit_config package.
+ 1. Run the moveit setup assistant and a new move group with the kinematic chain `base_link -> part`
+    ``` bash
+    roslaunch moveit_setup_assistant setup_assistant.launch 
+    ```
 
-
-
-
-### 5.3 Complete Descartes Node
+### 5.4 Complete Descartes Node
 
 We will create a Service interface to execute the Descartes planning algorithm.
 
