@@ -106,7 +106,7 @@ Left to you are the details of:
     ```
 
 ### 5.3 Add new move group to your moveit_config package.
- 1. Run moveit setup assistant and add a new move group with the kinematic chain **base_link -> part**
+ 1. Run moveit setup assistant and add a new move group with the kinematic chain **base_link -> part**. Note: Since you added geometry you should also regenerate the allowed collision matrix.
     ``` bash
     roslaunch moveit_setup_assistant setup_assistant.launch 
     ```
