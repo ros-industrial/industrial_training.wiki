@@ -44,8 +44,6 @@ Left to you are the details of:
     ```bash
     mkdir ~/catkin_ws
     cd ~/catkin_ws
-    mkdir src
-    cd src
     cp -r ~/industrial_training/exercises/4.1/src .
     git clone https://github.com/jmeyer1292/fake_ar_publisher.git
     git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
