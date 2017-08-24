@@ -101,8 +101,9 @@ The task of filling in the middle section containing the perception algorithms i
 #### 3.1.1 Viewing Results
  1. Run the (currently small) perception pipeline:
     ```bash
+    cd ~
     roscore
-    rosrun pcl_ros pcd_to_pointcloud ~/table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
+    rosrun pcl_ros pcd_to_pointcloud table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
     rosrun rviz rviz
     rosrun lesson_perception perception_node 
     ```
