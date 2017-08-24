@@ -49,8 +49,8 @@ Left to you are the details of:
     cp -r ~/industrial_training/exercises/4.1/src .
     git clone https://github.com/jmeyer1292/fake_ar_publisher.git
     git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
-    sudo apt install ur_kinematics
-    sudo apt install ur_description
+    sudo apt install ros-kinetic-ur-kinematics
+    sudo apt install ros-kinetic-ur-description
     ```
 
  1. Copy over the `adv_descartes_node_unfinished.cpp` into your core package's src/ folder and rename it `adv_descartes_node.cpp`.
