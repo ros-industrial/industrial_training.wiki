@@ -83,6 +83,7 @@ Left to you are the details of:
 
  1. Copy over the necessesary config file:
     ``` bash
+    mkdir ~/catkin_ws/src/myworkcell_core/config
     cp ~/industrial_training/exercises/5.0/src/myworkcell_core/config/puzzle_bent.csv myworkcell_core/config/puzzle_bent.csv
     cp ~/industrial_training/exercises/5.0/src/myworkcell_support/urdf/grinder.xacro myworkcell_support/urdf/grinder.xacro
     cp ~/industrial_training/exercises/5.0/src/myworkcell_support/urdf/puzzle_mount.xacro myworkcell_support/urdf/puzzle_mount.xacro
