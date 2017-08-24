@@ -45,6 +45,7 @@ Left to you are the details of:
     mkdir ~/catkin_ws
     cd ~/catkin_ws
     cp -r ~/industrial_training/exercises/4.1/src .
+    cd src
     git clone https://github.com/jmeyer1292/fake_ar_publisher.git
     git clone -b kinetic-devel https://github.com/ros-industrial-consortium/descartes.git
     sudo apt install ros-kinetic-ur-kinematics
