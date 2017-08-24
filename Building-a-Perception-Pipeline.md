@@ -99,7 +99,7 @@ The task of filling in the middle section containing the perception algorithms i
     ```
 
 #### 3.1.1 Viewing Results
- 1. Run the (currently small) perception pipeline:
+ 1. Run the (currently small) perception pipeline. Note: In rviz change the global frame to **kinect_link**.
     ```bash
     cd ~
     roscore
