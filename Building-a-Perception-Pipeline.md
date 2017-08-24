@@ -11,6 +11,8 @@ We will create a new catkin workspace, since this exercise does not overlap with
     cd ~/perception_ws/
     ```
 
+ 1. Download the [PointCloud file](resources/table.pcd) and place the file in your home directory (~).
+
  1. Disable automatic sourcing of your previous catkin workspace:
     1. `gedit ~/.bashrc`
     1. comment out (`#`) the last line, sourcing your `~/catkin_ws/devel/setup.bash`
