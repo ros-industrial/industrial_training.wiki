@@ -70,7 +70,7 @@ Left to you are the details of:
  1. Copy over the `adv_myworkcell_node.cpp` into your core package's src/ folder.
 
     ```bash
-    cp ~/industrial_training/exercises/5.0/src/myworkcell_core/adv_myworkcell_node.cpp myworkcell_core/src/adv_myworkcell_node.cpp
+    cp ~/industrial_training/exercises/5.0/src/myworkcell_core/src/adv_myworkcell_node.cpp myworkcell_core/src/adv_myworkcell_node.cpp
     ```
 
  1. Create rules in the `myworkcell_core` package's `CMakeLists.txt` to build a new node called `adv_myworkcell_node`.  As in previous exercises, add these lines near similar lines in the template file (not as a block as shown below).
