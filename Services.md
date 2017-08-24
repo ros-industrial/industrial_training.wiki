@@ -202,7 +202,7 @@ Your goal is to create a more intricate system of nodes:
    }
    ```
 
-1. As in the `vision_node`, We will be using a cpp class "ScanNPlan" to contain most functionality of this node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
+1. We will be using a cpp class "ScanNPlan" to contain most functionality of the myworkcell_node.  Create a skeleton structure of this class, with an empty constructor and a private area for some internal/private variables.
 
    ``` c++
    class ScanNPlan

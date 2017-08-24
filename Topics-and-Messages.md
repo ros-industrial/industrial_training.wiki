@@ -179,7 +179,7 @@ Your goal is to create your first ROS subscriber:
 
 <center>
 
-| [[< Prev|Creating-a-ROS-Package-and-Nodes]] | [[Next >|Services]] |
+| [[< Prev|Creating-a-ROS-Package-and-Node]] | [[Next >|Services]] |
 |:---  | ---:|
 
 </center>

@@ -3,10 +3,17 @@ There are two options for utilizing the ROS-Industrial training materials.  The 
 # Virtual Machine Configuration (**Recommended**)
 The VM method is the most convenient method of utilizing the training materials:
  1. [Download virtual box](https://www.virtualbox.org/wiki/Downloads)
- 1. [Download ROS Kinetic training VM](https://s3-us-west-2.amazonaws.com/industrial-training/ROS-I+Training+(Kinetic)_v2.ova)
+ 1. [Download ROS Kinetic training VM](http://aeswiki.datasys.swri.edu/vm/ROSI_Training_Kinetic_latest.ova)
  1. [Import image into virtual box](https://www.virtualbox.org/manual/ch01.html#ovf)
  1. Start virtual machine
  1. Log into virtual machine, user: ```ros-industrial```, pass: ```rosindustrial``` (no spaces or hyphens)
+ 1. Get the latest changes (Open Terminal). 
+    ```
+    cd ~/industrial_training
+    git checkout kinetic-devel
+    git pull
+    ./.check_training_config.bash
+    ```
 
 ## Limitations of Virtual Box
 The Virtual Box is limited both in hardware capability(due to VM limitations) and package installs (to save space).  Kinect-based demos aren't possible due to USB limitations.   

@@ -61,14 +61,14 @@ Your goal is to create your first ROS node:
 1. In the package folder, edit the _CMakeLists.txt_ file using _gedit_. Browse through the example rules, and add an executable(_add_executable_), node named vision_node, source file named vision_node.cpp. Also within the _CMakeLists.txt_, make sure your new vision_node gets linked ('target_link_libraries') to the catkin libraries.
 
    ``` cmake
-   add_definitions(-std=c++11)
+   add_compile_options(-std=c++11)
    add_executable(vision_node src/vision_node.cpp)
    target_link_libraries(vision_node ${catkin_LIBRARIES})
    ```
 
    These lines can be placed anywhere in `CMakeLists.txt`, but I typically:
 
-   * Uncomment existing template examples for `add_definitions` near the top (just below `project()`)
+   * Uncomment existing template examples for `add_compile_options` near the top (just below `project()`)
    * Uncomment and edit existing template examples for `add_executable` and `target_link_libraries` near the bottom
    * This helps make sure these rules are defined in the correct order, and makes it easy to remember the proper syntax.
 

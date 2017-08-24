@@ -11,6 +11,8 @@ We will create a new catkin workspace, since this exercise does not overlap with
     cd ~/perception_ws/
     ```
 
+ 1. Download the [PointCloud file](resources/table.pcd) and place the file in your home directory (~).
+
  1. Disable automatic sourcing of your previous catkin workspace:
     1. `gedit ~/.bashrc`
     1. comment out (`#`) the last line, sourcing your `~/catkin_ws/devel/setup.bash`
@@ -97,10 +99,11 @@ The task of filling in the middle section containing the perception algorithms i
     ```
 
 #### 3.1.1 Viewing Results
- 1. Run the (currently small) perception pipeline:
+ 1. Run the (currently small) perception pipeline. Note: In rviz change the global frame to **kinect_link**.
     ```bash
+    cd ~
     roscore
-    rosbag play -l PointCloud_Training_Data.bag
+    rosrun pcl_ros pcd_to_pointcloud table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
     rosrun rviz rviz
     rosrun lesson_perception perception_node 
     ```
@@ -114,7 +117,7 @@ The task of filling in the middle section containing the perception algorithms i
 
     * To see the results of this change, use Ctrl+C to kill the perception node, re-build, and re-run the perception node.  
 
-      _Note: You do not need to stop any of the other nodes (rviz, rosbag, etc)._
+      _Note: You do not need to stop any of the other nodes (rviz, ros, etc)._
    
  1. When you are satisfied with the voxel filter, use Ctrl+C to stop the perception node. 
 
@@ -386,7 +389,7 @@ The task of filling in the middle section containing the perception algorithms i
 ##### 3.5.1.1 Viewing Result
  1. Open multiple terminals
 
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the pcl_ros, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
     ```bash
@@ -395,7 +398,8 @@ The task of filling in the middle section containing the perception algorithms i
 
     In terminal 3:
     ```bash
-    rosbag play -l PointCloud_Training_Data.bag
+    cd ~
+    rosrun pcl_ros pcd_to_pointcloud table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
     ```
 
     In terminal 2:
@@ -485,7 +489,7 @@ The task of filling in the middle section containing the perception algorithms i
 ##### 3.5.2.1 Viewing Result
  1. Open multiple terminals
 
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the pcl_ros, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
     ```bash
@@ -494,7 +498,8 @@ The task of filling in the middle section containing the perception algorithms i
 
     In terminal 3:
     ```bash
-    rosbag play -l PointCloud_Training_Data.bag
+    cd ~
+    rosrun pcl_ros pcd_to_pointcloud table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
     ```
 
     In terminal 2:
@@ -549,7 +554,7 @@ While this is not a filter method, it is directly related to the final project (
 ##### 3.5.3.1 Viewing Result
  1. Open multiple terminals
 
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the pcl_ros, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
     ```bash
@@ -558,7 +563,8 @@ While this is not a filter method, it is directly related to the final project (
 
     In terminal 3:
     ```bash
-    rosbag play -l PointCloud_Training_Data.bag
+    cd ~
+    rosrun pcl_ros pcd_to_pointcloud table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
     ```
 
     In terminal 2:
@@ -696,7 +702,7 @@ Change:
 ##### 3.5.4.1 Viewing Result
  1. Open multiple terminals
 
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the pcl_ros, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
     ```bash
@@ -705,7 +711,8 @@ Change:
 
     In terminal 3:
     ```bash
-    rosbag play -l PointCloud_Training_Data.bag
+    cd ~
+    rosrun pcl_ros pcd_to_pointcloud table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
     ```
 
     In terminal 2:
@@ -812,7 +819,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
 ##### 3.5.5.1 Viewing Results
  1. Open multiple terminals
 
-    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the rosbag, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
+    Either open three more tabs within your terminal *CTRL-SHIFT-T* or open three more windows *CTRL-SHIFT-N*. These terminals will run a roscore, the pcl_ros, and Rviz. Below, Terminal 1 corresponds to the terminal you have been working out of.
 
     In terminal 4:
     ```bash
@@ -821,7 +828,8 @@ While this is not a filter method, it is useful when using PCL or other percepti
 
     In terminal 3:
     ```bash
-    rosbag play -l PointCloud_Training_Data.bag
+    cd ~
+    rosrun pcl_ros pcd_to_pointcloud table.pcd 0.1 _frame_id:=kinect_link cloud_pcd:=kinect/depth_registered/points
     ```
 
     In terminal 2:
@@ -840,7 +848,7 @@ While this is not a filter method, it is useful when using PCL or other percepti
 
 <center>
 
-| [< Prev](Introduction-to-Perception) | [Home](ROS-Industrial-(Kinetic)-Training-Exercises) |
+| [< Prev](Advanced-Descartes-Path-Planning) | [Next >](Introduction-to-STOMP) |
 |:---  | ---:|
 
 </center> 
