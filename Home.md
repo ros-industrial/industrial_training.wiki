@@ -75,7 +75,7 @@
 
 ## Advanced Topics (Session 5-6)
 ### Session 5 - Path Planning and Building a Perception Pipeline
-* [Presentation Slides - Session 5](http://aeswiki.datasys.swri.edu/rositraining/indigo-devel/Exercises?action=AttachFile&do=get&target=ROS-I+Developers+Training+-+Recap+%28Indigo-Devel%29.pdf)
+* [Presentation Slides - Session 5](../raw/kinetic-devel/slides/ROS-I%20Advacned%20Developers%20Training%20-%20Session%205.pdf)
 * [[Exercise 5.0|Advanced-Descartes-Path-Planning]] - Advanced Descartes Path Planning
 * [[Exercise 5.1|Building-a-Perception-Pipeline]] - Building a Perception Pipeline
 * [[Exercise 5.2|Introduction-to-STOMP]] - Introduction to STOMP
