@@ -1,6 +1,6 @@
 # ROS Industrial Training Material
 
- - Training material for [ROS-Industrial](http://ros-industrial.github.io/industrial_training/).
+ - Training material for [ROS-Industrial](https://industrial-training-master.readthedocs.io).
 
 # Training material prior to Kinetic
 
